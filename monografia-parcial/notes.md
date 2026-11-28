@@ -24,13 +24,21 @@
 
 # Ordem de escrita
 
-# Modelo geral de estrutura de monografia (Alysson)
+# Modelo geral de estrutura de monografia (Alysson, Cafe)
+
+- As previas de cada capitulo deve orientar de acordo com os temas abordados de forma satisfatoria.
+
+- Referencias Cafe: NLP, BERT
+
+- Ideias referencias cafe: benchmarks publicos
+
+- Formulas matematicas, se presente, inclusive de complexidade algoritmica, presente na fundamentacao teorica, dissecar o question answering
 
 - Introducao
 
     - Relevancia do tema em si, ponto a ponto
 
-    - Organizacoes, individuos sobre o assunto
+    - Organizacoes, individuos sobre o assunto, em especial na pesquisa cientifica
 
     - Dados estatisticos sobre o tema
 
@@ -78,6 +86,10 @@
 
 - Metodologia
 
+    - Dissecar o fine tuning e question answering mecanicamente, inclusive tokenizacao
+
+    - Tanto Alysson e Cafe seguem o mesmo modelo engessado: identificacao do problema, definicao dos objetivos do artefato, desenvolvimento do artefato, avaliacao do artefato, apresentacao dos resultados obtidos
+
     - Toda aquela definicao da pesquisa segundo Gil
 
     - Definicao do problema?
@@ -121,6 +133,8 @@
 - Conclusao: retomar tudo
 
 - Cronograma factivel
+
+- Referencias: 30-50 no total ta bom
 
 # Plano de acao:
 
