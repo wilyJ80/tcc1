@@ -1,0 +1,14 @@
+Coloque aqui as imagens do trabalho.
+
+  logo-uneb.png   -> logo da UNEB usado na capa (altura de 3 cm).
+                     Enquanto não existir, a capa mostra uma caixa "LOGO".
+
+Para inserir uma figura nos capítulos:
+
+  \begin{figure}[htb]
+    \caption{Título}\label{fig:rotulo}
+    \begin{center}
+      \imagemouplaceholder{figuras/arquivo.png}
+    \end{center}
+    \fonte{Elaborado pelo autor (2026).}
+  \end{figure}
