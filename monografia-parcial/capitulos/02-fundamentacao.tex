@@ -1,7 +1,40 @@
 \chapter{Fundamentação Teórica}
 
-Este capítulo apresenta a fundamentação teórica que sustenta o trabalho.
-Descreva aqui, em um parágrafo, como o capítulo está organizado.
+\section{Evolução de Modelos de Inteligência Artificial}
+
+A Inteligência Artificial está cada vez mais presente na sociedade, permeando o dia a dia das pessoas de forma crescente, seja em suas vidas pessoais, profissionais e no seu psicológico. Ainda assim, é de notável ponto de atenção o fato de poucos tipos de arquiteturas de IA serem conhecidas tanto pela população em geral quanto por pesquisadores, tendo \textit{LLMs (Large Language Models)} representação preponderante na pesquisa e no imaginário popular. No entanto, LLMs são apenas um tipo de modelo dentro os vários disponíveis atualmente, assim como nem sempre os melhores para todas as tarefas.
+
+Dentre os modelos do tipo \textit{Transformer,} tem-se:
+
+\begin{itemize}
+\item Modelos \textit{encoder-decoder:} correspondentes ao \textit{transformer} original, consistindo de um par de componentes correspondente ao \textit{encoder} e ao \textit{decoder,} sendo amplamente utilizados para tarefas de conversão de um texto de entrada em outro baseado no sentido. Exemplos de aplicações são modelos de tradução entre idiomas, modelos de sumarização de textos, e dados modelos mais atuais multimodais, de conversão entre modos, tais os modelos de ASR \textit{Automatic Speech Recognition,} tais como \textit{whisper.cpp} e \textit{OpenAI Whisper,} que realizam conversão de texto para voz.
+\end{itemize}
+
+Em particular, modelos do tipo \textit{Encoder,} baseados na arquitetura \textit{Transformer,} continuam sendo relevantes na pesquisa, mesmo \textit{LLMs} sendo utilizados para muitas tarefas as quais os \textit{Encoders} performam melhor. Tratam-se de modelos que, ao invés de gerar ou completar texto, retornam categorias ou classificações para uma dada entrada, como texto, podendo ser aplicados em situações tais como:
+
+\begin{itemize}
+  \item Retornar o sentimento geral de uma avaliação de um produto em uma loja \textit{virtual}, classificado em positivo, neutro ou negativo.
+  \item Retornar categorias correspondentes a possíveis quadros clínicos observados a partir de dados de prontuário médico.
+  \item Retornar nomes de partes interessadas em contratos públicos de licitação para análise posterior de fiscais de contratos.
+\end{itemize}
+
+É importante destacar que, dado a avanços nessa categoria de modelos, entradas que podem ser fornecidas podem ser multimodais a depender do modelo, podendo ser utilizados não só texto mas também imagens, áudio e vídeo. Por fim, é imprescindível sinalizar limitações de tais modelos, tal como a necessidade de treinamento com dados rotulados o mais condizentes possíveis com o domínio no qual serão usados.
+
+\subsection{Modelos \textit{Transformers Encoders}}
+
+\subsection{Pesquisa em Modelos de Classificação Textual para Língua Portuguesa}
+
+\section{Processamento de Linguagem Natural e Inteligência Artificial}
+
+\section{Compreensão de Leitura por Máquina}
+
+Nesse sentido, \textit{Machine Reading Comprehension} (Compreensão de leitura por máquina), é a área de inteligência artificial e processamento de linguagem natural que ensina sistemas a ler textos, interpretar sentido e responder perguntas com base nos mesmos.
+
+\subsection{\textit{Question Answering} Extrativo}
+
+Listar aqui as formas de se fazer QA Extrativo, com benefícios e malefícios cada.
+
+\section{Treinamento de Modelos de Classificação Textual}
 
 \section{Métricas de Avaliação}
 
@@ -11,3 +44,5 @@ usadas livremente.
 \section{Trabalhos Correlatos}
 
 Compare os trabalhos encontrados na literatura com a sua proposta.
+
+\section{Ferramentas Correlatas}
