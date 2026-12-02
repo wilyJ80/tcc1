@@ -24,6 +24,24 @@
 
 # Ordem de escrita
 
+- Cronograma
+
+- Fundamentacao Teorica
+
+- Trabalhos Correlatos
+
+- Metodologia
+
+- Descricao do Projeto
+
+- Conclusao
+
+- Introducao
+
+- Resultados Esperados
+
+- Resultados Preliminares
+
 # Modelo geral de estrutura de monografia (Alysson, Cafe)
 
 - As previas de cada capitulo deve orientar de acordo com os temas abordados de forma satisfatoria.

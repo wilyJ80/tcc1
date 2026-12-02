@@ -1,0 +1,356 @@
+%% =============================================================================
+%%  TEMPLATE DE MONOGRAFIA (TCC) — baseado em abnTeX2 (ABNT)
+%%  UNEB · DCET · Campus I · Bacharelado em Sistemas de Informação
+%%
+%%  COMO COMPILAR (Tectonic — não precisa de TeX Live):
+%%
+%%      tectonic main.tex
+%%
+%%  O Tectonic baixa os pacotes necessários na primeira execução e roda
+%%  automaticamente BibTeX + as passadas extras (sumário, listas, siglas,
+%%  "Citado na página" das referências).
+%%
+%%  ESTRUTURA:
+%%      main.tex            <- configurações, elementos pré-textuais, ordem dos capítulos
+%%      siglas.tex          <- definição das abreviaturas/siglas (\newacronym)
+%%      referencias.bib     <- bibliografia (BibTeX)
+%%      capitulos/*.tex     <- um arquivo por capítulo
+%%      figuras/            <- imagens (coloque aqui logo-uneb.png)
+%% =============================================================================
+\documentclass[12pt, oneside, a4paper, chapter=TITLE, english, brazil]{abntex2}
+
+% -----------------------------------------------------------------------------
+% Codificação e fontes
+%   - Tectonic usa o motor XeTeX: fontspec com a fonte padrão (Latin Modern).
+%   - Se alguém compilar com pdfLaTeX, cai no ramo T1 + lmodern.
+% -----------------------------------------------------------------------------
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+
+% -----------------------------------------------------------------------------
+% Pacotes
+% -----------------------------------------------------------------------------
+\usepackage{graphicx}                       % figuras
+\usepackage{xcolor}                         % cores
+\usepackage{indentfirst}                    % indenta o 1º parágrafo
+\usepackage{booktabs}                       % tabelas mais limpas
+\usepackage{tabularx}                       % tabelas com largura ajustável
+\usepackage{listings}                       % blocos de código
+
+% Lista de abreviaturas e siglas.
+% Usa o método "noidx" do glossaries: funciona sem makeglossaries/makeindex,
+% por isso compila direto no Tectonic.
+% ATENÇÃO À ORDEM: glossaries deve vir ANTES de abntex2cite, senão os dois
+% pacotes brigam por \su@ExpandTwoArgs ("Command already defined").
+\usepackage[acronym]{glossaries}
+\makenoidxglossaries
+\input{siglas}
+
+\usepackage[brazilian,hyperpageref]{backref}% "Citado na página" nas referências
+\usepackage[alf]{abntex2cite}               % citações ABNT (autor-data)
+
+% -----------------------------------------------------------------------------
+% Dados do trabalho  (EDITE AQUI)
+% -----------------------------------------------------------------------------
+\titulo{API BASEADA EM MICROSSERVIÇOS E INTELIGÊNCIA ARTIFICIAL PARA DISSEMINAÇÃO DE DADOS DE GRUPOS DE PESQUISA DO CNPQ}
+\autor{ALYSSON DOS ANJOS DE OLIVEIRA}
+\local{SALVADOR}
+\data{2026}
+\orientador{Prof. Dr. Eduardo Manuel de Freitas Jorge}
+
+% Natureza do trabalho (aparece na folha de rosto).
+% Para a versão final (TCC II), troque "parcial" e a disciplina.
+\preambulo{Monografia parcial apresentada ao Curso de Bacharelado em Sistemas de Informação do Departamento de Ciências Exatas e da Terra (DCET) - Campus I, da Universidade do Estado da Bahia (UNEB), como requisito à obtenção da aprovação na disciplina de Trabalho de Conclusão de Curso I. Área de concentração: Ciências da Computação.}
+
+% Logo: coloque o arquivo em figuras/logo-uneb.png.
+% Enquanto o arquivo não existir, a capa mostra uma caixa de placeholder.
+\newcommand{\arquivologo}{figuras/logo-uneb.png}
+\newcommand{\logoinstituicao}{%
+  \IfFileExists{\arquivologo}{%
+    \includegraphics[height=3cm]{\arquivologo}%
+  }{%
+    \fbox{\parbox[c][3cm][c]{3.6cm}{\centering\footnotesize\normalfont\mdseries
+      LOGO\\[2pt]{\ttfamily\scriptsize\detokenize{logo-uneb.png}}}}%
+  }%
+}
+
+\instituicao{%
+  \logoinstituicao\\[0.6cm]
+  UNIVERSIDADE DO ESTADO DA BAHIA (UNEB)\\
+  DEPARTAMENTO DE CIÊNCIAS EXATAS E DA TERRA, CAMPUS I\\
+  CURSO DE BACHARELADO EM SISTEMAS DE INFORMAÇÃO}
+
+% Figura (ou caixa de placeholder se o arquivo ainda não existir).
+% Uso: \imagemouplaceholder[largura]{caminho/arquivo.png}
+\newcommand{\imagemouplaceholder}[2][0.9\linewidth]{%
+  \IfFileExists{#2}{%
+    \includegraphics[width=#1]{#2}%
+  }{%
+    \fbox{\parbox[c][5cm][c]{0.8\linewidth}{\centering\small\normalfont\mdseries
+      [imagem não encontrada]\\[2pt]\texttt{\detokenize{#2}}}}%
+  }%
+}
+
+% -----------------------------------------------------------------------------
+% Aparência (reproduz o visual da monografia original)
+% -----------------------------------------------------------------------------
+% Títulos em fonte com serifa, negrito, mesmo tamanho; subseção em itálico.
+\renewcommand{\ABNTEXchapterfont}{\normalfont\bfseries}
+\renewcommand{\ABNTEXchapterfontsize}{\large}
+\renewcommand{\ABNTEXsectionfont}{\normalfont\bfseries}
+\renewcommand{\ABNTEXsectionfontsize}{\large}
+\renewcommand{\ABNTEXsubsectionfont}{\normalfont\bfseries\itshape}
+\renewcommand{\ABNTEXsubsectionfontsize}{\large}
+
+% Margens ABNT: sup. 3 cm, inf. 2 cm, esq. 3 cm, dir. 2 cm
+\setlrmarginsandblock{3cm}{2cm}{*}
+\setulmarginsandblock{3cm}{2cm}{*}
+\checkandfixthelayout
+
+\OnehalfSpacing                  % espaçamento 1,5
+\setlength{\parindent}{1.3cm}
+\setlength{\parskip}{0.2cm}
+\setlength{\afterchapskip}{\baselineskip}
+\frenchspacing
+
+% Títulos das listas
+\renewcommand{\listfigurename}{Lista de ilustrações}
+\renewcommand{\listtablename}{Lista de tabelas}
+
+% -----------------------------------------------------------------------------
+% Capa e folha de rosto (layout da monografia original)
+%   Capa: logo + instituição no topo; autor, título, local e ano em negrito.
+%   Folha de rosto: autor, título, natureza do trabalho, orientador, local, ano.
+% -----------------------------------------------------------------------------
+\renewcommand{\imprimircapa}{%
+  \begin{capa}%
+    \center
+    \ABNTEXchapterfont\normalsize
+    \imprimirinstituicao
+    \vfill
+    \imprimirautor
+    \vfill
+    \begin{center}
+      \ABNTEXchapterfont\normalsize\imprimirtitulo
+    \end{center}
+    \vfill
+    \imprimirlocal\par
+    \imprimirdata
+    \vspace*{1cm}
+  \end{capa}%
+}
+
+\makeatletter
+\renewcommand{\folhaderostocontent}{%
+  \begin{center}
+    {\ABNTEXchapterfont\normalsize\imprimirautor}
+
+    \vspace*{\fill}\vspace*{\fill}
+    \begin{center}
+      \ABNTEXchapterfont\normalsize\imprimirtitulo
+    \end{center}
+    \vspace*{\fill}
+
+    \hspace{.45\textwidth}
+    \begin{minipage}{.5\textwidth}
+      \SingleSpacing
+      \imprimirpreambulo
+    \end{minipage}%
+    \vspace*{\fill}
+
+    {\normalsize\imprimirorientadorRotulo~\imprimirorientador\par}
+    \vspace*{\fill}
+
+    {\ABNTEXchapterfont\normalsize\imprimirlocal}\par
+    {\ABNTEXchapterfont\normalsize\imprimirdata}
+    \vspace*{1cm}
+  \end{center}%
+}
+\makeatother
+
+% Lista de siglas: mesmo estilo de capítulo sem número das outras listas
+\renewcommand*{\glossarysection}[2][]{\pretextualchapter{#2}}
+
+% Estilo da lista de siglas: SIGLA  Descrição. 10, 12--14
+% (feito com \begin{list}, sem longtable, para não consumir o contador de tabelas)
+\newcommand*{\siglaslabel}[1]{\textnormal{#1}\hfil}
+\newglossarystyle{abntsiglas}{%
+  \renewenvironment{theglossary}{%
+    \begin{list}{}{%
+      \setlength{\labelwidth}{2.3cm}%
+      \setlength{\leftmargin}{2.5cm}%
+      \setlength{\labelsep}{0.2cm}%
+      \setlength{\itemindent}{0pt}%
+      \setlength{\itemsep}{0pt}%
+      \setlength{\parsep}{0pt}%
+      \let\makelabel\siglaslabel}}%
+    {\end{list}}%
+  \renewcommand*{\glossaryheader}{}%
+  \renewcommand*{\glsgroupheading}[1]{}%
+  \renewcommand*{\glsgroupskip}{}%
+  \renewcommand*{\glossentry}[2]{%
+    \item[\glsentryitem{##1}\glstarget{##1}{\glossentryname{##1}}]%
+    \glossentrydesc{##1}\glspostdescription\space ##2}%
+  \renewcommand*{\subglossentry}[3]{}%
+}
+
+% Citações entre parênteses em caixa mista: (Neumann; Laranjeiro; Bernardino, 2021)
+% (padrão atual da NBR 10520; sem isto o abntex2cite imprime
+% (NEUMANN; LARANJEIRO; BERNARDINO, 2021)).
+% A opção está declarada no final de referencias.bib (entrada ABNT-options).
+% Para voltar ao estilo antigo, apague esta linha.
+% (\AtBeginDocument é necessário: \citeoption grava no .aux, que só abre no \begin{document}.)
+\AtBeginDocument{\citeoption{citacao-caixa-mista}}
+
+% "Citado na página 10." / "Citado nas páginas 16, 17 e 23." nas referências
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+\renewcommand{\backref}{}
+\renewcommand*{\backrefalt}[4]{%
+  \ifcase #1 Nenhuma citação no texto.%
+  \or Citado na página #2.%
+  \else Citado nas páginas #2.%
+  \fi}
+\renewcommand*{\backrefsep}{, }
+\renewcommand*{\backreftwosep}{ e }
+\renewcommand*{\backreflastsep}{ e }
+
+% Hyperlinks (sem caixas coloridas) e metadados do PDF
+\makeatletter
+\hypersetup{
+  pdftitle   = {\@title},
+  pdfauthor  = {\@author},
+  pdfsubject = {Monografia - UNEB},
+  pdfcreator = {abnTeX2 + Tectonic},
+  hidelinks,
+  bookmarksdepth = 4
+}
+\makeatother
+
+% Blocos de código
+\lstset{
+  basicstyle       = \ttfamily\small,
+  numbers          = left,
+  numberstyle      = \tiny,
+  numbersep        = 6pt,
+  frame            = single,
+  captionpos       = t,
+  breaklines       = true,
+  columns          = fullflexible,
+  keepspaces       = true,
+  showstringspaces = false,
+  xleftmargin      = 1.6em,
+  framexleftmargin = 1.6em,
+  tabsize          = 2
+}
+\lstdefinelanguage{json}{
+  morestring = [b]",
+  sensitive  = true
+}
+% Para chamar de "Código" em vez de "Listing", descomente:
+% \renewcommand{\lstlistingname}{Código}
+
+% -----------------------------------------------------------------------------
+\begin{document}
+% -----------------------------------------------------------------------------
+\selectlanguage{brazil}
+
+% ========================  ELEMENTOS PRÉ-TEXTUAIS  ===========================
+\pretextual
+
+\imprimircapa
+\imprimirfolhaderosto*
+
+% --- Termo de anuência do orientador ----------------------------------------
+\pretextualchapter{Termo de anuência do orientador}
+\noindent
+Declaro, para os devidos fins, que li e revisei este trabalho e atesto sua
+qualidade como resultado parcial desta monografia. Confirmo que o referencial
+teórico apresentado é adequado e suficiente para fundamentar os objetivos
+propostos e que a metodologia científica utilizada, bem como os resultados
+esperados, são consistentes e possuem qualidade suficiente para submissão à
+banca examinadora do Trabalho de Conclusão de Curso I, no curso de Bacharelado
+em Sistemas de Informação.
+
+\vspace{2.5cm}
+\begin{center}
+  \rule{0.9\textwidth}{0.4pt}\\
+  \imprimirorientador\\
+  Orientador
+\end{center}
+\cleardoublepage
+
+% --- Resumo -------------------------------------------------------------------
+\begin{resumo}
+  \noindent Escreva aqui o resumo em português: contexto, problema, objetivo,
+  metodologia, resultados e conclusão, em um único parágrafo, com 150 a 500
+  palavras (NBR 6028).
+
+  \vspace{\baselineskip}
+  \noindent\textbf{Palavras-chave}: palavra um; palavra dois; palavra três.
+\end{resumo}
+
+% --- Abstract -----------------------------------------------------------------
+\begin{resumo}[Abstract]
+  \begin{otherlanguage*}{english}
+    \noindent Write the English abstract here.
+
+    \vspace{\baselineskip}
+    \noindent\textbf{Keywords}: keyword one; keyword two; keyword three.
+  \end{otherlanguage*}
+\end{resumo}
+
+% --- Listas -------------------------------------------------------------------
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+% Só aparecem as siglas usadas com \gls{...} no texto.
+\printnoidxglossary[type=\acronymtype, title={Lista de abreviaturas e siglas}, style=abntsiglas]
+\cleardoublepage
+
+% --- Sumário ------------------------------------------------------------------
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ============================  ELEMENTOS TEXTUAIS  ============================
+\textual
+
+\input{capitulos/01-introducao}
+\input{capitulos/02-fundamentacao}
+\input{capitulos/03-metodologia}
+\input{capitulos/04-descricao-projeto}
+\input{capitulos/05-resultados-esperados}
+\input{capitulos/06-resultados-preliminares}
+\input{capitulos/07-conclusao}
+\input{capitulos/08-cronograma}
+
+% ===========================  ELEMENTOS PÓS-TEXTUAIS  =========================
+\postextual
+
+\bibliography{referencias}
+
+% Apêndices e anexos (descomente se precisar):
+% \begin{apendicesenv}
+%   \partapendices
+%   \chapter{Título do primeiro apêndice}
+%   Texto do apêndice.
+% \end{apendicesenv}
+%
+% \begin{anexosenv}
+%   \partanexos
+%   \chapter{Título do primeiro anexo}
+%   Texto do anexo.
+% \end{anexosenv}
+
+\end{document}
