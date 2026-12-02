@@ -24,23 +24,23 @@
 
 # Ordem de escrita
 
-- Cronograma
+- [x] Cronograma
 
-- Fundamentacao Teorica
+- [ ] Fundamentacao Teorica
 
-- Trabalhos Correlatos
+- [ ] Trabalhos Correlatos
 
-- Metodologia
+- [ ] Metodologia
 
-- Descricao do Projeto
+- [ ] Descricao do Projeto
 
-- Conclusao
+- [ ] Conclusao
 
-- Introducao
+- [ ] Introducao
 
-- Resultados Esperados
+- [ ] Resultados Esperados
 
-- Resultados Preliminares
+- [ ] Resultados Preliminares
 
 # Modelo geral de estrutura de monografia (Alysson, Cafe)
 
