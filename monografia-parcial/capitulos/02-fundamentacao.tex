@@ -1,24 +1,47 @@
 \chapter{Fundamentação Teórica}
 
-\section{Evolução de Modelos de Inteligência Artificial}
+\section{Processamento de Linguagem Natural}
 
-A Inteligência Artificial está cada vez mais presente na sociedade, permeando o dia a dia das pessoas de forma crescente, seja em suas vidas pessoais, profissionais e no seu psicológico. Ainda assim, é de notável ponto de atenção o fato de poucos tipos de arquiteturas de IA serem conhecidas tanto pela população em geral quanto por pesquisadores, tendo \textit{LLMs (Large Language Models)} representação preponderante na pesquisa e no imaginário popular. No entanto, LLMs são apenas um tipo de modelo dentro os vários disponíveis atualmente, assim como nem sempre os melhores para todas as tarefas.
+A Inteligência Artificial está cada vez mais presente na sociedade, permeando o dia a dia das pessoas de forma crescente, seja em suas vidas pessoais, profissionais e no seu psicológico. A IA impacta diretamente a vida dos indivíduos, ao trazer mais eficiência em determinadas tarefas e a capacidade de processamento contextual de dados de forma imprecedente. Nesse âmbito, entra em notável importância o campo de Processamento de Linguagem Natural, o qual revolucionou o campo da tecnologia ao permitir o processamento eficiente de texto, trazendo tanto dados estruturados quanto não estruturados no centro da atenção da Inteligência Artificial. Tal campo é definido como o campo de estudo de processamento por máquina de linguagem natural, ou seja, linguagem nativa de seres humanos, ao contrário de linguagens formais e simbólicas tais como as linguagens de programação e matemática \cite{caseli}, e se propôe a lidar com um desafio notável na Computação, dado que tais linguagens naturais são notadamente ambíguas estruturalmente e humanamente impossíveis de ser reconhecidas em sua totalidade a partir de regras fixas.
+
+Entretanto, mesmo com a grande gama de soluções IA presentes no mundo atual, é de notável ponto de atenção o fato de poucos tipos de arquiteturas de IA serem conhecidas tanto pela população em geral, tendo \textit{LLMs (Large Language Models)} representação preponderante na pesquisa e no imaginário popular. No entanto, LLMs são apenas um tipo de modelo dentro os vários disponíveis atualmente, assim como nem sempre os melhores para todas as tarefas \cite{deshpande}, sendo apenas representantes de uma arquitetura de IA específica dentre muitas outras criadas ao longo da história.
+
+A origem dos modelos de IA está longe de ser recente, tendo início em meados do século 20 a partir da popularização de sistemas complexos baseados em regras fixas (heurísticas). Com o passar do tempo, modelos baseados em estatística elevaram o processamento de linguagem natural a um novo patamar, ao permitir aprendizado a partir de conjuntos de dados. Em seguida, redes neurais revolucionaram a área ao permitir o aprendizado dos modelos diretamente a partir do texto, sem a necessidade de \textit{features} feitas manualmente, até que no final dos anos 2010 a arquitetura \textit{Transformers} consolidou um novo paradigma que culminou em modelos avançados como os modelos de linguagem generativos. A Figura 1 mostra os períodos históricos nos quais esses modelos mais se destacaram em popularidade.
+
+\begin{figure}[H]
+  \caption{Título}\label{fig:rotulo}
+  \begin{center}
+    \imagemouplaceholder[0.5\linewidth]{figuras/nlp_three_eras.png}
+  \end{center}
+  \fonte{QuiddityML (2026).}
+\end{figure}
+
 
 Dentre os modelos do tipo \textit{Transformer,} tem-se:
 
 \begin{itemize}
-\item Modelos \textit{encoder-decoder:} correspondentes ao \textit{transformer} original, consistindo de um par de componentes correspondente ao \textit{encoder} e ao \textit{decoder,} sendo amplamente utilizados para tarefas de conversão de um texto de entrada em outro baseado no sentido. Exemplos de aplicações são modelos de tradução entre idiomas, modelos de sumarização de textos, e dados modelos mais atuais multimodais, de conversão entre modos, tais os modelos de ASR \textit{Automatic Speech Recognition,} tais como \textit{whisper.cpp} e \textit{OpenAI Whisper,} que realizam conversão de texto para voz.
+\item Modelos \textit{encoder-decoders:} correspondentes ao \textit{transformer} original, consistindo de um par de componentes correspondente ao \textit{encoder} e ao \textit{decoder,} sendo amplamente utilizados para tarefas de conversão de um texto de entrada em outro baseado no sentido. Exemplos de aplicações são modelos de tradução entre idiomas, modelos de sumarização de textos, e dados modelos mais atuais multimodais, de conversão entre modos, tais os modelos de ASR \textit{Automatic Speech Recognition,} tais como \textit{whisper.cpp} e \textit{OpenAI Whisper,} que realizam conversão de texto para voz.
+\item Modelos \textit{decoders:} adaptação do \textit{transformer} original, amplamente representada pelo \textit{ChatGPT} e demais modelos ditos generativos.
+\item Modelos \textit{encoders:} modelos ditos de classificação.
 \end{itemize}
 
-Em particular, modelos do tipo \textit{Encoder,} baseados na arquitetura \textit{Transformer,} continuam sendo relevantes na pesquisa, mesmo \textit{LLMs} sendo utilizados para muitas tarefas as quais os \textit{Encoders} performam melhor. Tratam-se de modelos que, ao invés de gerar ou completar texto, retornam categorias ou classificações para uma dada entrada, como texto, podendo ser aplicados em situações tais como:
+Em particular, modelos do tipo \textit{Encoder} continuam sendo relevantes na pesquisa, mesmo \textit{LLMs} sendo utilizados para muitas tarefas as quais os \textit{Encoders} performam melhor. Tratam-se de modelos que, ao invés de gerar ou completar texto, retornam categorias ou classificações para uma dada entrada, como texto, podendo ser aplicados em situações reais tais como
 
 \begin{itemize}
-  \item Retornar o sentimento geral de uma avaliação de um produto em uma loja \textit{virtual}, classificado em positivo, neutro ou negativo.
-  \item Retornar categorias correspondentes a possíveis quadros clínicos observados a partir de dados de prontuário médico.
-  \item Retornar nomes de partes interessadas em contratos públicos de licitação para análise posterior de fiscais de contratos.
+  \item Retornar o sentimento geral de uma avaliação de um produto em uma loja \textit{virtual}, classificado em positivo, neutro ou negativo (análise de sentimento).
+  \item Retornar categorias correspondentes a possíveis quadros clínicos observados a partir de dados de prontuário médico (classificação de \textit{tokens}).
+  \item Retornar nomes de partes interessadas em contratos públicos de licitação para análise posterior de fiscais de contratos (reconhecimento de entidades nomeadas).
 \end{itemize}
 
 É importante destacar que, dado a avanços nessa categoria de modelos, entradas que podem ser fornecidas podem ser multimodais a depender do modelo, podendo ser utilizados não só texto mas também imagens, áudio e vídeo. Por fim, é imprescindível sinalizar limitações de tais modelos, tal como a necessidade de treinamento com dados rotulados o mais condizentes possíveis com o domínio no qual serão usados.
+
+O treinamento consiste em dois passos: um pré-treinamento em um conjunto geralmente massivo de dados, seguido de um processo de \textit{fine-tuning,} um ajuste fino, em um \textit{dataset} com dados rotulados para o desempenho de tarefas específicas. Grande parte dos \textit{datasets} utilizados para modelos de uso geral são feitos a partir de iniciativas de interesse coletivo, acompanhadas de investimento, a partir de iniciativas de \textit{crowdsourcing,} por exemplo. Uma outra estratégia é a utilização de traduções supervisionadas de \textit{datasets} existentes para a criação de novos em outros idiomas. Independente da estratégia, a corretude dos dados rotulados a serem utizados para o treinamento é de fundamental importância e inegociável.
+
+No âmbito do Processamento de Linguagem emerge o viés da língua inglesa. Dado que a língua inglesa é a língua franca da pesquisa em escala mundial, é um fato que a pesquisa e desenvolvimento de modelos e técnicas de processamento de linguagem natural em idiomas diferentes do inglês é feito em volume menor do que poderia ser, sendo modelos de fronteira personalizados lançados geralmente para inferênci no idioma inglês. Dado esse fato, a pesquisa em NLP para idiomas diversos tem fundamental importância, sendo trabalhos que estudam idiomas de países em desenvolvimento e dialetos regionais de fundamental importância. 
+
+É importante distinguir que o volume de ferramentas e dados disponíveis para NLP nos diversos idiomas não está ligado unicamente a número de falantes da língua. Nesse aspecto, a literatura atual mostra terminologias definidas para idiomas em NLP: idiomas de alto recurso \textit{(high-resource)} e de baixo recurso \textit{(low-resource)}, sendo os idiomas os de alto recurso dessa forma classificados devido a grandes volumes de textos digitalizados e \textit{datasets} anotados, assim como modelos pré-treinados: a exemplo do inglês, espanhol e mandarim. A maioria dos idiomas do resto do mundo são classificados como de baixo recurso, incluindo além de línguas de países com poucos falantes, línguas indígenas e dialetos regionais sub-representados no seu território de origem. Iniciativas como da \textit{Microsoft Research} \cite{joshi} mostram esforços em criar taxonomias de idiomas, e esse estudo em particular mostra a língua portuguesa como bem representada, no entanto ainda uma posição abaixo da categoria de línguas mais representadas. A classe 4, a qual na qual o Português é classificado, é definida como uma classe de idiomas com grande volume de dados não rotulados de treinamento, mostrando grande potencial.
+
+Para sanar essa dificuldade associada à baixa representação de certos idiomas em \textit{datasets} específicos, estratégias como a tradução de \textit{datasets} existentes de outras línguas. No entanto, a perda, comprometimento de informação é um risco possível em tais estratégias. Uma outra alternativa é a transferência interlinguística \textit{(cross-lingual transfer),} técnica na qual aproveita-se modelos multilíngues, treinados em idiomas similares ou próximos morfossintaticamente, para realizar processamento em idiomas não vistos ou pouco vistos durante o treinamento: tal estratégia é consolidada muitas vezes a partir de modelos ditos multilíngues. Modelos multilíngues de Inteligência Artificial já são realidade para a maioria das pessoas atualmente, a exemplo do GPT, modelo generativo utilizado amplamente para conversas. No entanto, no caso dos modelos \textit{encoders,} o alinhamento entre o idioma de treinamento e o texto de entrada é fundamental para boa qualidade de resultados.
 
 \subsection{Modelos \textit{Transformers Encoders}}
 
@@ -28,11 +51,18 @@ Em particular, modelos do tipo \textit{Encoder,} baseados na arquitetura \textit
 
 \section{Compreensão de Leitura por Máquina}
 
-Nesse sentido, \textit{Machine Reading Comprehension} (Compreensão de leitura por máquina), é a área de inteligência artificial e processamento de linguagem natural que ensina sistemas a ler textos, interpretar sentido e responder perguntas com base nos mesmos.
+Nesse sentido, \textit{Machine Reading Comprehension} (Compreensão de leitura por máquina), é a área de inteligência artificial e processamento de linguagem natural que ensina sistemas a ler textos, interpretar sentido e responder perguntas com base em passagens. Difere-se do RAG \textit{Retrieval Augmented Generation} e demais estratégias de busca pelos seguintes aspectos:
+
+\begin{itemize}
+  \item Não utiliza modelo generativo para resumir ou sumarizar a resposta: a resposta encontrada para uma pergunta no texto de entrada é exata e baseada em um trecho exato da passagem. No entanto, um modelo generativo pode ser utilizado para determinar a localização exata da resposta.
+  \item Não envolve busca em contexto externo \cite{le}, pré ou pós processamento dos textos de entrada: a compreensão de leitura por máquina diz respeito somente ao momento em que a resposta é extraída da passagem de texto definida.
+\end{itemize}
 
 \subsection{\textit{Question Answering} Extrativo}
 
 Listar aqui as formas de se fazer QA Extrativo, com benefícios e malefícios cada.
+
+SQuAD v1 \cite{squad1} e SQuAD v2 \cite{squad2}
 
 \section{Treinamento de Modelos de Classificação Textual}
 
@@ -42,6 +72,10 @@ Texto da seção. Siglas como \gls{api}, \gls{rest} e \gls{http} podem ser
 usadas livremente.
 
 \section{Trabalhos Correlatos}
+
+\subsection{Aplicações de Modelos de Classificação Textual}
+
+Diversos trabalhos aplicam tais modelos \textit{encoders} em \textit{pipelines} integradas a fim de resolver tarefas complexas. Tal como visto em \cite{sharma}, é possível usar tais modelos para monitoramento de ocorrências de desastres naturais no âmbito das redes sociais a partir de análises de sentimento para identificar comoção popular e reconhecimento de entidades nomeadas para extração de nomes de localização afetadas. É observável que o uso de modelos \textit{encoders} pode impactar beneficamente em iniciativas de interesse coletivo tais como essa.
 
 Compare os trabalhos encontrados na literatura com a sua proposta.
 
