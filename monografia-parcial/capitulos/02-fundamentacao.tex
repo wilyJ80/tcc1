@@ -8,15 +8,6 @@ Entretanto, mesmo com a grande gama de soluções IA presentes no mundo atual, �
 
 A origem dos modelos de IA está longe de ser recente, tendo início em meados do século 20 a partir da popularização de sistemas complexos baseados em regras fixas (heurísticas). Com o passar do tempo, modelos baseados em estatística elevaram o processamento de linguagem natural a um novo patamar, ao permitir aprendizado a partir de conjuntos de dados. Em seguida, redes neurais revolucionaram a área ao permitir o aprendizado dos modelos diretamente a partir do texto, sem a necessidade de \textit{features} feitas manualmente, até que no final dos anos 2010 a arquitetura \textit{Transformers} consolidou um novo paradigma que culminou em modelos avançados como os modelos de linguagem generativos. A Figura 1 mostra os períodos históricos nos quais esses modelos mais se destacaram em popularidade.
 
-\begin{figure}[H]
-  \caption{Título}\label{fig:rotulo}
-  \begin{center}
-    \imagemouplaceholder[0.5\linewidth]{figuras/nlp_three_eras.png}
-  \end{center}
-  \fonte{QuiddityML (2026).}
-\end{figure}
-
-
 Dentre os modelos do tipo \textit{Transformer,} tem-se:
 
 \begin{itemize}
@@ -25,7 +16,7 @@ Dentre os modelos do tipo \textit{Transformer,} tem-se:
 \item Modelos \textit{encoders:} modelos ditos de classificação.
 \end{itemize}
 
-Em particular, modelos do tipo \textit{Encoder} continuam sendo relevantes na pesquisa, mesmo \textit{LLMs} sendo utilizados para muitas tarefas as quais os \textit{Encoders} performam melhor. Tratam-se de modelos que, ao invés de gerar ou completar texto, retornam categorias ou classificações para uma dada entrada, como texto, podendo ser aplicados em situações reais tais como
+Em particular, modelos do tipo \textit{Encoder} continuam sendo relevantes na pesquisa, mesmo \textit{LLMs} sendo utilizados para muitas tarefas as quais os \textit{Encoders} performam melhor. Tratam-se de modelos que, ao invés de gerar ou completar texto, retornam categorias ou classificações para uma dada entrada, como texto, podendo ser aplicados em situações reais tais como:
 
 \begin{itemize}
   \item Retornar o sentimento geral de uma avaliação de um produto em uma loja \textit{virtual}, classificado em positivo, neutro ou negativo (análise de sentimento).
@@ -33,15 +24,37 @@ Em particular, modelos do tipo \textit{Encoder} continuam sendo relevantes na pe
   \item Retornar nomes de partes interessadas em contratos públicos de licitação para análise posterior de fiscais de contratos (reconhecimento de entidades nomeadas).
 \end{itemize}
 
-É importante destacar que, dado a avanços nessa categoria de modelos, entradas que podem ser fornecidas podem ser multimodais a depender do modelo, podendo ser utilizados não só texto mas também imagens, áudio e vídeo. Por fim, é imprescindível sinalizar limitações de tais modelos, tal como a necessidade de treinamento com dados rotulados o mais condizentes possíveis com o domínio no qual serão usados.
+É importante destacar que, dado a avanços nessa categoria de modelos, entradas que podem ser fornecidas podem ser multimodais a depender do modelo, podendo ser utilizados não só texto mas também imagens, áudio e vídeo, sendo este trabalho entretanto centrado no processamento de texto. Por fim, é imprescindível sinalizar limitações de tais modelos, tal como a necessidade de treinamento com dados rotulados o mais condizentes possíveis com o domínio no qual serão usados.
+
+Diversos avanços continuam sendo realizados no âmbito dos modelos \textit{encoders,} e as LLMs estão longe de ser a arquitetura definitiva para todos os problemas, não tornando as demais obsoletas. A partir do crescente interesse da comunidade de tecnologia de modelos de classificação \textit{zero shot} (isto é, modelos que categorizam textos de entrada a partir de rótulos não vistos durante o treinamento), novas aplicações de modelos BERT emergiram, tal como o Laya, baseado na variante do BERT denominada ModernBERT. Outras aplicações dignas de notável atenção são, por exemplo, o Ettin Reranker, um \textit{reranker} de texto que conta com o ModernBERT em sua composição, que a partir dos ganhos computacionais provenientes do ModernBERT, superou demais modelos de estado da arte em \textit{benchmarks} como o MTEB Retrieval para faixas de quantidade de parâmetros de até 1 bilhão. Um etalhe importante a ser destacado é que tais \textit{rerankers} são originalmente treinados somente para a inferência na língua inglesa.
 
 O treinamento consiste em dois passos: um pré-treinamento em um conjunto geralmente massivo de dados, seguido de um processo de \textit{fine-tuning,} um ajuste fino, em um \textit{dataset} com dados rotulados para o desempenho de tarefas específicas. Grande parte dos \textit{datasets} utilizados para modelos de uso geral são feitos a partir de iniciativas de interesse coletivo, acompanhadas de investimento, a partir de iniciativas de \textit{crowdsourcing,} por exemplo. Uma outra estratégia é a utilização de traduções supervisionadas de \textit{datasets} existentes para a criação de novos em outros idiomas. Independente da estratégia, a corretude dos dados rotulados a serem utizados para o treinamento é de fundamental importância e inegociável.
 
 No âmbito do Processamento de Linguagem emerge o viés da língua inglesa. Dado que a língua inglesa é a língua franca da pesquisa em escala mundial, é um fato que a pesquisa e desenvolvimento de modelos e técnicas de processamento de linguagem natural em idiomas diferentes do inglês é feito em volume menor do que poderia ser, sendo modelos de fronteira personalizados lançados geralmente para inferênci no idioma inglês. Dado esse fato, a pesquisa em NLP para idiomas diversos tem fundamental importância, sendo trabalhos que estudam idiomas de países em desenvolvimento e dialetos regionais de fundamental importância. 
 
-É importante distinguir que o volume de ferramentas e dados disponíveis para NLP nos diversos idiomas não está ligado unicamente a número de falantes da língua. Nesse aspecto, a literatura atual mostra terminologias definidas para idiomas em NLP: idiomas de alto recurso \textit{(high-resource)} e de baixo recurso \textit{(low-resource)}, sendo os idiomas os de alto recurso dessa forma classificados devido a grandes volumes de textos digitalizados e \textit{datasets} anotados, assim como modelos pré-treinados: a exemplo do inglês, espanhol e mandarim. A maioria dos idiomas do resto do mundo são classificados como de baixo recurso, incluindo além de línguas de países com poucos falantes, línguas indígenas e dialetos regionais sub-representados no seu território de origem. Iniciativas como da \textit{Microsoft Research} \cite{joshi} mostram esforços em criar taxonomias de idiomas, e esse estudo em particular mostra a língua portuguesa como bem representada, no entanto ainda uma posição abaixo da categoria de línguas mais representadas. A classe 4, a qual na qual o Português é classificado, é definida como uma classe de idiomas com grande volume de dados não rotulados de treinamento, mostrando grande potencial.
+É importante distinguir que o volume de ferramentas e dados disponíveis para NLP nos diversos idiomas não está ligado unicamente a número de falantes da língua. Nesse aspecto, a literatura atual mostra terminologias definidas para idiomas em NLP: idiomas de alto recurso \textit{(high-resource)} e de baixo recurso \textit{(low-resource)}, sendo os idiomas os de alto recurso dessa forma classificados devido a grandes volumes de textos digitalizados e \textit{datasets} anotados, assim como modelos pré-treinados: a exemplo do inglês, espanhol e mandarim. A maioria dos idiomas do resto do mundo são classificados como de baixo recurso, incluindo além de línguas de países com poucos falantes, línguas indígenas e dialetos regionais sub-representados no seu território de origem. Iniciativas como da \textit{Microsoft Research} \cite{joshi} mostram esforços em criar taxonomias de idiomas, e esse estudo em particular mostra a língua portuguesa como bem representada, no entanto ainda uma posição abaixo da categoria de línguas mais representadas. A classe 4, a qual na qual o Português é classificado nesse estudo, é definida como uma classe de idiomas com grande volume de dados não rotulados de treinamento, mostrando grande potencial.
 
 Para sanar essa dificuldade associada à baixa representação de certos idiomas em \textit{datasets} específicos, estratégias como a tradução de \textit{datasets} existentes de outras línguas. No entanto, a perda, comprometimento de informação é um risco possível em tais estratégias. Uma outra alternativa é a transferência interlinguística \textit{(cross-lingual transfer),} técnica na qual aproveita-se modelos multilíngues, treinados em idiomas similares ou próximos morfossintaticamente, para realizar processamento em idiomas não vistos ou pouco vistos durante o treinamento: tal estratégia é consolidada muitas vezes a partir de modelos ditos multilíngues. Modelos multilíngues de Inteligência Artificial já são realidade para a maioria das pessoas atualmente, a exemplo do GPT, modelo generativo utilizado amplamente para conversas. No entanto, no caso dos modelos \textit{encoders,} o alinhamento entre o idioma de treinamento e o texto de entrada é fundamental para boa qualidade de resultados.
+
+Além da questão do suporte ao idioma por parte de modelos como o BERT, um outro problema é o limite de \textit{tokens} suportado por esses modelos, limitando os tamanhos dos textos de entrada que os mesmos podem processar (no caso do BERT original, 512 \textit{tokens}. Esse limite se dá a partir de características intrínsecas dos modelos baseados na arquitetura \textit{transformer,} na qual o mecanismo de atenção escala de forma quadrática a nível de complexidade computacional.
+
+\begin{equation}
+    \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+\end{equation}
+
+Para uma sequência de entrada de comprimento $n$ e dimensão interna $d_k$, as matrizes de consulta ($Q$) e chave ($K$) possuem dimensões $n \times d_k$. O produto matricial $QK^T$ resulta em uma matriz de atenção de tamanho $n \times n$, comparando cada \textit{token} com todos os outros da sequência.
+
+Consequentemente, a complexidade assintótica da camada escala da seguinte forma:
+\begin{itemize}
+    \item \textbf{Complexidade de Tempo (Computação):} $\mathcal{O}(n^2 \cdot d)$
+    \item \textbf{Complexidade de Espaço (Memória):} $\mathcal{O}(n^2)$
+\end{itemize}
+
+Onde $n$ representa o número de \textit{tokens} (limitado a $n \leq 512$ no BERT original) e $d$ é a dimensão oculta do modelo. Devido ao termo $n^2$, dobrar o tamanho da sequência quadruplica o consumo de memória e o custo computacional da atenção.
+
+Dado esse fato, dentre as evoluções da arquitetura do BERT original, destaca-se o ModernBERT, por suportar processar sequências até 8192 \textit{tokens.} Tal fato se deve a estratégias tal como o emprego do \textit{Flash Attention,} algoritmo otimizado para cálculo de atenção em modelos \textit{transformer,} assim como as \textit{Rotary Positional Embeddings (RoPE)}, técnica que traz a possibilidade de tornar possível aos \textit{transformers} determinar a localização das palavras a partir da rotação dos \textit{embeddings} ao invés de atribuir números a elas, o que permite aos modelos naturalmente identificar a distância entre os \textit{tokens} e escalar para textos mais longos sem uma penalidade tão grande por conta da complexidade.
+
+A janela de contexto, isto é, a capacidade de processamento de textos de entrada, expandida pelas evoluções do BERT original como o ModernBERT torna possível, por exemplo, a leitura por parte de um modelo de uma página de PDF inteira, que comumente excede o limite de 512 \textit{tokens,} aumentando a possibilidade de aplicação de tais modelos ao processamento de uma ampla gama de documentos não estruturados presentes no mundo real, sem a necessidade de emprego de técnicas de ``fatiamento'' \textit{splitting} de texto agressivas e suscetíveis a erros e perda de informação.
 
 \subsection{Modelos \textit{Transformers Encoders}}
 
