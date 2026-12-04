@@ -24,13 +24,31 @@ Em particular, modelos do tipo \textit{Encoder} continuam sendo relevantes na pe
   \item Retornar nomes de partes interessadas em contratos públicos de licitação para análise posterior de fiscais de contratos (reconhecimento de entidades nomeadas).
 \end{itemize}
 
+Existe uma diversa variadade de tarefas que os \textit{encoders} como o BERT podem desempenhar.
+
+\begin{figure}[H]
+  \caption{Tarefas a partir do ajuste fino}\label{fig:rotulo}
+  \begin{center}
+    \includegraphics[width=0.8\textwidth]{figuras/dilmeganifine.png}
+  \end{center}
+  \fonte{DILMEGANI (2022).}
+\end{figure}
+
 Diversos trabalhos aplicam tais modelos \textit{encoders} em \textit{pipelines} integradas a fim de resolver tarefas complexas. Tal como visto em \cite{sharma}, é possível usar tais modelos para monitoramento de ocorrências de desastres naturais no âmbito das redes sociais a partir de análises de sentimento para identificar comoção popular e reconhecimento de entidades nomeadas para extração de nomes de localização afetadas. É observável que o uso de modelos \textit{encoders} pode impactar beneficamente em iniciativas de interesse coletivo tais como essa.
 
 É importante destacar que, dado a avanços nessa categoria de modelos, entradas que podem ser fornecidas podem ser multimodais a depender do modelo, podendo ser utilizados não só texto mas também imagens, áudio e vídeo, sendo este trabalho entretanto centrado no processamento de texto. Por fim, é imprescindível sinalizar limitações de tais modelos, tal como a necessidade de treinamento com dados rotulados o mais condizentes possíveis com o domínio no qual serão usados.
 
 Diversos avanços continuam sendo realizados no âmbito dos modelos \textit{encoders,} e as LLMs estão longe de ser a arquitetura definitiva para todos os problemas, não tornando as demais obsoletas. A partir do crescente interesse da comunidade de tecnologia de modelos de classificação \textit{zero shot} (isto é, modelos que categorizam textos de entrada a partir de rótulos não vistos durante o treinamento), novas aplicações de modelos BERT emergiram, tal como o Laya \cite{laya}, baseado na variante do BERT denominada ModernBERT. Outras aplicações dignas de notável atenção são, por exemplo, o Ettin Reranker \cite{ettin}, um \textit{reranker} de texto que conta com o ModernBERT em sua composição, que a partir dos ganhos computacionais provenientes do ModernBERT, superou demais modelos de estado da arte em \textit{benchmarks} como o MTEB Retrieval para faixas de quantidade de parâmetros de até 1 bilhão. Um etalhe importante a ser destacado é que tais \textit{rerankers} são originalmente treinados somente para a inferência na língua inglesa.
 
-O treinamento de modelos \textit{transformers} consiste em dois passos: um pré-treinamento em um conjunto geralmente massivo de dados, seguido de um processo de \textit{fine-tuning,} um ajuste fino, em um \textit{dataset} com dados rotulados para o desempenho de tarefas específicas. Grande parte dos \textit{datasets} utilizados para modelos de uso geral são feitos a partir de iniciativas de interesse coletivo, acompanhadas de investimento, a partir de iniciativas de \textit{crowdsourcing,} por exemplo. Uma outra estratégia é a utilização de traduções supervisionadas de \textit{datasets} existentes para a criação de novos em outros idiomas. Independente da estratégia, a corretude dos dados rotulados a serem utizados para o treinamento é de fundamental importância e inegociável. Conjuntos de dados de treinamento nativos no idioma a ser utilizado são a melhor opção para a construção de um modelo \cite{ambala}.
+O treinamento de modelos \textit{transformers} consiste em dois passos: um pré-treinamento em um conjunto geralmente massivo de dados, seguido de um processo de \textit{fine-tuning,} um ajuste fino, em um \textit{dataset} com dados rotulados para o desempenho de tarefas específicas. Grande parte dos \textit{datasets} utilizados para modelos de uso geral são feitos a partir de iniciativas de interesse coletivo, acompanhadas de investimento, a partir de iniciativas de \textit{crowdsourcing,} por exemplo. Uma outra estratégia é a utilização de traduções supervisionadas de \textit{datasets} existentes para a criação de novos em outros idiomas. Independente da estratégia, a corretude dos dados rotulados a serem utizados para o treinamento é de fundamental importância e inegociável para a melhor qualidade dos resultados. Conjuntos de dados de treinamento nativos no idioma a ser utilizado são a melhor opção para a construção de um modelo \cite{ambala}.
+
+\begin{figure}[H]
+  \caption{Etapas de Treinamento}\label{fig:rotulo2}
+  \begin{center}
+    \includegraphics[width=0.6\textwidth]{figuras/dilmeganipreandfine.png}
+  \end{center}
+  \fonte{DILMEGANI (2022).}
+\end{figure}
 
 No âmbito do Processamento de Linguagem emerge o viés da língua inglesa. Dado que a língua inglesa é a língua franca da pesquisa em escala mundial, é um fato que a pesquisa e desenvolvimento de modelos e técnicas de processamento de linguagem natural em idiomas diferentes do inglês é feito em volume menor do que poderia ser, sendo modelos de fronteira personalizados lançados geralmente para inferênci no idioma inglês. Dado esse fato, a pesquisa em NLP para idiomas diversos tem fundamental importância, sendo trabalhos que estudam idiomas de países em desenvolvimento e dialetos regionais de fundamental importância. 
 
