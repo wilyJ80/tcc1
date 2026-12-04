@@ -38,6 +38,12 @@
 
 - [ ] Introducao
 
+    - [ ] Problema de pesquisa
+
+    - [ ] Delimitacao
+
+    - [ ] Hipoteses
+
 - [ ] Resultados Esperados
 
 - [ ] Resultados Preliminares
