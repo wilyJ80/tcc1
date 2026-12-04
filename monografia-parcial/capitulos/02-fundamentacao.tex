@@ -24,6 +24,8 @@ Em particular, modelos do tipo \textit{Encoder} continuam sendo relevantes na pe
   \item Retornar nomes de partes interessadas em contratos públicos de licitação para análise posterior de fiscais de contratos (reconhecimento de entidades nomeadas).
 \end{itemize}
 
+Diversos trabalhos aplicam tais modelos \textit{encoders} em \textit{pipelines} integradas a fim de resolver tarefas complexas. Tal como visto em \cite{sharma}, é possível usar tais modelos para monitoramento de ocorrências de desastres naturais no âmbito das redes sociais a partir de análises de sentimento para identificar comoção popular e reconhecimento de entidades nomeadas para extração de nomes de localização afetadas. É observável que o uso de modelos \textit{encoders} pode impactar beneficamente em iniciativas de interesse coletivo tais como essa.
+
 É importante destacar que, dado a avanços nessa categoria de modelos, entradas que podem ser fornecidas podem ser multimodais a depender do modelo, podendo ser utilizados não só texto mas também imagens, áudio e vídeo, sendo este trabalho entretanto centrado no processamento de texto. Por fim, é imprescindível sinalizar limitações de tais modelos, tal como a necessidade de treinamento com dados rotulados o mais condizentes possíveis com o domínio no qual serão usados.
 
 Diversos avanços continuam sendo realizados no âmbito dos modelos \textit{encoders,} e as LLMs estão longe de ser a arquitetura definitiva para todos os problemas, não tornando as demais obsoletas. A partir do crescente interesse da comunidade de tecnologia de modelos de classificação \textit{zero shot} (isto é, modelos que categorizam textos de entrada a partir de rótulos não vistos durante o treinamento), novas aplicações de modelos BERT emergiram, tal como o Laya \cite{laya}, baseado na variante do BERT denominada ModernBERT. Outras aplicações dignas de notável atenção são, por exemplo, o Ettin Reranker \cite{ettin}, um \textit{reranker} de texto que conta com o ModernBERT em sua composição, que a partir dos ganhos computacionais provenientes do ModernBERT, superou demais modelos de estado da arte em \textit{benchmarks} como o MTEB Retrieval para faixas de quantidade de parâmetros de até 1 bilhão. Um etalhe importante a ser destacado é que tais \textit{rerankers} são originalmente treinados somente para a inferência na língua inglesa.
@@ -56,12 +58,6 @@ Dado esse fato, dentre as evoluções da arquitetura do BERT original, destaca-s
 
 A janela de contexto, isto é, a capacidade de processamento de textos de entrada, expandida pelas evoluções do BERT original como o ModernBERT torna possível, por exemplo, a leitura por parte de um modelo de uma página de PDF inteira, que comumente excede o limite de 512 \textit{tokens,} aumentando a possibilidade de aplicação de tais modelos ao processamento de uma ampla gama de documentos não estruturados presentes no mundo real, sem a necessidade de emprego de técnicas de ``fatiamento'' \textit{splitting} de texto agressivas e suscetíveis a erros e perda de informação.
 
-\section{Modelos \textit{Transformers Encoders}}
-
-\section{Pesquisa em Modelos de Classificação Textual para Língua Portuguesa}
-
-\section{Processamento de Linguagem Natural e Inteligência Artificial}
-
 \section{Compreensão de Leitura por Máquina}
 
 Nesse sentido, \textit{Machine Reading Comprehension} (Compreensão de leitura por máquina), é a área de inteligência artificial e processamento de linguagem natural que ensina sistemas a ler textos, interpretar sentido e responder perguntas com base em passagens. Difere-se do RAG \textit{Retrieval Augmented Generation} e demais estratégias de busca pelos seguintes aspectos:
@@ -78,20 +74,3 @@ Dentre as tarefas que podem ser desempenhadas por modelos BERT, destaca-se o \te
 Tarefas de classificação, tais como QA Extrativo, podem ser feitas com tais modelos generativos, como LLMs. No entanto, resultados podem ser inferiores: tais modelos perdem atenção de tokens mais distantes, podendo causar “esquecimento” das informações ou alucinações. Por outro lado, modelos encoder-only tais como BERT podem retornar resultados de extração melhores, por terem um mecanismo de atenção bidirecional, que evita esse efeito \cite{deshpande, wei}. De forma geral, em comparação com LLMs, modelos BERT têm vantagens de custo, latência e não estarem expostos a alucinações, sendo tão bons ou até melhores para muitas tarefas por conta desse mecanismo de atenção \cite{norberto}, dispensando até mesmo fine-tuning no domínio a ser aplicado, mostrando o potencial de inferência do modelo para essa tarefa \cite{sharma}.
 
 Especialmente por esses motivo, os modelos encoder-only em geral dominam os benchmarks de QA Extrativo. SQuAD 2.0 (Stanford Question Answering Dataset) é um dataset muito utilizado em QA Extrativo \cite{le, deshpande, savant}, no qual o texto, a passagem da resposta e os índices dos caracteres na passagem da resposta fazem parte do conjunto de dados para treinar o modelo. EM (Exact Match) e token-level F1 são métricas comumente utilizadas para avaliação nessa tarefa específica \cite{savant}. Ainda sustentando o uso de modelos encoder-only, trabalhos existentes deixam muito claro que LLMs podem demonstrar imprecisão na detecção dos índices, resultando em desempenho pior que modelos BERT em benchmarks \cite{domain}.
-
-\section{Treinamento de Modelos de Classificação Textual}
-
-\section{Métricas de Avaliação}
-
-Texto da seção. Siglas como \gls{api}, \gls{rest} e \gls{http} podem ser
-usadas livremente.
-
-\section{Trabalhos Correlatos}
-
-\section{Aplicações de Modelos de Classificação Textual}
-
-Diversos trabalhos aplicam tais modelos \textit{encoders} em \textit{pipelines} integradas a fim de resolver tarefas complexas. Tal como visto em \cite{sharma}, é possível usar tais modelos para monitoramento de ocorrências de desastres naturais no âmbito das redes sociais a partir de análises de sentimento para identificar comoção popular e reconhecimento de entidades nomeadas para extração de nomes de localização afetadas. É observável que o uso de modelos \textit{encoders} pode impactar beneficamente em iniciativas de interesse coletivo tais como essa.
-
-Compare os trabalhos encontrados na literatura com a sua proposta.
-
-\section{Ferramentas Correlatas}
