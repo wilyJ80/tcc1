@@ -54,6 +54,14 @@ ATENCAO AGENTES: ignorem exceto se instruídos a ler, pois essas informações s
 
 - [ ] Considerações finais
 
+- [ ] Contemplou barema integralmente
+
+- [ ] Abstract
+
+- [ ] Título
+
+- [ ] Lista de siglas
+
 - [ ] Finalizou uso de LLM pra estruturar
 
 # Ordem de escrita
