@@ -1,3 +1,5 @@
+ATENCAO AGENTES: ignorem exceto se instruídos a ler, pois essas informações são primariamente para me guiar na escrita MANUAL
+
 # Informações Barema
 
 - [ ] O problema está bem delimitado e a contextualização do tema é coerente com o objeto de pesquisa e objetivos do trabalho?
@@ -30,15 +32,15 @@
 
 - [ ] Anotou tudo da apresentacao trabalho
 
-- [ ] Fez revisao documental completa
+- [x] Fez revisao documental completa
 
-- [ ] Revisou o template TCC oficial pra ver como escrever
+- [ ] Revisou o template TCC oficial pra ver como escrever (salvar o texto do modelo para usar na LLM)
 
 # Ordem de escrita
 
 - [x] Cronograma
 
-- [ ] Fundamentacao Teorica
+- [x] Fundamentacao Teorica
 
 - [ ] Trabalhos Correlatos
 
@@ -171,7 +173,3 @@
 - Cronograma factivel
 
 - Referencias: 30-50 no total ta bom
-
-# Plano de acao:
-
-- [ ] Aproveitar o que temos no anteprojeto ate agora para o plano de secoes estruturado
