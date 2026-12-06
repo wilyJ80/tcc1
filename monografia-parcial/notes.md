@@ -36,9 +36,11 @@ ATENCAO AGENTES: ignorem exceto se instruídos a ler, pois essas informações s
 
 - [x] Revisou o template TCC oficial pra ver como escrever 
 
-- [ ] Anotou tudo do anteprojeto
+- [x] Revisão de literatura detalhada na introdução
 
-- [ ] Revisão de literatura detalhada na introdução
+    - Acho que ta de boa so aproveitar o que da pra colocar em trabalhos anteriores
+
+- [x] Anotou tudo do anteprojeto
 
 - [ ] Descrição do projeto
 
