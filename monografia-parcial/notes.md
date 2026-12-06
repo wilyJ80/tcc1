@@ -22,6 +22,16 @@
 
 - [ ] Cumprimento do cronograma do trabalho
 
+# Checklist
+
+- [ ] Anotou tudo da revisao sistematica
+
+- [ ] Anotou tudo do anteprojeto
+
+- [ ] Anotou tudo da apresentacao trabalho
+
+- [ ] Fez revisao documental completa
+
 # Ordem de escrita
 
 - [x] Cronograma
