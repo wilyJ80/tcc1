@@ -1,0 +1,592 @@
+﻿UNIVERSIDADE DO ESTADO DA BAHIA
+DEPARTAMENTO DE CIÊNCIAS EXATAS E DA TERRA
+
+CURSO DE GRADUAÇÃO EM SISTEMAS DE INFORMAÇÃO
+
+NOME DO ALUNO
+
+TÍTULO DO TRABALHO
+
+SALVADOR, BAHIA, BRASIL
+2022
+
+
+
+NOME DO ALUNO
+
+TÍTULO DO TRABALHO
+
+Monografia apresentada ao curso de Sistemas
+de Informação do Departamento de Ciências
+Exatas e da Terra da Universidade do Estado
+da Bahia - UNEB, como requisito parcial à
+obtenção do grau de bacharel em Sistemas de
+Informação. Área de Concentração: Ciência da
+Computação
+
+Orientador: Nome do Orientador
+
+SALVADOR, BAHIA, BRASIL
+
+2022
+
+
+
+Termo de Anuência do Orientador
+
+Declaro para os devidos fins que li e revisei este trabalho e atesto sua qualidade como
+
+resultado parcial desta monografia. Confirmo que o referencial teórico apresentado é com-
+
+pleto e suficiente para fundamentar os objetivos propostos e que o início da modelagem ou
+
+desenvolvimento da solução proposta está apresentado neste texto com plano de validação
+
+completo, incluindo métricas e indicadores, revisado e atualizado. Atesto que este trabalho
+
+está apto a ser apresentado na pré-banca final da disciplina Trabalho de Conclusão de
+
+Curso I.
+
+Nome do Orientador
+
+
+
+Opcionalmente dedicar o trabalho a uma pessoa
+
+específica mais relevante que os demais que já
+
+constam nos agradecimentos. Em geral, é uma
+
+dedicatória de cunho mais pessoal.
+
+
+
+AGRADECIMENTOS
+
+Nesta página você coloca os agradecimentos a todos que direta ou indiretamente contribuíram
+
+para a realização deste trabalho. Este é um elemento opcional, se não for inclui-lo, remova esta
+
+página do seu texto. Não deixe uma página em branco.
+
+
+
+Opcionalmente coloca aqui alguma citação, uma
+
+frase, algo que queira deixar como mensagem.
+
+Enfim, uma epigrafe. Não esquecer de escrever
+
+entre aspas.
+
+(Autor da Frase Citada)
+
+
+
+RESUMO
+
+Escreva o resumo em um único parágrafo. O resumo é o cartão de visitas do seu trabalho. De
+
+forma sintética deve ficar claro qual o problema de pesquisa, qual o objetivo (solução hipotética)
+
+apresentado e os principais resultados obtidos. Também a relevância (justificativa) do trabalho
+
+deve ficar claro. Ao ler seu resumo, coloque-se no lugar do leitor e pense: quem ler este resumo
+
+irá ter interesse em abrir a monografia para ler ? Seu resumo só será bom, se a resposta na
+
+maioria das vezes for SIM.
+
+Palavras-chave: Palavra-chave 1. Palavra-chave 2. Palavra-chave 3.
+
+
+
+ABSTRACT
+
+Write the abstract in a single paragraph. Abstract is the main advertisement of your work. In
+
+summary, it should be clear what the research problem is, the objective (hypothetical solution)
+
+presented and the main results achieved. Also the relevance (motivation) of the work should be
+
+clear. As you read your abstract, put yourself in the reader’s place and think: if someone reads
+
+this abstract, would him/her be interested in reading the full monograph ? Your abstract will only
+
+be good if the answer to this question is YES in most cases.
+
+BE CAREFUL: Your abstract MUST NOT be an automatic translation (Google Translator) of
+
+your Portuguese text. You MUST write it again in English. Otherwise it will probably be a very
+
+bad text.
+
+Keywords: Keyword 1. Keyword 2. Keyword 3.
+
+
+
+LISTA DE FIGURAS
+
+Figura 1 – Articulações do Robô NAO. . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+
+
+LISTA DE TABELAS
+
+Tabela 1 – Primeira tabela. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+
+
+LISTA DE ABREVIATURAS E SIGLAS
+
+AA Another Acronym
+
+US Uma Sigla
+
+
+
+LISTA DE SÍMBOLOS
+
+c Velocidade da luz
+
+E Energia
+
+m massa
+
+
+
+SUMÁRIO
+
+1 INTRODUÇÃO . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+1.1 Seção 1 do Capítulo 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+1.1.1 Subseção . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+1.1.1.1 Subsubseção - Figuras, Tabelas e Equações . . . . . . . . . . . . . . . . . . 13
+
+1.2 Seção 2 do Capítulo 1 - Citações . . . . . . . . . . . . . . . . . . . . . . . 15
+2 CAPÍTULO 2 - FUNDAMENTAÇÃO TEÓRICA . . . . . . . . . . . . . 17
+3 CAPÍTULO 3 - DESCRIÇÃO DO PROJETO . . . . . . . . . . . . . . . 19
+4 CONSIDERAÇÕES FINAIS . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+REFERÊNCIAS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+APÊNDICES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+APÊNDICE A – Modelo de Capa . . . . . . . . . . . . . . . . . . . . . . 23
+ANEXOS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+ANEXO A – Exemplo de Anexo . . . . . . . . . . . . . . . . . . . . . . . 25
+
+
+
+13
+
+1 INTRODUÇÃO
+
+A Introdução deve incluir a contextualização do tema como já realizado no antepro-
+
+jeto, revisada e melhorada. Também dever caracterizar claramente o problema de pesquisa, a
+
+justificativa/motivação/relevância para a investigação realizada, os objetivos gerais e específicos.
+
+Para ajudar na justificativa, devem ser feita uma sintética revisão dos trabalhos relacionados
+
+apontando especialmente as lacunas que serão exploradas pelo presente trabalho. Alguns autores
+
+podem optar por já realizar uma completa revisão de literatura (trabalhos relacionados) na
+
+introdução enquanto outros fazem isto sucintamente na introdução deixando para aprofundar em
+
+um capítulo específico de Trabalhos Relacionados ou Revisão de Literatura. Discuta com seu
+
+orientador qual a melhor abordagem para o seu trabalho.
+
+1.1 SEÇÃO 1 DO CAPÍTULO 1
+
+A introdução, assim como os demais capítulos, podem ser divididos em seções,
+
+subseções e subsubseções. Não é obrigatório, mas é permitido. O cuidado que se deve ter é para
+
+não criar seções ou subseções muito curtas. É comum ver trabalhos mal escritos com várias
+
+seções contendo apenas um parágrafo. Discuta com seu orientador a divisão do seu capítulo.
+
+Não há qualquer erro em ter um capítulo que não tenha subdivisões. Uma seção deve tratar de
+
+um assunto específico e auto-contido que não é tratado no restante do capítulo, apesar de estar
+
+relacionado com o tema do mesmo.
+
+1.1.1 Subseção
+
+Se necessário, uma seção pode estar subdividida em subseções.
+
+1.1.1.1 Subsubseção - Figuras, Tabelas e Equações
+
+É pouco comum, mas uma subseção pode ainda estar subdividida em subsubseções.
+
+As figuras devem seguir as normas da ABNT conforme orientado. Sempre que usar
+
+uma figura ela deve ser referenciada no texto, usada como parte da explicação que está sendo
+
+apresentada no capítulo, como na Figura 1.
+
+
+
+14
+
+Figura 1 – Articulações do Robô NAO.
+
+Fonte – Retirada de Boedecker e Asada(1)
+
+Tabelas também devem ser referenciadas no texto e utilizadas como parte da explica-
+
+ção ou análise desenvolvida no capítulo. Deve ser referenciada como a Tabela 1. Observe que
+
+tanto figuras como tabelas devem ter suas legendas antes e a fonte indicada imediatamente após
+
+a figura ou tabela. Mesmo quando for criada pelo autor isto deve obrigatoriamente ser indicado
+
+segundo as normas da ABNT. As legendas devem ser auto-explicativas de forma que alguém
+
+que olhe a figura ou tabela e leia sua legenda consiga compreender tudo que vê sem necessidade
+
+de recorrer ao texto. O texto deve aprofundar e detalhar esta explicação, até repetindo algumas
+
+coisas que estão na legenda, mas principalmente vinculando à sequencia lógica do que está sendo
+
+exposto no texto.
+
+Tabela 1 – Primeira tabela.
+
+coluna 1 coluna 2 coluna 3
+valor 1,1 valor 1,2 valor 1,3
+valor 2,1 valor 2,2 valor 2,3
+
+Fonte – Criada pelo autor.
+
+
+
+15
+
+Equações devem aparecer como parte natural do texto. Por exemplo energia pode
+
+ser definida como:
+
+E = m× c2, (1.1)
+
+onde E é a energia, m é a massa e c é a velocidade da luz. Desta forma, apesar de numeradas, no
+
+local onde a equação aparece não será citada pelo número e sim como parte integrante do texto.
+
+Entretanto, às vezes é necessário fazer referência novamente à equação em um ponto posterior
+
+do texto (em outra seção ou mesmo em outro capítulo, ou num ponto mais distante dentro da
+
+mesma seção depois da ocorrência da mesma). Neste caso é usada a referência à Equação (1.1).
+
+1.2 SEÇÃO 2 DO CAPÍTULO 1 - CITAÇÕES
+
+Num texto científico é muito comum citar diversos autores lidos ou estudados. São
+
+feitas citações a livros, artigos científicos, etc. As normas ABNT regulamentam o formato das
+
+citações.
+
+São dois tipos de citações: diretas e indiretas. As citações diretas são feitas quando
+
+repete-se o texto citado igual ao original, com as mesmas palavras. Ou seja, a citação direta é
+
+uma cópia do trecho citado literalmente.
+
+Se a citação direta tiver menos que três linhas, deve ser feita entre aspas, assim:
+
+"This is one of the oldest leagues in RoboCupSoccer"(2). Observe que se sua fonte for um texto
+
+em inglês ou outro idioma estrangeiro, deve se reproduzido no mesmo idioma original numa
+
+citação direta. Se você traduzir, isto vira uma citação indireta.
+
+Outro formato de citação direta é quando ela tem três ou mais linhas. Aí deve ser
+feita desta forma:
+
+In the Humanoid League, autonomous robots with a human-like body plan and
+human-like senses play soccer against each other. Unlike humanoid robots
+outside the Humanoid League the task of perception and world modeling is
+not simplified by using non-human like range sensors. In addition to soccer
+competitions technical challenges take place. Dynamic walking, running, and
+kicking the ball while maintaining balance, visual perception of the ball, other
+players, and the field, self-localization, and team play are among the many
+research issues investigated in the Humanoid League. Several of the best
+autonomous humanoid robots in the world compete in the RoboCup Humanoid
+League(2).
+
+
+
+16
+
+Por fim, a forma mais comum de fazer uma citação é a indireta, quando você reproduz
+
+as ideias de um texto lido com as suas palavras. Ou seja, você não copia literalmente o texto de
+
+um autor, mas sim suas idéias, reescrevendo-as com suas palavras e de forma que faça sentido
+
+logicamente no seu texto. Isto vale inclusive para o caso em que reescrevemos em português as
+
+ideias de um texto lido em outro idioma. Neste caso a citação pode vir simplesmente logo ao
+
+final da ideia reproduzida, assim(3). Em alguns casos, você quer usar os autores como sujeito ou
+
+objeto de uma sentença. Por exemplo, quer dizer que Xu e Gao(4) apresentaram alguma ideia ou
+
+ainda falar sobre algo que foi apresentado por Shafii et al.(5).
+
+Outra coisa comum é o uso de siglas (acrônimos). Ao utilizar uma sigla pela primeira
+
+vez, a mesma deve aparecer por extenso, assim: Uma Sigla (US). Nas próximas ocorrências
+
+a sigla já aparecerá apenas como acrônimo, veja: US. Qualquer nova sigla - como Another
+
+Acronym (AA) - seguirá esta regra. Observe que siglas em inglês serão colocadas em itálico.
+
+Ao usar as siglas, as mesmas serão exibidas na Lista de siglas e abreviaturas entre os elementos
+
+pré-textuais.
+
+
+
+17
+
+2 CAPÍTULO 2 - FUNDAMENTAÇÃO TEÓRICA
+
+Para iniciar, vamos testar novamente o uso de siglas: AA. Observe que mesmo ao
+
+iniciar outro capítulo, a sigla não precisa ser definida novamente por extenso, pois já foi definida
+
+no capítulo anterior, além de estar definida na lista de siglas e abreviaturas.
+
+A partir do capítulo 2 começa-se a apresentar a fundamentação teórica. Atenção !
+
+Fundamentação teórica não é o mesmo que trabalhos relacionados ou estado da arte. Funda-
+
+mentação teórica são conceitos teóricos - alguns mesmo antigos ou clássicos - que precisam ser
+
+compreendidos para entender a solução apresentada para o problema investigado.
+
+Não há um modelo de divisão de capítulos. Alguns autores criam um único capítulo
+
+chamado "Fundamentação Teórica" e nele colocam todos os conteúdos divididos em seções,
+
+subseções, etc. Outros preferem criar capítulos diferentes para temas diferentes da fundamentação
+
+teórica. Enfim, não há uma regra rígida para isto. Deve ser definido em consenso com o orientador.
+
+O importante é ter bom senso para não criar vários capítulos minúsculos com 1 página ou menos.
+
+Se o que tem para falar de um tema é tão pouco, talvez valha à pena ter um único capítulo
+
+de fundamentação teórica com várias seções falando dos diversos temas que compõem sua
+
+fundamentação. Mas se cada tema tem muito a ser falado, pode ficar melhor dividi-los em
+
+capítulos diferentes.
+
+Quanto a Trabalhos Relacionados ou Estado da Arte eles são as publicações recentes
+
+de pessoas que tentaram resolver o mesmo problema ou um problema similar. São o resultado
+
+da revisão sistemática de literatura feita no início do processo de TCC. Alguns autores optam
+
+por fazer a análise destes trabalhos dentro do capítulo de introdução. Outros optam por criar um
+
+capítulo denominado "Estado da Arte" ou "Revisão de Literatura" ou "Trabalhos Relacionados"
+
+e fazer esta análise lá. A decisão mais uma vez fica a critério de cada autor e deve ser tomada em
+
+consenso com o orientador. Se os Trabalhos Relacionados estiverem na introdução, certamente
+
+irá gerar uma introdução mais longa. Mas não há problema ou impedimento quanto a isto.
+
+Uma vantagem de colocar na introdução é que logo no início da monografia já ficam
+
+claras as lacunas do estado da arte que seu trabalho buscará preencher. Quando feito num capítulo
+
+à parte isto só aparece depois, mas gera o benefício de não deixar a introdução tão extensa e por
+
+
+
+18
+
+vezes cansativa para o leitor. Então é uma questão de decisão do autor e do orientador.
+
+Quando colocado num capítulo à parte costuma vir antes dos capítulos de fundamen-
+
+tação teórica.
+
+
+
+19
+
+3 CAPÍTULO 3 - DESCRIÇÃO DO PROJETO
+
+Depois dos capítulos de fundamentação teórica e trabalhos relacionados, é hora de
+
+apresentar o trabalho propriamente dito. Descrever o que foi feito para desenvolver a solução do
+
+problema investigado. Aqui a metodologia deve ser bem detalhada, a arquitetura das soluções
+
+descritas em detalhes, as tecnologias utilizadas apresentadas e justificadas. Enfim, aqui é uma
+
+espécie de relatório do que você fez.
+
+Mais uma vez, alguns autores preferem neste mesmo capítulo apresentar também o
+
+plano de testes e validação e os resultados obtidos. Outros autores colocam isto num capítulo
+
+separado depois deste. Novamente não há regra rígida para isto. As duas opções são válidas
+
+e devem ser decididas em conjunto com o orientador. Sempre usar o bom senso para não
+
+ter capítulos curtos demais nem longos demais. É importante deixar muito claro o plano de
+
+validação, a fundamentação estatística utilizada, o processo de coleta de dados, e apresentar o
+
+resultado de forma adequada usando gráficos, tabelas, etc. Estes resultados devem ser analisados,
+
+mas NÃO DEVEM GERAR CONCLUSÕES AINDA. Analisar não significa Concluir. Para isto
+
+existe um capítulo de Conclusão !
+
+
+
+20
+
+4 CONSIDERAÇÕES FINAIS
+
+Neste capítulo são apresentadas duas coisas: Conclusões e Trabalhos Futuros. Aqui
+
+devem ser apresentadas a que conclusões se pode chegar a partir dos resultados apresentados e
+
+analisados no capítulo anterior. Um erro grave e recorrente é usar este capítulo para REPETIR
+
+coisas que já foram ditas. Não precisa dizer aqui o que você fez, isto já foi dito no capítulo de
+
+desenvolvimento projeto. Não precisa aqui repetir todos os resultados, isto já foi apresentado
+
+antes também. Você pode referenciar os seus principais resultados para fundamentar suas
+
+conclusões.
+
+Outro ponto é ter cuidado com o que se conclui. Pergunte sempre se realmente
+
+seus resultados permitem concluir o que você escreveu que está concluindo. Neste ponto das
+
+conclusões é onde você deve deixar evidente qual a principal contribuição de seu trabalho e quais
+
+as contribuições complementares/secundárias. Esta é uma pergunta que todo membro de banca
+
+examinadora tem na cabeça, então se já tiver claro aqui na conclusão é melhor.
+
+Finalmente sugira trabalhos futuros que façam sentido a partir dos seus resultados.
+
+Trabalhos estes que poderão ser desenvolvidos por você mesmo ou outras pessoas. São uma
+
+espécie de continuidade deste trabalho.
+
+Depois da conclusão virão os elementos pós-textuais: Glossários, Referências Bibli-
+
+ográficas, Apêndices e Anexos. Apenas as Referências Bibliográficas são obrigatórias e devem
+
+estar de acordo com as normas da ABNT.
+
+O Apêndice é algum conteúdo complementar não obrigatório gerado pelo próprio
+
+autor. Por exemplo, um manual de uso de um sistema, diagramas de classe de um sistema,
+
+código-fonte completo ou parcial de um sistema. Enfim, coisas que não são necessárias para
+
+entender a solução e os resultados mas que podem ser úteis para alguém que queira se aprofundar
+
+mais. Como dito, é opcional e você pode ter um ou mais apêndices.
+
+Anexos também são opcionais. São conteúdos complementares de outros autores.
+
+Pode ser anexado algum capítulo de outro trabalho, ou outro texto ou material relevante que não
+
+seja de sua autoria. Obviamente com a fonte devidamente referenciada.
+
+
+
+21
+
+REFERÊNCIAS
+
+1 BOEDECKER, J.; ASADA, M. Simspark–concepts and application in the robocup 3d soccer
+simulation league. Autonomous Robots, v. 174, p. 181, 2008.
+
+2 ROBOCUP. Robot Wolrd Cup. 2017. Retrieved April 09, 2017, from
+http://www.robocup.org/.
+
+3 ALAMDARI, A.; KROVI, V. Chapter two - a review of computational musculoskeletal
+analysis of human lower extremities. In: UEDA, J.; KURITA, Y. (Ed.). Human Modelling for
+Bio-Inspired Robotics. Academic Press, 2017. p. 37 – 73. ISBN 978-0-12-803137-7. Disponível
+em: <http://www.sciencedirect.com/science/article/pii/B9780128031377000033>.
+
+4 XU, Z.; GAO, J. Robot simulations based on bipedal spring-mass model with variable slack
+length and stiffness. IEEE Access, v. 5, p. 1156–1163, 2017. ISSN 2169-3536.
+
+5 SHAFII, N.; LAU, N.; REIS, L. P. Learning to walk fast: optimized hip height movement
+for simulated and real humanoid robots. Journal of Intelligent & Robotic Systems, Springer,
+v. 80, n. 3-4, p. 555–571, 2015.
+
+
+
+22
+
+APÊNDICES
+
+
+
+23
+
+APÊNDICE A – Modelo de Capa
+
+Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut,
+
+placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy
+
+eget, consectetuer id, vulputate a, magna. Donec vehicula augue eu neque. Pellentesque habitant
+
+morbi tristique senectus et netus et malesuada fames ac turpis egestas. Mauris ut leo. Cras
+
+viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus
+
+sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc.
+
+Praesent eget sem vel leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu,
+
+pulvinar at, mollis ac, nulla. Curabitur auctor semper nulla. Donec varius orci eget risus. Duis
+
+nibh mi, congue eu, accumsan eleifend, sagittis quis, diam. Duis eget orci sit amet orci dignissim
+
+rutrum.
+
+
+
+24
+
+ANEXOS
+
+
+
+25
+
+ANEXO A – Exemplo de Anexo
+
+Aliquam lectus. Vivamus leo. Quisque ornare tellus ullamcorper nulla. Mauris
+
+porttitor pharetra tortor. Sed fringilla justo sed mauris. Mauris tellus. Sed non leo. Nullam
+
+elementum, magna in cursus sodales, augue est scelerisque sapien, venenatis congue nulla arcu
+
+et pede. Ut suscipit enim vel sapien. Donec congue. Maecenas urna mi, suscipit in, placerat ut,
+
+vestibulum ut, massa. Fusce ultrices nulla et nisl.
