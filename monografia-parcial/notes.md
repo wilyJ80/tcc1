@@ -14,23 +14,25 @@
 
 - [ ] A estrutura formal do documento está de acordo com as normas técnicas da ABNT e segue os modelos requeridos pelo Curso de Sistemas de Informação da UNEB contemplando os capítulos requeridos para esta fase?
 
-- [ ] Assiduidade
+- [x] Assiduidade
 
-- [ ] Pontualidade
+- [x] Pontualidade
 
 - [ ] Qualidade das apresentações
 
-- [ ] Cumprimento do cronograma do trabalho
+- [x] Cumprimento do cronograma do trabalho
 
 # Checklist
 
-- [ ] Anotou tudo da revisao sistematica
+- [x] Anotou tudo da revisao sistematica
 
 - [ ] Anotou tudo do anteprojeto
 
 - [ ] Anotou tudo da apresentacao trabalho
 
 - [ ] Fez revisao documental completa
+
+- [ ] Revisou o template TCC oficial pra ver como escrever
 
 # Ordem de escrita
 
