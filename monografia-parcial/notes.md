@@ -28,17 +28,33 @@ ATENCAO AGENTES: ignorem exceto se instruídos a ler, pois essas informações s
 
 - [x] Anotou tudo da revisao sistematica
 
-- [ ] Anotou tudo do anteprojeto
-
 - [x] Anotou tudo da apresentacao trabalho
 
 - [x] Fez revisao documental completa
 
 - [x] Salvou o texto do modelo para usar na LLM
 
-- [ ] Revisou o template TCC oficial pra ver como escrever 
+- [x] Revisou o template TCC oficial pra ver como escrever 
 
-- [ ] Usou LLM pra estruturar
+- [ ] Anotou tudo do anteprojeto
+
+- [ ] Revisão de literatura detalhada na introdução
+
+- [ ] Descrição do projeto
+
+- [ ] Estruturação I - tirar introdução da fundamentação teórica
+
+- [ ] Estruturação II - separar fundamentação teórica, que são conceitos teóricos, da seção de trabalhos relacionados e de estado da arte
+
+- [ ] Metodologia
+
+- [ ] Resultados esperados
+
+- [ ] Resultados preliminares
+
+- [ ] Considerações finais
+
+- [ ] Finalizou uso de LLM pra estruturar
 
 # Ordem de escrita
 
