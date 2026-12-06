@@ -115,6 +115,45 @@ No âmbito do Processamento de Linguagem emerge o viés da língua inglesa. Dado
 
 É importante distinguir que o volume de ferramentas e dados disponíveis para NLP nos diversos idiomas não está ligado unicamente a número de falantes da língua. Nesse aspecto, a literatura atual mostra terminologias definidas para idiomas em NLP: idiomas de alto recurso \textit{(high-resource)} e de baixo recurso \textit{(low-resource)}, sendo os idiomas os de alto recurso dessa forma classificados devido a grandes volumes de textos digitalizados e \textit{datasets} anotados, assim como modelos pré-treinados: a exemplo do inglês, espanhol e mandarim \cite{domain}. A maioria dos idiomas do resto do mundo são classificados como de baixo recurso, incluindo além de línguas de países com poucos falantes, línguas indígenas e dialetos regionais sub-representados no seu território de origem. Iniciativas como da \textit{Microsoft Research} \cite{joshi} mostram esforços em criar taxonomias de idiomas, e esse estudo em particular mostra a língua portuguesa como bem representada, no entanto ainda uma posição abaixo da categoria de línguas mais representadas. A classe 4, a qual na qual o Português é classificado nesse estudo, é definida como uma classe de idiomas com grande volume de dados não rotulados de treinamento, mostrando grande potencial.
 
+A taxonomia mencionada no trabalho de Joshi envolve seis níveis de idiomas, baseado no número de recursos não rotulados e rotulados disponíveis para treinamento:
+
+\begin{itemize}
+  \item 0 (Os ``deixados para trás''): ainda ignorados largamente no âmbito de tecnologia de linguagem, exigindo esforço imenso e praticamente impossível para mudar a situação.
+  \item 1 (Os ``que passam por pouco''): possuem pouco ou nenhum conjunto de dados não rotulados, exigindo esforço conjunto ao longo de anos para mudar o cenário.
+  \item 2 (Os ``esperançosos''): contam com pequenos dados rotulados, o que viabiliza a pesquisa e criação de ferramentas de NLP.
+  \item 3 (As ``estrelas em ascensão''): presença forte no âmbito \textit{online,} contando com boa quantidade de dados disponível, no entanto com pouca representação de conjuntos de dados rotulados.
+  \item 4 (Os ``desfavorecidos''): alto nível de dados não rotulados, somente limitados pelo conjunto de dados rotulados. Com comunidades dedicadas, têm potencial de evoluirem grandemente em sua representação em NLP.
+  \item 5 (Os ``vencedores''): idiomas que têm tido vantagem no cenário de NLP geralmente há muito tempo, com presença \textit{online} dominante, contando com investimentos enormes industriais e governamentais na pesquisa para o avanço na disponibilização de recursos e tecnologias.
+\end{itemize}
+
+\begin{table*}[!t]
+\begin{center}
+\small
+{\renewcommand{\arraystretch}{\pad}
+\begin{tabular}{! \vbl >{\columncolor[HTML]{EFEFEF}}c|c|c|c|c! \vbl}
+
+      \hbl
+      \cellcolor[HTML]{C0C0C0}\textbf{Class} & \cellcolor[HTML]{EFEFEF}\textbf{5 Example Languages} & \cellcolor[HTML]{EFEFEF}\textbf{\#Langs} & \cellcolor[HTML]{EFEFEF}\textbf{\#Speakers} & \cellcolor[HTML]{EFEFEF}\textbf{\% of Total Langs} \\
+      \hline
+     0 & \LANG{Dahalo}, \LANG{Warlpiri}, \LANG{Popoloca}, \LANG{Wallisian}, \LANG{Bora} & 2191 & 1.0B & 88.17\% \\
+      \hline
+     1 & \LANG{Cherokee}, \LANG{Fijian}, \LANG{Greenlandic}, \LANG{Bhojpuri}, \LANG{Navajo} & 222 & 1.0B & 8.93\% \\
+      \hline
+     2 & \LANG{Zulu}, \LANG{Konkani}, \LANG{Lao}, \LANG{Maltese}, \LANG{Irish} & 19 & 300M & 0.76\% \\
+      \hline
+     3 & \LANG{Indonesian}, \LANG{Ukranian}, \LANG{Cebuano}, \LANG{Afrikaans}, \LANG{Hebrew} & 28 & 1.1B & 1.13\% \\
+      \hline
+     4 & \LANG{Russian}, \LANG{Hungarian}, \LANG{Vietnamese}, \LANG{Dutch}, \LANG{Korean} & 18 & 1.6B & 0.72\% \\
+      \hline
+     5 & \LANG{English}, \LANG{Spanish}, \LANG{German}, \LANG{Japanese}, \LANG{French} & 7 & 2.5B & 0.28\% \\
+      \hbl
+
+\end{tabular}}
+\caption{Number of languages, number of speakers, and percentage of total languages for each language class.}
+\label{tab:taxstats}
+ \end{center}
+\end{table*}
+
 Para sanar essa dificuldade associada à baixa representação de certos idiomas em \textit{datasets} específicos, estratégias como a tradução de \textit{datasets} existentes de outras línguas. No entanto, a perda, comprometimento de informação é um risco possível em tais estratégias. Uma outra alternativa é a transferência interlinguística \textit{(cross-lingual transfer),} técnica na qual aproveita-se modelos multilíngues, treinados em idiomas similares ou próximos morfossintaticamente, para realizar processamento em idiomas não vistos ou pouco vistos durante o treinamento: tal estratégia é consolidada muitas vezes a partir de modelos ditos multilíngues \cite{ambala}. Modelos multilíngues de Inteligência Artificial já são realidade para a maioria das pessoas atualmente, a exemplo doos numerosos \textit{chatbots} baseados em LLMs. No entanto, no caso dos modelos \textit{encoders,} o alinhamento entre o idioma de treinamento e o texto de entrada é fundamental para boa qualidade de resultados, mais do que muitos outros tipos de modelos. O viés linguístico e cultural é um problema relevante presente no treinamento de tais modelos \cite{lazaro}.
 
 Além da questão do suporte ao idioma por parte de modelos como o BERT, um outro problema é o limite de \textit{tokens} suportado por esses modelos, limitando os tamanhos dos textos de entrada que os mesmos podem processar (no caso do BERT original, 512 \textit{tokens}. Esse limite se dá a partir de características intrínsecas dos modelos baseados na arquitetura \textit{transformer,} na qual o mecanismo de atenção escala de forma quadrática a nível de complexidade computacional.
