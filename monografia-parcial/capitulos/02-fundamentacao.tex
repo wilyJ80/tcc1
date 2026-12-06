@@ -43,6 +43,16 @@ Dito isto, dentre os modelos do tipo \textit{Transformer,} tem-se:
   \item Modelos \textit{encoders:} modelos ditos de classificação, que geram rótulos, por exemplo, com base no que foi visto no treinamento. Não correspondem a modelos de transdução de sequência, por não gerar novas sequências de saída.
 \end{itemize}
 
+Os demais transformers são variações do \textit{transformer} original, que consiste em um modelo \textit{encoder-decoder.}
+
+\begin{figure}[H]
+  \caption{Arquitetura do transformer original}\label{fig:rotulo5}
+  \begin{center}
+    \includegraphics[width=0.8\textwidth]{figuras/transformers_blocks.png}
+  \end{center}
+  \fonte{HUGGING FACE (2026).}
+\end{figure}
+
 Em particular, modelos do tipo \textit{Encoder} continuam sendo relevantes na pesquisa, mesmo \textit{LLMs} sendo utilizados para muitas tarefas as quais os \textit{Encoders} performam melhor. Tratam-se de modelos que, ao invés de gerar ou completar texto, retornam categorias ou classificações para uma dada entrada, como texto, podendo ser aplicados em situações reais tais como:
 
 \begin{itemize}

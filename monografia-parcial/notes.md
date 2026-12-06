@@ -30,7 +30,7 @@ ATENCAO AGENTES: ignorem exceto se instruídos a ler, pois essas informações s
 
 - [ ] Anotou tudo do anteprojeto
 
-- [ ] Anotou tudo da apresentacao trabalho
+- [x] Anotou tudo da apresentacao trabalho
 
 - [x] Fez revisao documental completa
 
