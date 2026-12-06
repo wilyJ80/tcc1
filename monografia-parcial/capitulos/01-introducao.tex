@@ -1,28 +1,27 @@
 \chapter{Introdução}
 
-Apresente o contexto do trabalho, a relevância do tema e o problema de
-pesquisa. Para citar, use \verb|\cite{chave}| (``(Neumann; Laranjeiro;
-Bernardino, 2021)'') ou \verb|\citeonline{chave}| (``Neumann, Laranjeiro e
-Bernardino (2021)''). Por exemplo, a análise de \citeonline{neumann2021}
-mostra grande heterogeneidade no design de APIs públicas~\cite{neumann2021}.
+\section{Objetivos}
 
-Siglas são definidas em \texttt{siglas.tex} e usadas com \verb|\gls|: na
-primeira ocorrência aparece o nome completo, como em \gls{cnpq} e
-\gls{dgp}; nas seguintes, apenas a sigla (\gls{cnpq}, \gls{dgp}). Elas
-entram sozinhas na lista de abreviaturas, com as páginas onde foram citadas.
+Investigar experimentalmente a influência do alinhamento linguístico e do tamanho dos textos de entrada no desempenho de modelos baseados em arquiteturas BERT para tarefas de \textit{Question Answering} (QA) extrativo em português, por meio da implementação de um ambiente experimental e da avaliação comparativa de diferentes modelos e configurações de inferência.
 
-Declare o problema de pesquisa, a proposta de solução e o objetivo geral.
-Os objetivos específicos podem ser apresentados em lista:
+\subsection{Objetivos Específicos}
 
 \begin{itemize}
-  \item Primeiro objetivo específico;
-  \item Segundo objetivo específico;
-  \item Terceiro objetivo específico.
+    \item Implementar um ambiente experimental para execução e avaliação de modelos BERT em tarefas de QA extrativo, contemplando o processamento dos conjuntos de dados, a preparação dos modelos e a execução das inferências.
+    \item Selecionar e configurar modelos pré-treinados monolíngues e multilíngues, baseados na arquitetura \textit{ModernBERT.}
+    \item Implementar experimentos controlados que permitam variar o tamanho de texto de entrada e comparar o desempenho dos modelos em diferentes configurações de idioma, mantendo condições de avaliação consistentes.
+    \item Avaliar quantitativamente os resultados obtidos, utilizando métricas consolidadas para QA extrativo, especialmente \textit{Exact Match} (EM) e \textit{token-level} F1, considerando as configurações experimentais.
+    \item Analisar os resultados experimentais a fim de identificar os impactos do alinhamento linguístico e do tamanho do texto de entrada na qualidade das respostas extraídas, confrontando os resultados obtidos com as lacunas e evidências identificadas na literatura existente.
 \end{itemize}
 
-Encerre justificando a pesquisa e indicando a contribuição acadêmica:
+\section{Justificativas e Contribuições}
 
-\begin{itemize}
-  \item \textbf{Contribuição acadêmica:} descreva a contribuição;
-  \item \textbf{Disponibilidade da informação:} descreva o impacto.
-\end{itemize}
+Os avanços na Inteligência Artificial caminham continuamente; no entanto, os avanços na pesquisa com LLMs estão sempre em maior evidência se comparado com outros tipos de arquiteturas, dominando o discurso e a atenção do público em geral. Isso não quer dizer que as demais arquiteturas pararam de evoluir; pelo contrário, modelos como Laya \cite{laya} e Jev \cite{jev}, do tipo de classificação, entraram em evidência em 2026, mostrando que estão longe de serem obsoletos e até desejáveis quando as LLMs não são suficientes ou custosas demais. No entanto, isso mostra o quanto essas demais tecnologias merecem atenção especial.
+
+Atualmente, no âmbito da pesquisa científica, discute-se de forma muito enfática o problema do alto custo computacional e impactos ecológicos do treinamento e execução de LLMs, e traz-se ocasionalmente discursos sobre a necessidade de pausar ou frear a pesquisa em Inteligência Artificial, dentre outros motivos, por esse. A ``IA Verde'' é posta em diversos trabalhos como uma alternativa a esse problema, ao sugerir o uso de modelos, técnicas e ferramentas que possibilitem a substituição de modelos mais custosos para os computadores e o meio ambiente por modelos menores que possam realizar as mesmas tarefas. LLMs estão sendo utilizadas em larga escala para tarefas que modelos menores e mais especializados, como os modelos BERT, conseguem desempenhar com igual ou superior qualidade de resultados \cite{deshpande}, tal como classificação textual em categorias e extração de entidades nomeadas.
+
+Decerto, os benefícios do uso de modelos encoder como BERT não vêm de graça, exigindo em geral seleção de modelos pré-treinados (afinal, o pré-treinamento é excessivamente custoso), seleção e limpeza de datasets, codificação dos parâmetros e pipelines de treinamento em base de dados ampla, limpa e selecionada para o propósito a ser utilizada, e o fine-tuning. Evidentemente, para extrair o melhor desses modelos, a personalização é fundamental. Por isso, é de indispensável importância o estudo dos avanços nesse cenário de IA no que diz respeito a modelos menos populares do que LLMs, que surgem em meio aos avanços no campo de estudo, como recentemente o ModernBERT.
+
+O ModernBERT, em particular, merece uma atenção especial. Variantes pré-treinadas em português, como NorBERTo \cite{norberto} e BERTomelo \cite{bertomelo}, foram recentemente lançadas e contam com poucos fine-tunes publicados publicamente no HuggingFace, maior portal público de modelos para upload e download. Além disso, até modelos multilíngues baseados na arquitetura ModernBERT não são numerosos, sendo o primeiro ModernBERT multilíngue para QA Extrativo desenvolvido pelo próprio autor. Vistos esses avanços constantes e o surgimento de modelos mais ambiciosos baseados em ModernBERT, como o Laya e a família de \textit{rerankers} Ettin \cite{ettin}, o estudo das capacidades de modelos novos, como o ModernBERT e sua janela de contexto estendida de 8192, para potencializar a pesquisa de modelos textuais de IA para além de LLMs é uma grande oportunidade.
+
+Por fim, conclui-se que a pesquisa se justifica pela necessidade de transformar evidências ainda fragmentadas na literatura em resultados experimentais comparáveis sobre QA extrativo em português, especialmente diante das novas capacidades de processamento de contexto das arquiteturas BERT.

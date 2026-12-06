@@ -1,26 +1,3 @@
 \chapter{Resultados Esperados}
 
 Descreva os resultados que se espera obter com a implementação.
-
-\section{Especificação de Chamadas da API e Retorno de Dados}
-
-Para exibir código ou payloads, use o ambiente \texttt{lstlisting}. O
-Código~\ref{lst:retorno} mostra um contrato de resposta em JSON:
-
-\begin{lstlisting}[language=json, caption={Contrato de retorno projetado para o endpoint de busca}, label={lst:retorno}]
-{
-  "resposta": "Texto gerado pela IA com acentuação: ação, é, ç.",
-  "statusBusca": "sucesso",
-  "fontes": [
-    { "idGrupo": "DGP-0000000000", "similaridade": 0.894 }
-  ]
-}
-\end{lstlisting}
-
-\section{Garantias de Segurança e Controle de Acesso}
-
-Texto sobre autenticação com \gls{jwt} e limitação de taxa.
-
-\section{Considerações sobre Limitações}
-
-Texto sobre limitações.
