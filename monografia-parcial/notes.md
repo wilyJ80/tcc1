@@ -34,7 +34,9 @@ ATENCAO AGENTES: ignorem exceto se instruídos a ler, pois essas informações s
 
 - [x] Fez revisao documental completa
 
-- [ ] Revisou o template TCC oficial pra ver como escrever (salvar o texto do modelo para usar na LLM)
+- [x] Revisou o template TCC oficial pra ver como escrever (salvar o texto do modelo para usar na LLM)
+
+- [ ] Usou LLM pra estruturar
 
 # Ordem de escrita
 
