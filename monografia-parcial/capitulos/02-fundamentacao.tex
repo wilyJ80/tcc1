@@ -126,32 +126,36 @@ A taxonomia mencionada no trabalho de Joshi envolve seis níveis de idiomas, bas
   \item 5 (Os ``vencedores''): idiomas que têm tido vantagem no cenário de NLP geralmente há muito tempo, com presença \textit{online} dominante, contando com investimentos enormes industriais e governamentais na pesquisa para o avanço na disponibilização de recursos e tecnologias.
 \end{itemize}
 
+Decerto, a maioria dos idiomas se encontra entre as classes mais desfavorecidas na taxonomia proposta, mostrando um cenário de pesquisa ainda profundamente marcado pela desigualdade na representação dos idiomas.
+
 \begin{table*}[!t]
-\begin{center}
-\small
-{\renewcommand{\arraystretch}{\pad}
-\begin{tabular}{! \vbl >{\columncolor[HTML]{EFEFEF}}c|c|c|c|c! \vbl}
-
-      \hbl
-      \cellcolor[HTML]{C0C0C0}\textbf{Class} & \cellcolor[HTML]{EFEFEF}\textbf{5 Example Languages} & \cellcolor[HTML]{EFEFEF}\textbf{\#Langs} & \cellcolor[HTML]{EFEFEF}\textbf{\#Speakers} & \cellcolor[HTML]{EFEFEF}\textbf{\% of Total Langs} \\
-      \hline
-     0 & \LANG{Dahalo}, \LANG{Warlpiri}, \LANG{Popoloca}, \LANG{Wallisian}, \LANG{Bora} & 2191 & 1.0B & 88.17\% \\
-      \hline
-     1 & \LANG{Cherokee}, \LANG{Fijian}, \LANG{Greenlandic}, \LANG{Bhojpuri}, \LANG{Navajo} & 222 & 1.0B & 8.93\% \\
-      \hline
-     2 & \LANG{Zulu}, \LANG{Konkani}, \LANG{Lao}, \LANG{Maltese}, \LANG{Irish} & 19 & 300M & 0.76\% \\
-      \hline
-     3 & \LANG{Indonesian}, \LANG{Ukranian}, \LANG{Cebuano}, \LANG{Afrikaans}, \LANG{Hebrew} & 28 & 1.1B & 1.13\% \\
-      \hline
-     4 & \LANG{Russian}, \LANG{Hungarian}, \LANG{Vietnamese}, \LANG{Dutch}, \LANG{Korean} & 18 & 1.6B & 0.72\% \\
-      \hline
-     5 & \LANG{English}, \LANG{Spanish}, \LANG{German}, \LANG{Japanese}, \LANG{French} & 7 & 2.5B & 0.28\% \\
-      \hbl
-
-\end{tabular}}
-\caption{Number of languages, number of speakers, and percentage of total languages for each language class.}
-\label{tab:taxstats}
- \end{center}
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|c|X|c|c|c|}
+        \hline
+        \textbf{Classe} &
+        \textbf{5 idiomas de exemplo} &
+        \textbf{Nº de idiomas} &
+        \textbf{Nº de falantes} &
+        \textbf{\% do total} \\
+        \hline
+        0 & Dahalo, Warlpiri, Popoloca, Wallisian, Bora & 2191 & 1,0 bi & 88,17\% \\
+        \hline
+        1 & Cherokee, Fijian, Greenlandic, Bhojpuri, Navajo & 222 & 1,0 bi & 8,93\% \\
+        \hline
+        2 & Zulu, Konkani, Lao, Maltese, Irish & 19 & 300 mi & 0,76\% \\
+        \hline
+        3 & Indonesian, Ukrainian, Cebuano, Afrikaans, Hebrew & 28 & 1,1 bi & 1,13\% \\
+        \hline
+        4 & Russian, Hungarian, Vietnamese, Dutch, Korean & 18 & 1,6 bi & 0,72\% \\
+        \hline
+        5 & English, Spanish, German, Japanese, French & 7 & 2,5 bi & 0,28\% \\
+        \hline
+    \end{tabularx}
+    \caption{Número de idiomas, número de falantes e percentual do total de idiomas em cada classe linguística.}
+    \label{tab:taxstats}
+    \caption*{\footnotesize Fonte: Adaptado de Joshi et al. (2020).}
 \end{table*}
 
 Para sanar essa dificuldade associada à baixa representação de certos idiomas em \textit{datasets} específicos, estratégias como a tradução de \textit{datasets} existentes de outras línguas. No entanto, a perda, comprometimento de informação é um risco possível em tais estratégias. Uma outra alternativa é a transferência interlinguística \textit{(cross-lingual transfer),} técnica na qual aproveita-se modelos multilíngues, treinados em idiomas similares ou próximos morfossintaticamente, para realizar processamento em idiomas não vistos ou pouco vistos durante o treinamento: tal estratégia é consolidada muitas vezes a partir de modelos ditos multilíngues \cite{ambala}. Modelos multilíngues de Inteligência Artificial já são realidade para a maioria das pessoas atualmente, a exemplo doos numerosos \textit{chatbots} baseados em LLMs. No entanto, no caso dos modelos \textit{encoders,} o alinhamento entre o idioma de treinamento e o texto de entrada é fundamental para boa qualidade de resultados, mais do que muitos outros tipos de modelos. O viés linguístico e cultural é um problema relevante presente no treinamento de tais modelos \cite{lazaro}.
@@ -193,7 +197,7 @@ Tarefas de classificação, tais como QA Extrativo, podem ser feitas com tais mo
 
 Especialmente por esses motivo, os modelos encoder-only em geral dominam os benchmarks de QA Extrativo. SQuAD 2.0 (Stanford Question Answering Dataset) é um dataset muito utilizado em QA Extrativo \cite{le, deshpande, savant}, no qual o texto, a passagem da resposta e os índices dos caracteres na passagem da resposta fazem parte do conjunto de dados para treinar o modelo. EM (Exact Match) e token-level F1 são métricas comumente utilizadas para avaliação nessa tarefa específica \cite{savant}. Ainda sustentando o uso de modelos encoder-only, trabalhos existentes deixam muito claro que LLMs podem demonstrar imprecisão na detecção dos índices, resultando em desempenho pior que modelos BERT em benchmarks \cite{domain}.
 
-\section{Formulação Matemática para Resposta Extrativa a Perguntas (BERT)}
+\section{Formulação Matemática para Resposta de QA Extrativo a Perguntas (BERT)}
 
 Na abordagem de Resposta Extrativa a Perguntas (\textit{Extractive Question Answering}) \cite{devlin}, a pergunta e o parágrafo de contexto são empacotados em uma única sequência de entrada separada pelo token especial \texttt{[SEP]} (no formato \texttt{[CLS] Pergunta [SEP] Contexto [SEP]}). 
 
