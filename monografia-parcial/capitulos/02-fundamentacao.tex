@@ -182,7 +182,7 @@ A janela de contexto, isto é, a capacidade de processamento de textos de entrad
 
 \section{Compreensão de Leitura por Máquina}
 
-Nesse sentido, \textit{Machine Reading Comprehension} (Compreensão de leitura por máquina), é a área de inteligência artificial e processamento de linguagem natural que ensina sistemas a ler textos, interpretar sentido e responder perguntas com base em passagens. Difere-se do RAG \textit{Retrieval Augmented Generation} e demais estratégias de busca pelos seguintes aspectos:
+Nesse sentido, \textit{Machine Reading Comprehension} (Compreensão de leitura por máquina), é a área de inteligência artificial e processamento de linguagem natural que ensina sistemas a ler textos, interpretar sentido e responder perguntas com base em passagens. Trata-se de um subconjunto do NLU \textit{(Natural Language Understanding),} o campo da IA voltado para o estudo da compreensão de significado e contexto da linguagem natural. O MRC difere-se do RAG \textit{Retrieval Augmented Generation} e demais estratégias de busca pelos seguintes aspectos:
 
 \begin{itemize}
   \item Não utiliza modelo generativo para resumir ou sumarizar a resposta: a resposta encontrada para uma pergunta no texto de entrada é exata e baseada em um trecho exato da passagem. No entanto, um modelo generativo pode ser utilizado para determinar a localização exata da resposta.
@@ -191,7 +191,7 @@ Nesse sentido, \textit{Machine Reading Comprehension} (Compreensão de leitura p
 
 \section{\textit{Question Answering} Extrativo}
 
-Dentre as tarefas que podem ser desempenhadas por modelos BERT, destaca-se o \textit{QA Extrativo,} que consiste no retorno do trecho de uma resposta em um dado texto a uma pergunta, não vista no treinamento do modelo \cite{devlin}. Nesse âmbito, trabalhos existentes mostram qual o atual estado da arte.
+Dentre as tarefas que podem ser desempenhadas por modelos BERT, destaca-se o \textit{QA Extrativo,} que consiste no retorno do trecho de uma resposta em um dado texto a uma pergunta, não vista no treinamento do modelo \cite{devlin}. Trata se de uma tarefa de MRC de grande complexidade, dado que a necessidade de seleção de trecho pelo modelo indica que a quantitade de respostas candidatas podeser grande \cite{squad1}, notadamente em textos longos. Nesse âmbito, trabalhos existentes mostram qual o atual estado da arte, com o dataset SQuAD em evidência para treinamentos, que conta com por volta de cem mil linhas de dados rotulados de qualidade, à época superando a maioria dos demais \textit{datasets} em qualidade. A Figura 5 mostra um exemplo de funcionamento do QA Extrativo \cite{squad1}.
 
 \begin{figure}[ht]
 
@@ -242,7 +242,14 @@ Dentre as tarefas que podem ser desempenhadas por modelos BERT, destaca-se o \te
 
 Tarefas de classificação, tais como QA Extrativo, podem ser feitas com tais modelos generativos, como LLMs. No entanto, resultados podem ser inferiores: tais modelos perdem atenção de tokens mais distantes, podendo causar “esquecimento” das informações ou alucinações. Por outro lado, modelos encoder-only tais como BERT podem retornar resultados de extração melhores, por terem um mecanismo de atenção bidirecional, que evita esse efeito \cite{deshpande, wei}. De forma geral, em comparação com LLMs, modelos BERT têm vantagens de custo, latência e não estarem expostos a alucinações, sendo tão bons ou até melhores para muitas tarefas por conta desse mecanismo de atenção \cite{norberto}, dispensando até mesmo fine-tuning no domínio a ser aplicado, mostrando o potencial de inferência do modelo para essa tarefa \cite{sharma}.
 
-Especialmente por esses motivo, os modelos encoder-only em geral dominam os benchmarks de QA Extrativo. SQuAD 2.0 (Stanford Question Answering Dataset) é um dataset muito utilizado em QA Extrativo \cite{le, deshpande, savant}, no qual o texto, a passagem da resposta e os índices dos caracteres na passagem da resposta fazem parte do conjunto de dados para treinar o modelo. EM (Exact Match) e token-level F1 são métricas comumente utilizadas para avaliação nessa tarefa específica \cite{savant}. Ainda sustentando o uso de modelos encoder-only, trabalhos existentes deixam muito claro que LLMs podem demonstrar imprecisão na detecção dos índices, resultando em desempenho pior que modelos BERT em benchmarks \cite{domain}.
+Especialmente por esses motivo, os modelos encoder-only em geral dominam os benchmarks de QA Extrativo. SQuAD 2.0 (Stanford Question Answering Dataset) é um dataset muito utilizado em QA Extrativo \cite{le, deshpande, savant}, no qual o texto, a passagem da resposta e os índices dos caracteres na passagem da resposta fazem parte do conjunto de dados para treinar o modelo. EM (Exact Match) e token-level F1 são métricas comumente utilizadas para avaliação nessa tarefa específica \cite{savant}. 
+
+\begin{itemize}
+  \item EM (Exact Match) corresponde a correspondência exata, medindo a porcentagem de previsões do modelo que são 100\% idênticas à resposta correta, sendo uma métrica binária.
+  \item \textit{Macro-averaged F1 Score:} mede a sobreposição de \textit{tokens} entre a resposta prevista pelo modelo e a resposta correta, sendo mais flexível que o EM por dar ``crédito parcial''. O F1 é calculado com uma média harmônica \cite{f1} a partir da precisão \textit{(precision),} que consiste na quantidade de palavras que o modelo extraiu que fazem parte da resposta correta, e revocação \textit{(recall),} quantas das palavras da resposta correta o modelo conseguiu capturar. O F1 Score é dito \textit{Macro Averaged} pois é calculado individualmente para cada pergunta do \textit{dataset,} e ao final, tira-se a média aritmética simples de todas essas pontuações. Isso garante que uma pergunta com uma resposta longa (como de 20 palavras) tenha exatamente o mesmo peso na nota final que uma pergunta com resposta curta (como de 1 palavra) \cite{f1data}.
+\end{itemize}
+
+Ainda sustentando o uso de modelos encoder-only, trabalhos existentes deixam muito claro que LLMs podem demonstrar imprecisão na detecção dos índices, resultando em desempenho pior que modelos BERT em benchmarks \cite{domain}.
 
 \section{Formulação Matemática para Resposta de QA Extrativo a Perguntas (BERT)}
 
@@ -282,7 +289,7 @@ No treinamento, o objetivo é maximizar a log-verossimilhança das posições co
 
 \subsection{Extensão para Perguntas Sem Resposta (SQuAD 2.0)}
 
-O conjunto de dados SQuAD 2.0 estende a tarefa original ao incluir perguntas que não possuem resposta no texto fornecido. Para lidar com esse cenário, Devlin et al. modelam as perguntas sem resposta como tendo um trecho de resposta nulo que começa e termina no token \texttt{[CLS]} (índice $0$).
+O conjunto de dados SQuAD 2.0 estende a tarefa original ao incluir perguntas que não possuem resposta no texto fornecido. Segundo Rajpurkar et al., essa variação do desafio torna o \textit{gap} de desempenho entre humano e máquina consideravelmente maior \cite{squad2}. Para lidar com esse cenário, Devlin et al. modelam as perguntas sem resposta como tendo um trecho de resposta nulo que começa e termina no token \texttt{[CLS]} (índice $0$).
 
 Para essas instâncias, a posição inicial e final coincidem no vetor oculto final $C \in \mathbb{R}^H$ referente ao token \texttt{[CLS]}, definindo a pontuação nula ($s_{\text{nulo}}$):
 
