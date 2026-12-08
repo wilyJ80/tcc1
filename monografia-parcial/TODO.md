@@ -54,7 +54,7 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [ ] 1.12 Avaliar se as informações trazidas contém as reflexões relacionadas na medida certa, onde é pertinente.
 
-    - [ ] 1.13 Trazer transparência, com pontos fortes e fracos sobre o que é trazido.
+    - [x] 1.13 Trazer transparência, com pontos fortes e fracos sobre o que é trazido.
 
     - [x] 1.14 Embasar o fine-tuning de forma mais apropriada, inclusive sobre tokenizacao
 
@@ -93,6 +93,8 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
     - [ ] 3.9 Resultados esperados
 
     - [ ] 3.10 Resultados preliminares
+
+    - [ ] 3.11 Avaliação final de transparência e honestidade intelectual
 
 - [ ] 4. Ajustes finais
 
