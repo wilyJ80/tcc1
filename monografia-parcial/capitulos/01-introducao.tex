@@ -10,7 +10,16 @@ No âmbito da pesquisa científica atual, discute-se de forma enfática o proble
 
 Ademais, no cenário global de PLN, existe um viés acentuado em direção à língua inglesa, considerada a língua franca da pesquisa científica. Idiomas diferentes do inglês, incluindo o português, enfrentam desafios relacionados à disponibilidade de recursos rotulados e à adequação de modelos multilíngues. Conforme a taxonomia proposta por Joshi et al. \cite{joshi}, os idiomas distribuem-se em diferentes classes de recursos, situando-se a língua portuguesa em uma posição intermediária que demanda atenção contínua para mitigar a ``Maldição da Multilingualidade'' e consolidar recursos e avaliações em ambiente nativo \cite{bertomelo, savant}.
 
-Nesse contexto, investiga-se neste trabalho o desempenho de modelos baseados na arquitetura BERT e em sua evolução recente de longo contexto, o \textit{ModernBERT}, aplicados à tarefa de \textit{Question Answering} (QA) extrativo em português, avaliando o impacto do alinhamento linguístico e do tamanho da janela de contexto.
+Nesse contexto, emerge o problema central desta pesquisa: \textbf{Até que ponto o alinhamento linguístico (modelos monolíngues em português versus multilíngues) e a ampliação do tamanho do texto de entrada influenciam o desempenho de modelos baseados na arquitetura BERT e em sua evolução de longo contexto, o \textit{ModernBERT}, em tarefas de \textit{Question Answering} (QA) extrativo em português?}
+
+\section{Hipóteses}
+
+Com base na literatura de modelos de linguagem e nas características estruturais dos codificadores baseados em \textit{encoder}, levantam-se as seguintes hipóteses para este trabalho:
+
+\begin{itemize}
+    \item \textbf{Hipótese 1 (H1):} Modelos monolíngues ou com forte adaptação para a língua portuguesa apresentam desempenho superior em termos de \textit{Exact Match} (EM) e \textit{token-level} F1 em tarefas de QA extrativo quando comparados a modelos puramente multilíngues, devido à melhor adaptação lexical e semântica ao idioma.
+    \item \textbf{Hipótese 2 (H2):} A utilização de janelas de contexto estendidas (oferecidas por arquiteturas como o \textit{ModernBERT}) possibilita a compreensão de trechos textuais mais longos sem perda de precisão na extração de respostas, superando a restrição clássica dos modelos BERT tradicionais.
+\end{itemize}
 
 \section{Objetivos}
 

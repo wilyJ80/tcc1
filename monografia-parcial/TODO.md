@@ -38,9 +38,9 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [ ] 1.6 Revisão resultou em trabalhos correlatos (selecionar os trabalhos a serem citados como correlatos)
 
-    - [ ] 1.7 Problema de pesquisa bem delineado
+    - [x] 1.7 Problema de pesquisa bem delineado
 
-    - [ ] 1.8 Hipóteses descritas brevemente no texto
+    - [x] 1.8 Hipóteses descritas brevemente no texto
 
     - [x] 1.9 Adicionar ao texto: *benchmarks* públicos (NA)
 
