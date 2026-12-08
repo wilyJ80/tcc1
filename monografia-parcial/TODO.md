@@ -12,9 +12,21 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [x] 1.1 Limpar a fundamentação teórica, removendo o que pertence à introdução e demais seções e reconduzindo esses textos às seções apropriadas.
 
-    - [ ] 1.2 Estruturar a fundamentação teórica e demais seções existentes em seções e subseções.
+    - [x] 1.2 Estruturar a fundamentação teórica e demais seções existentes em seções e subseções.
 
     - [ ] 1.1 Referências para fundamentar, está suficiente? Que afirmações seria bom fundamentar com referências?
+        * Avaliação: A quantidade e a qualidade das referências cobrem bem os pilares da fundamentação.
+        * Afirmações que necessitam de suporte bibliográfico direto e **sugestões de referências**:
+          1. **Custos computacionais e limitações sequenciais de RNNs e LSTMs:**
+             * *Sugestão de referência:* Hochreiter, S., & Schmidhuber, J. (1997). *Long Short-Term Memory*. Neural Computation, 9(8), 1735–1780. (Ou obra geral de Jurafsky & Martin, *Speech and Language Processing*).
+          2. **Taxonomia funcional das três categorias de Transformers (Encoder-Decoder, Decoder, Encoder):**
+             * *Sugestão de referência:* Vaswani, A. et al. (2017). *Attention Is All You Need*. NeurIPS; ou Zhao, W. X. et al. (2023). *A Survey of Large Language Models*.
+          3. **Vantagens operacionais de modelos Encoder-Only versus LLMs gerativos (imunidade a alucinações em QA extrativo):**
+             * *Sugestão de referência:* Devlin, J. et al. (2019). *BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding*. NAACL; combinado com artigos comparativos recentes como Deshpande et al. (2026).
+          4. **Impacto do ruído e perda de atenção em janelas de contexto longas ("Lost in the Middle"):**
+             * *Sugestão de referência:* Liu, N. F. et al. (2023). *Lost in the Middle: How Language Models Use Long Contexts*. arXiv:2307.03172; e Warner et al. (2024) sobre o ModernBERT.
+          5. **Contextualização histórica inicial da evolução do PLN no século 20:**
+             * *Sugestão de referência:* Caseli, H. de M., & Nunes, M. das G. V. (Orgs.). (2023). *Processamento de Linguagem Natural: Conceitos, Técnicas e Aplicações em Português* (Livro BPLN).
 
     - [ ] 1.2 Que imagens seria bom coletar para o trabalho? Falta alguma?
 
