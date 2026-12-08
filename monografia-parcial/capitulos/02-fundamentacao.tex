@@ -6,6 +6,14 @@ O campo de Processamento de Linguagem Natural (PLN) abrange o estudo e o desenvo
 
 A origem dos modelos de Inteligência Artificial para texto remonta a meados do século 20, com sistemas baseados em regras heurísticas fixas. Com o passar do tempo, abordagens estatísticas elevaram o PLN ao permitir aprendizado a partir de dados. Em seguida, as redes neurais revolucionaram a área ao automatizar a extração de representações textuais, culminando na consolidação da arquitetura \textit{Transformers} \cite{attention}.
 
+\subsection{O Processo de Tokenização}
+
+Antes que qualquer texto seja processado por modelos baseados em redes neurais e arquiteturas Transformer, o fluxo de dados exige a etapa fundamental de \textbf{tokenização}. Os computadores e os modelos matemáticos operam exclusivamente com representações numéricas (vetores e matrizes), tornando inviável a manipulação direta de caracteres ou palavras em texto bruto.
+
+O processo de tokenização consiste em decompor o texto contínuo em unidades menores chamadas \textit{tokens}, que podem corresponder a palavras inteiras, subpalavras (\textit{subwords}) ou caracteres individuais. Em modelos contemporâneos de linguagem, algoritmos avançados de segmentação por subpalavras — como o \textit{Byte-Pair Encoding} (BPE) ou o \textit{WordPiece} — são amplamente adotados. Esses métodos constroem um vocabulário fixo combinando frequências estatísticas de caracteres, permitindo que o modelo represente qualquer palavra do vocabulário (inclusive termos raros ou desconhecidos) por meio de pedaços menores de palavras conhecidas (\textit{subwords}), evitando o problema de vocabulário desconhecido (\textit{Out-of-Vocabulary} - OOV).
+
+Uma vez segmentado, cada token é mapeado para um identificador numérico inteiro (\textit{token ID}) a partir do vocabulário do modelo. Esses IDs são, então, convertidos em vetores densos de alta dimensão por meio de camadas de incorporação (\textit{embeddings}), servindo como entrada direta para as camadas de autoatenção do Transformer.
+
 \subsection{Evolução das Arquiteturas em PLN}
 
 No âmbito do PLN contemporâneo, diversas arquiteturas se destacam em termos de funcionamento e limitações:

@@ -28,13 +28,13 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
           5. **Contextualização histórica inicial da evolução do PLN no século 20:**
              * *Sugestão de referência:* Caseli, H. de M., & Nunes, M. das G. V. (Orgs.). (2023). *Processamento de Linguagem Natural: Conceitos, Técnicas e Aplicações em Português* (Livro BPLN).
 
-    - [ ] 1.2 Que imagens seria bom coletar para o trabalho? Falta alguma?
+    - [x] 1.2 Que imagens seria bom coletar para o trabalho para até o referencial teórico? Falta alguma?
 
     - [ ] 1.3 Seção de Revisão Bibliográfica, *ampla e profunda,* para o TCC1, foi realizada.
 
-    - [ ] 1.4 Revisão bibiográfica estabeleceu o Estado da Arte e contextualizou o projeto.
+    - [x] 1.4 Revisão bibiográfica estabeleceu o Estado da Arte e contextualizou o projeto. (N/A)
 
-    - [ ] 1.5 Revisão bibliográfica trouxe referências apropriadas
+    - [x] 1.5 Revisão bibliográfica trouxe referências apropriadas (N/A)
 
     - [ ] 1.6 Revisão resultou em trabalhos correlatos (selecionar os trabalhos a serem citados como correlatos)
 
@@ -56,7 +56,7 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [ ] 1.13 Trazer transparência, com pontos fortes e fracos sobre o que é trazido.
 
-    - [ ] 1.14 Embasar o fine-tuning de forma mais apropriada, inclusive sobre tokenizacao
+    - [x] 1.14 Embasar o fine-tuning de forma mais apropriada, inclusive sobre tokenizacao
 
 - [ ] 2. Relevância
 
