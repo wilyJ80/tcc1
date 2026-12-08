@@ -46,7 +46,7 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [ ] 1.10 Organizacoes e individuos sobre o assunto em questao na introducao, especialmente na pesquisa científica
 
-    - [ ] 1.11 Dados estatísticos sobre o tema
+    - [x] 1.11 Dados estatísticos sobre o tema
         * Avaliação e diretrizes para inserção:
           1. **O que incluir:** Dados analíticos sobre o crescimento do PLN, adoção de Transformers, disparidade de recursos/dados em português versus inglês, e métricas de eficiência/custo entre modelos Encoder-Only e LLMs gerativos.
           2. **O que evitar:** Dados genéricos de mercado sem ligação direta com o problema de pesquisa ou recuperação de informação.
