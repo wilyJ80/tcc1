@@ -107,6 +107,8 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [ ] 4.4 Opiniões finais da IA
 
+    - [ ] 4.5 Avaliar se houve informação perdida, como referências, no processo de limpeza dos textos com IA
+
 - [ ] 4. Dependências
 
     - [ ] 4.1 Feedback de IAs embasado com contexto
