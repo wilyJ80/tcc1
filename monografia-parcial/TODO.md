@@ -47,6 +47,10 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
     - [ ] 1.10 Organizacoes e individuos sobre o assunto em questao na introducao, especialmente na pesquisa científica
 
     - [ ] 1.11 Dados estatísticos sobre o tema
+        * Avaliação e diretrizes para inserção:
+          1. **O que incluir:** Dados analíticos sobre o crescimento do PLN, adoção de Transformers, disparidade de recursos/dados em português versus inglês, e métricas de eficiência/custo entre modelos Encoder-Only e LLMs gerativos.
+          2. **O que evitar:** Dados genéricos de mercado sem ligação direta com o problema de pesquisa ou recuperação de informação.
+          3. **Como estruturar:** Inserir 1 a 2 parágrafos concisos na Introdução apoiados em relatórios de referência ou surveys recentes (ex: Stanford AI Index ou estudos sobre PLN em português), destacando a relevância quantitativa e o gargalo de recursos no idioma.
 
     - [ ] 1.12 Avaliar se as informações trazidas contém as reflexões relacionadas na medida certa, onde é pertinente.
 
