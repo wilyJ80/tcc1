@@ -10,7 +10,7 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
 - [ ] 1. Fundamentação
 
-    - [ ] 1.1 Limpar a fundamentação teórica, removendo o que pertence à introdução e demais seções e reconduzindo esses textos às seções apropriadas.
+    - [x] 1.1 Limpar a fundamentação teórica, removendo o que pertence à introdução e demais seções e reconduzindo esses textos às seções apropriadas.
 
     - [ ] 1.2 Estruturar a fundamentação teórica e demais seções existentes em seções e subseções.
 

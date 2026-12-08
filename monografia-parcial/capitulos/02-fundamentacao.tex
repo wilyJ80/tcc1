@@ -1,49 +1,27 @@
 \chapter{Fundamentação Teórica}
 
-\section{Processamento de Linguagem Natural}
+\section{Processamento de Linguagem Natural e Arquiteturas Transformer}
 
 O campo de Processamento de Linguagem Natural (PLN) abrange o estudo e o desenvolvimento de técnicas computacionais para a análise, compreensão e manipulação de textos em linguagens naturais, em contraste com linguagens formais e simbólicas como as de programação e matemática \cite{caseli}. A manipulação de textos estruturados e não estruturados apresenta desafios expressivos devido à ambiguidade estrutural e à complexidade inerente às línguas humanas.
 
-A evolução dos modelos de PLN abrange desde sistemas baseados em regras heurísticas em meados do século 20, passando por abordagens estatísticas e redes neurais, até culminar na consolidação da arquitetura \textit{Transformers}. No âmbito do PLN contemporâneo, as arquiteturas baseadas em \textit{Transformers} destacam-se pelo uso do mecanismo de autoatenção (\textit{self-attention}), que viabiliza o processamento eficiente de dependências de longo alcance e o treinamento paralelizado \cite{attention}.
+A origem dos modelos de Inteligência Artificial para texto remonta a meados do século 20, com sistemas baseados em regras heurísticas fixas. Com o passar do tempo, abordagens estatísticas elevaram o PLN ao permitir aprendizado a partir de dados. Em seguida, as redes neurais revolucionaram a área ao automatizar a extração de representações textuais, culminando na consolidação da arquitetura \textit{Transformers} \cite{attention}.
 
-A origem dos modelos de IA está longe de ser recente, tendo início em meados do século 20 a partir da popularização de sistemas complexos baseados em regras fixas (heurísticas). Com o passar do tempo, modelos baseados em estatística elevaram o processamento de linguagem natural a um novo patamar, ao permitir aprendizado a partir de conjuntos de dados. Em seguida, redes neurais revolucionaram a área ao permitir o aprendizado dos modelos diretamente a partir do texto, sem a necessidade de \textit{features} feitas manualmente, até que no final dos anos 2010 a arquitetura \textit{Transformers} consolidou um novo paradigma que culminou em modelos avançados como os modelos de linguagem generativos. No âmbito do Processamento de Linguagem Natural, algumas arquiteturas se destacam, cada uma com seu respectivo funcionamento e limitações.
+\subsection{Evolução das Arquiteturas em PLN}
 
+No âmbito do PLN contemporâneo, diversas arquiteturas se destacam em termos de funcionamento e limitações:
 \begin{itemize}
-  \item RNNs \textit{Recurrent Neural Networks:} Lêem texto sequencialmente, passando adiante um ``estado oculto'', um resumo de palavras anteriores, de um passo ao outro para manter contexto.
-  \item LSTMs \textit{Long Short-Term Memory:} Tipo especializado de RNN que usam ``portas internas'' para decidir que informações passar adiante enquanto processa textos sequencialmente. Tanto LSTMs e RNNs sofrem com o processamento sequencial que causa treinamento lento.
-  \item CNNs \textit{Convolutional Neural Networks:} Funciona com janela deslizante para processar texto levando em conta padrões localizados, o que torna essa família de modelos melhor que RNNs e LSTMs em certas circunstâncias, no entanto sofrendo com palavras e dependências (ligações gramaticais entre palavras em um texto) distantes.
-  \item \textit{Transformers:} se tornaram o padrão atual para NLP, largamente devido ao mecanismo de autoatenção \textit{(self-attention),} auxiliando em melhorar o processamento de contexto entre dependências distantes e facilitar o treinamento em paralelo. Sua introdução introduziu um novo padrão de qualidade de processamento em diversas tarefas anteriormente desempenhada por demais arquiteturas \cite{attention}.
+  \item \textbf{RNNs (\textit{Recurrent Neural Networks}):} Lêem texto sequencialmente, passando adiante um ``estado oculto'' de um passo ao outro. Sofrem com o treinamento lento devido à dependência sequencial.
+  \item \textbf{LSTMs (\textit{Long Short-Term Memory}):} Tipo especializado de RNN que utiliza portas internas para controlar o fluxo de informação, mitigando parcialmente problemas de dependência de longo prazo, mas mantendo o gargalo sequencial.
+  \item \textbf{CNNs (\textit{Convolutional Neural Networks}):} Utilizam janelas deslizantes para capturar padrões locais em textos, apresentando limitações no processamento de dependências gramaticais distantes.
+  \item \textbf{\textit{Transformers}:} Tornaram-se o padrão atual em PLN por eliminarem a recorrência sequencial em favor do mecanismo de autoatenção, viabilizando o processamento eficiente de dependências de longo alcance e treinamento paralelizado \cite{attention}.
 \end{itemize}
 
-O famoso artigo \textit{Attention is All You Need,} publicado em 2017, traz de forma concreta a quebra de paradigma na introdução de modelos \textit{transformers} no campo do NLP, focando em modelos de transdução de sequência (modelos de \textit{machine learning} que são transformadores de sequência de dados de entrada em outra de saída, no caso texto). Largamente inspirados na arquitetura \textit{encoder-decoder} popularizada em 2014, que trouxe avanços ao utilizar um mecanismo de atenção, se diferenciando ao remover RNNs da arquitetura e utilizar autoatenção (minimizando gargalos das RNNs até então utilizadas) e \textit{encodings} posicionais para entender a ordem das palavras \cite{attention}.
-
-Na prática, o mecanismo de autoatenção avalia as relações entre todos os \textit{tokens} da sequência de entrada simultaneamente, ao invés de palavra por palavra. É possível representar simbolicamente seu funcionamento da forma a seguir.
-
-No mecanismo de \textit{self-attention}, cada token de entrada $x_i$ é projetado em três vetores distintos por meio de matrizes de pesos aprendidas durante o treinamento ($W^Q, W^K, W^V$):
-
-\begin{itemize}
-    \item \textbf{Query ($Q$):} Representa a ``consulta'' do token atual, indicando quais informações ou contextos ele busca nas demais palavras da sequência ($Q = XW^Q$).
-    \item \textbf{Key ($K$):} Atua como a ``chave'' ou identificador de cada token, usada para calcular o grau de compatibilidade (relevância) com a \textit{Query} ($K = XW^K$).
-    \item \textbf{Value ($V$):} Contém a representação semântica real da informação que será agregada caso o token seja considerado relevante ($V = XW^V$).
-\end{itemize}
-
-A saída do mecanismo (\textit{Scaled Dot-Product Attention}) é calculada pela equação:
-
-\begin{equation}
-    \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
-\end{equation}
-
-\noindent onde $d_k$ representa a dimensão dos vetores \textit{Key} e \textit{Query}, utilizado como fator de escala para estabilizar os gradientes durante o treinamento.
-
-Dito isto, dentre os modelos do tipo \textit{Transformer,} tem-se:
-
-\begin{itemize}
-  \item Modelos \textit{encoder-decoders:} correspondentes ao \textit{transformer} original, consistindo de um par de componentes correspondente ao \textit{encoder} e ao \textit{decoder,} sendo amplamente utilizados para tarefas de conversão de um texto de entrada em outro baseado no sentido. Exemplos de aplicações são modelos de tradução entre idiomas, modelos de sumarização de textos, e dados modelos mais atuais multimodais, de conversão entre modos, tais os modelos de ASR \textit{Automatic Speech Recognition,} tais como \textit{whisper.cpp} e \textit{OpenAI Whisper,} que realizam conversão de texto para voz.
-  \item Modelos \textit{decoders:} adaptação do \textit{transformer} original, amplamente representada pelo \textit{ChatGPT} e demais modelos ditos generativos. São considerados modelos de transdução de sequência, especificamente autoregressiva, isto é, processam a sequência de entrada e predizem os próximos \textit{tokens,} um a um.
-  \item Modelos \textit{encoders:} modelos ditos de classificação, que geram rótulos, por exemplo, com base no que foi visto no treinamento. Não correspondem a modelos de transdução de sequência, por não gerar novas sequências de saída.
-\end{itemize}
-
-Os demais transformers são variações do \textit{transformer} original, que consiste em um modelo \textit{encoder-decoder.}
+O artigo seminal \textit{Attention is All You Need} \cite{attention} introduziu os modelos \textit{transformers} focando em transdução de sequência baseada em autoatenção e codificações posicionais. Dentre as variações da arquitetura original, destacam-se três grandes categorias:
+\begin{enumerate}
+  \item \textbf{Modelos \textit{Encoder-Decoder}:} Correspondentes ao \textit{transformer} original, utilizados para tarefas de conversão de sequência (tradução, sumarización e modelos multimodais como sistemas de ASR) \cite{attention}.
+  \item \textbf{Modelos \textit{Decoder}:} Adaptados para geração autorregressiva de texto, predizendo tokens um a um (como os modelos gerativos baseados em LLMs).
+  \item \textbf{Modelos \textit{Encoder}:} Focados em classificação e representação semântica, gerando rótulos ou pontuações para entradas textuais sem realizar geração de novas sequências.
+\end{enumerate}
 
 \begin{figure}[H]
   \caption{Arquitetura do transformer original}\label{fig:rotulo5}
@@ -53,17 +31,24 @@ Os demais transformers são variações do \textit{transformer} original, que co
   \fonte{HUGGING FACE (2026).}
 \end{figure}
 
-Em particular, modelos do tipo \textit{Encoder} continuam sendo relevantes na pesquisa, mesmo \textit{LLMs} sendo utilizados para muitas tarefas as quais os \textit{Encoders} performam melhor. Tratam-se de modelos que, ao invés de gerar ou completar texto, retornam categorias ou classificações para uma dada entrada, como texto, podendo ser aplicados em situações reais tais como:
+\subsection{O Mecanismo de Autoatenção (\textit{Self-Attention})}
 
+O mecanismo de autoatenção avalia as relações entre todos os tokens da sequência simultaneamente. Cada token de entrada $x_i$ é projetado em três vetores por meio de matrizes de pesos aprendidas ($W^Q, W^K, W^V$):
 \begin{itemize}
-  \item Retornar o sentimento geral de uma avaliação de um produto em uma loja \textit{virtual}, classificado em positivo, neutro ou negativo (análise de sentimento).
-  \item Retornar categorias correspondentes a possíveis quadros clínicos observados a partir de dados de prontuário médico (classificação de \textit{tokens}).
-  \item Retornar nomes de partes interessadas em contratos públicos de licitação para análise posterior de fiscais de contratos (reconhecimento de entidades nomeadas).
+    \item \textbf{Query ($Q$):} Representa a consulta do token atual ($Q = XW^Q$).
+    \item \textbf{Key ($K$):} Atua como identificador para calcular a compatibilidade ($K = XW^K$).
+    \item \textbf{Value ($V$):} Contém a representação semântica a ser agregada ($V = XW^V$).
 \end{itemize}
 
-Modelos \textit{encoders} como BERT (divulgado pela Google em 2018) são usados em diversas situações nas mais diversas organizações, já sendo utilizados no dia a dia inclusive no contexto de grupos de pesquisa da Universidade do Estado da Bahia, no caso do ACSO (Centro de Pesquisa em Arquitetura de Computadores, Sistemas Inteligentes e Robótica da Universidade do Estado da Bahia - UNEB), que participa de competições internacionais \cite{lazaro}.
+A saída (\textit{Scaled Dot-Product Attention}) é calculada por:
+\begin{equation}
+    \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+\end{equation}
+onde $d_k$ é a dimensão dos vetores, servindo como fator de estabilização dos gradientes.
 
-Além das situações diversas, existe uma diversa variedade de tarefas que os \textit{encoders} como o BERT podem desempenhar.
+\section{Modelos Baseados em Encoders e o Estado da Arte}
+
+Modelos do tipo \textit{Encoder} continuam fundamentais na pesquisa e em aplicações reais. Ao contrário de gerar texto, retornam classificações ou extrações para dados de entrada, sendo aplicados em análise de sentimento, reconhecimento de entidades nomeadas (NER) e classificação de tokens em áreas como saúde e direito.
 
 \begin{figure}[H]
   \caption{Tarefas a partir do ajuste fino}\label{fig:rotulo}
@@ -73,7 +58,7 @@ Além das situações diversas, existe uma diversa variedade de tarefas que os \
   \fonte{DILMEGANI (2022).}
 \end{figure}
 
-Em especial, o BERT é geralmente pré-treinado usando dois objetivos de aprendizado, a previsão de máscara (correspondente a detecção de palavras ausentes, mascaradas durante o treinamento) e predição de próxima sentença, que consiste na detecção na relação de consecutividade entre duas frases em uma dada sentença \cite{lazaro}. O objetivo de predição de próxima sentença (NSP), em especial, é fundamental para tarefas de reconhecimento de sentenças, tais como o \textit{Question Answering} extrativo. Logo, quando é adquirido um modelo pré-treinado em uma plataforma como o \textit{Hugging Face,} já é possível utilizar o modelo para essa tarefa, sendo demais tarefas podendo ser incorporadas a partir de treinamento, apesar do \textit{Hugging Face} já ter uma ampla gama de modelos tanto pré-treinados como feitos ajuste fino.
+Modelos como o BERT (\textit{Bidirectional Encoder Representations from Transformers}), divulgado em 2018, são pré-treinados por meio de objetivos como predição de máscara (*Masked Language Modeling*) e predição de próxima sentença (*Next Sentence Prediction*) \cite{devlin, lazaro}.
 
 \begin{figure}[H]
   \caption{Previsão de Máscara}\label{fig:rotulo3}
@@ -83,13 +68,7 @@ Em especial, o BERT é geralmente pré-treinado usando dois objetivos de aprendi
   \fonte{HUGGING FACE (2026).}
 \end{figure}
 
-A introdução de modelos BERT no campo da Inteligência Artificial foi pivotal, elevando tal modelo a \textit{status} de estado da arte para um total de onze tarefas de NLP \cite{devlin}, incluindo \textit{Question Answering} Extrativo.
-
-Diversos trabalhos aplicam tais modelos \textit{encoders} em \textit{pipelines} integradas a fim de resolver tarefas complexas. Tal como visto em \cite{sharma}, é possível usar tais modelos para monitoramento de ocorrências de desastres naturais no âmbito das redes sociais a partir de análises de sentimento para identificar comoção popular e reconhecimento de entidades nomeadas para extração de nomes de localização afetadas. É observável que o uso de modelos \textit{encoders} pode impactar beneficamente em iniciativas de interesse coletivo tais como essa.
-
-É importante destacar que, dado a avanços nessa categoria de modelos, entradas que podem ser fornecidas podem ser multimodais a depender do modelo, podendo ser utilizados não só texto mas também imagens, áudio e vídeo, sendo este trabalho entretanto centrado no processamento de texto. Por fim, é imprescindível sinalizar limitações de tais modelos, tal como a necessidade de treinamento com dados rotulados o mais condizentes possíveis com o domínio no qual serão usados.
-
-Diversos avanços continuam sendo realizados no âmbito dos modelos \textit{encoders,} e as LLMs estão longe de ser a arquitetura definitiva para todos os problemas, não tornando as demais obsoletas. A partir do crescente interesse da comunidade de tecnologia de modelos de classificação \textit{zero shot} (isto é, modelos que categorizam textos de entrada a partir de rótulos não vistos durante o treinamento), novas aplicações de modelos BERT emergiram, tal como o Laya \cite{laya} em 2026, baseado na variante do BERT denominada ModernBERT, divulgada em 2024. Outras aplicações dignas de notável atenção são, por exemplo, o Ettin Reranker em 2025 \cite{ettin}, um \textit{reranker} de texto que conta com o ModernBERT em sua composição, que a partir dos ganhos computacionais provenientes do ModernBERT, superou demais modelos de estado da arte em \textit{benchmarks} como o MTEB Retrieval para faixas de quantidade de parâmetros de até 1 bilhão. Em geral, até mesmo dentre os modelos BERT várias variantes foram lançadas, o que mostra o quão vibrante é o âmbito da pesquisa em modelos \textit{encoders,} mesmo sendo tais modelos não grandemente populares para o público em geral. A figura 4 mostra o quão representativos são esses modelos na história dos \textit{transformers.}
+O avanço contínuo em \textit{encoders} gerou variações modernas de alto desempenho. Destacam-se o ModernBERT (lançado em 2024) e aplicações derivadas como o \textit{Ettin Reranker} (2025), que superam modelos tradicionais em tarefas de recuperação de informação (\textit{MTEB Retrieval}) mantendo eficiência computacional \cite{ettin}.
 
 \begin{figure}[H]
 \caption{Pequena história de modelos \textit{transformers}}\label{fig:rotulo4}
@@ -99,19 +78,9 @@ Diversos avanços continuam sendo realizados no âmbito dos modelos \textit{enco
   \fonte{HUGGING FACE (2026).}
 \end{figure}
 
-O treinamento de modelos \textit{transformers} consiste em dois componentes: um pré-treinamento em um conjunto geralmente massivo de dados, seguido de um processo de \textit{fine-tuning,} um ajuste fino, em um \textit{dataset} com dados rotulados para o desempenho de tarefas específicas. Grande parte dos \textit{datasets} utilizados para modelos de uso geral são feitos a partir de iniciativas de interesse coletivo, acompanhadas de investimento, a partir de iniciativas de \textit{crowdsourcing,} por exemplo, estratégia de rotulamento coletivo geralmente pago visto em alguns trabalhos \cite{squad1}. Uma outra estratégia é a utilização de traduções supervisionadas de \textit{datasets} existentes para a criação de novos em outros idiomas. Independente da estratégia, a corretude dos dados rotulados a serem utizados para o treinamento é de fundamental importância e inegociável para a melhor qualidade dos resultados. É importante destacar que o conjuntos de dados de treinamento nativos no idioma a ser utilizado são a melhor opção para a construção de um modelo \cite{ambala}, logo, a escolha do mesmo deve ser feita de forma zelosa.
+\subsection{Estratégias de Treinamento e Ajuste Fino (\textit{Fine-Tuning})}
 
-Também é importante sinalizar uma diferença importante no impacto do tipo de treinamento dos modelos em tempo e custo: \textit{fine-tuning} de modelos, ao contrário do pré-treinamento, é menos demorado e custoso, podendo ser feito em até poucas horas em uma máquina com placa gráfica (GPU) ou TPU \cite{devlin}.
-
-Especificamente no ajuste fino de modelos, de forma geral ocorre \cite{universal}:
-
-\begin{itemize}
-  \item Seleção do dataset para a tarefa desejada, feita a preparação necessária, com dados previamente rotulados;
-  \item Seleção de modelo pré-treinado cujos pesos serão utilizados como base;
-  \item Treinamento do modelo, tendo parâmetros como taxa de aprendizado e número de épocas definido apropriadamente.
-  \item Validação feita durante o treinamento, com base no conjunto de dados de validação, na qual ocorre o ajuste de hiperparâmetros para ao final do treinamento ser selecionado o melhor \textit{checkpoint,} isto é, versão do modelo com a melhor pontuação de validação.
-  \item Teste a partir de métricas escolhidas a partir do conjunto de dados de teste, após o treinamento, para calcular métricas padronizadas como o \textit{F1-score.}
-\end{itemize}
+O ciclo de vida desses modelos compreende um pré-treinamento em grandes volumes de dados não rotulados, seguido de \textit{fine-tuning} supervisionado para domínios específicos \cite{universal}. 
 
 \begin{figure}[H]
   \caption{Etapas de Treinamento}\label{fig:rotulo2}
@@ -121,22 +90,65 @@ Especificamente no ajuste fino de modelos, de forma geral ocorre \cite{universal
   \fonte{DILMEGANI (2022).}
 \end{figure}
 
-No âmbito do Processamento de Linguagem emerge o viés da língua inglesa. Dado que a língua inglesa é a língua franca da pesquisa em escala mundial, é um fato que a pesquisa e desenvolvimento de modelos e técnicas de processamento de linguagem natural em idiomas diferentes do inglês é feito em volume menor do que poderia ser, sendo modelos de fronteira personalizados lançados geralmente para inferênci no idioma inglês. Dado esse fato, a pesquisa em NLP para idiomas diversos tem fundamental importância, sendo trabalhos que estudam idiomas de países em desenvolvimento e dialetos regionais imprescindéveis. 
-
-É importante distinguir que o volume de ferramentas e dados disponíveis para NLP nos diversos idiomas não está ligado unicamente a número de falantes da língua. Nesse aspecto, a literatura atual mostra terminologias definidas para idiomas em NLP: idiomas de alto recurso \textit{(high-resource)} e de baixo recurso \textit{(low-resource)}, sendo os idiomas os de alto recurso dessa forma classificados devido a grandes volumes de textos digitalizados e \textit{datasets} anotados, assim como modelos pré-treinados: a exemplo do inglês, espanhol e mandarim \cite{domain}. A maioria dos idiomas do resto do mundo são classificados como de baixo recurso, incluindo além de línguas de países com poucos falantes, línguas indígenas e dialetos regionais sub-representados no seu território de origem. Iniciativas como da \textit{Microsoft Research} \cite{joshi} mostram esforços em criar taxonomias de idiomas, e esse estudo em particular mostra a língua portuguesa como bem representada, no entanto ainda uma posição abaixo da categoria de línguas mais representadas. A classe 4, a qual na qual o Português é classificado nesse estudo, é definida como uma classe de idiomas com grande volume de dados não rotulados de treinamento, mostrando grande potencial.
-
-A taxonomia mencionada no trabalho de Joshi envolve seis níveis de idiomas, baseado no número de recursos não rotulados e rotulados disponíveis para treinamento:
-
+O processo de ajuste fino tipicamente envolve:
 \begin{itemize}
-  \item 0 (Os ``deixados para trás''): ainda ignorados largamente no âmbito de tecnologia de linguagem, exigindo esforço imenso e praticamente impossível para mudar a situação.
-  \item 1 (Os ``que passam por pouco''): possuem pouco ou nenhum conjunto de dados não rotulados, exigindo esforço conjunto ao longo de anos para mudar o cenário.
-  \item 2 (Os ``esperançosos''): contam com pequenos dados rotulados, o que viabiliza a pesquisa e criação de ferramentas de NLP.
-  \item 3 (As ``estrelas em ascensão''): presença forte no âmbito \textit{online,} contando com boa quantidade de dados disponível, no entanto com pouca representação de conjuntos de dados rotulados.
-  \item 4 (Os ``desfavorecidos''): alto nível de dados não rotulados, somente limitados pelo conjunto de dados rotulados. Com comunidades dedicadas, têm potencial de evoluirem grandemente em sua representação em NLP.
-  \item 5 (Os ``vencedores''): idiomas que têm tido vantagem no cenário de NLP geralmente há muito tempo, com presença \textit{online} dominante, contando com investimentos enormes industriais e governamentais na pesquisa para o avanço na disponibilização de recursos e tecnologias.
+  \item Seleção e preparação do conjunto de dados rotulado;
+  \item Carregamento dos pesos de um modelo pré-treinado;
+  \item Otimização de hiperparâmetros (taxa de aprendizado, épocas);
+  \item Validação e salvamento do melhor \textit{checkpoint};
+  \item Avaliação final por métricas padronizadas como o \textit{F1-score}.
 \end{itemize}
 
-Decerto, a maioria dos idiomas se encontra entre as classes mais desfavorecidas na taxonomia proposta, mostrando um cenário de pesquisa ainda profundamente marcado pela desigualdade na representação dos idiomas.
+\subsection{Janela de Contexto e Complexidade Computacional}
+
+O BERT original possui limite de $512$ tokens devido à complexidade quadrática do mecanismo de atenção. Para uma sequência de tamanho $n$ e dimensão $d$, a complexidade assintótica do produto $QK^T$ escala como:
+\begin{itemize}
+    \item \textbf{Complexidade de Tempo:} $\mathcal{O}(n^2 \cdot d)$
+    \item \textbf{Complexidade de Espaço:} $\mathcal{O}(n^2)$
+\end{itemize}
+
+Para mitigar essa limitação, arquiteturas recentes como o ModernBERT incorporam estratégias como o \textit{Flash Attention} e \textit{Rotary Positional Embeddings (RoPE)}, expandindo a janela de contexto para até $8192$ tokens e viabilizando o processamento direto de documentos longos sem particionamento agressivo \cite{modernbert}.
+
+\section{Compreensão de Leitura por Máquina e QA Extrativo}
+
+A Compreensão de Leitura por Máquina (*Machine Reading Comprehension* - MRC) capacita sistemas a interpretar textos e responder perguntas. O *Question Answering* Extrativo (*QA Extrativo*) é uma subtarefa de MRC em que o modelo identifica e extrai o trecho exato de um texto que responde a uma pergunta dada \cite{devlin}.
+
+\begin{figure}[ht]
+    \caption{Exemplo de perguntas e respostas construídas a partir de um trecho de texto do conjunto de dados SQuAD.}
+    \label{fig:example}
+    \centering
+    \footnotesize
+    \rule{\linewidth}{0.5pt}
+    \begin{quotation}
+        Na meteorologia, precipitação é qualquer produto da condensação do vapor de água atmosférico que cai sob a ação da \textbf{gravidade}. As principais formas de precipitação incluem garoa, chuva, chuva congelada, neve, \textbf{graupel} (neve granulada) e granizo...
+        A precipitação se forma quando pequenas gotículas se aglutinam por meio de colisões com outras gotas de chuva ou cristais de gelo \textbf{dentro de uma nuvem}.
+    \end{quotation}
+    \vspace{2mm}
+    \begin{tabular}{p{\linewidth}}
+        O que faz a precipitação cair? \\
+        \textbf{gravidade} \\[1mm]
+        Onde as gotículas de água colidem com cristais de gelo para formar a precipitação? \\
+        \textbf{dentro de uma nuvem}
+    \end{tabular}
+    \vspace{2mm}
+    \rule{\linewidth}{0.5pt}
+    \caption*{\footnotesize Fonte: Adaptado de Rajpurkar et al. (2016).}
+\end{figure}
+
+\subsection{Formulação Matemática para QA Extrativo (BERT)}
+
+Para realizar QA extrativo, a entrada é formatada como uma única sequência: \texttt{[CLS] Pergunta [SEP] Contexto [SEP]}. Dois vetores treináveis são introduzidos: o vetor de início $S \in \mathbb{R}^H$ e o vetor de fim $E \in \mathbb{R}^H$ \cite{devlin}.
+
+A probabilidade do token $i$ ser o início ou o fim da resposta é calculada por:
+\begin{equation}
+P_{\text{início}}(i) = \frac{e^{S \cdot T_i}}{\sum_j e^{S \cdot T_j}}, \quad P_{\text{fim}}(i) = \frac{e^{E \cdot T_i}}{\sum_j e^{E \cdot T_j}}
+\end{equation}
+
+A pontuação de um trecho $(i, j)$ é dada por $\text{Score}(i, j) = S \cdot T_i + E \cdot T_j$, e a função de perda maximiza a log-verossimilhança das posições corretas. No SQuAD 2.0, perguntas sem resposta são modeladas utilizando a pontuação nula do token \texttt{[CLS]} ($s_{\text{nulo}}$), comparada ao melhor trecho válido por meio de um limiar $\tau$ \cite{squad2}.
+
+\section{Fatores Linguísticos e Modelos Nativos}
+
+A pesquisa em PLN é historicamente marcada pelo viés da língua inglesa (*high-resource*) em detrimento de idiomas de baixo recurso (*low-resource*), conforme a taxonomia de Joshi et al. \cite{joshi}.
 
 \begin{table*}[!t]
     \centering
@@ -144,11 +156,7 @@ Decerto, a maioria dos idiomas se encontra entre as classes mais desfavorecidas 
     \renewcommand{\arraystretch}{1.3}
     \begin{tabularx}{\textwidth}{|c|X|c|c|c|}
         \hline
-        \textbf{Classe} &
-        \textbf{5 idiomas de exemplo} &
-        \textbf{Nº de idiomas} &
-        \textbf{Nº de falantes} &
-        \textbf{\% do total} \\
+        \textbf{Classe} & \textbf{5 idiomas de exemplo} & \textbf{Nº de idiomas} & \textbf{Nº de falantes} & \textbf{\% do total} \\
         \hline
         0 & Dahalo, Warlpiri, Popoloca, Wallisian, Bora & 2191 & 1,0 bi & 88,17\% \\
         \hline
@@ -168,203 +176,14 @@ Decerto, a maioria dos idiomas se encontra entre as classes mais desfavorecidas 
     \caption*{\footnotesize Fonte: Adaptado de Joshi et al. (2020).}
 \end{table*}
 
-Para sanar essa dificuldade associada à baixa representação de certos idiomas em \textit{datasets} específicos, estratégias como a tradução de \textit{datasets} existentes de outras línguas. No entanto, a perda, comprometimento de informação é um risco possível em tais estratégias. Uma outra alternativa é a transferência interlinguística \textit{(cross-lingual transfer),} técnica na qual aproveita-se modelos multilíngues, treinados em idiomas similares ou próximos morfossintaticamente, para realizar processamento em idiomas não vistos ou pouco vistos durante o treinamento: tal estratégia é consolidada muitas vezes a partir de modelos ditos multilíngues \cite{ambala}. Modelos multilíngues de Inteligência Artificial já são realidade para a maioria das pessoas atualmente, a exemplo doos numerosos \textit{chatbots} baseados em LLMs. No entanto, no caso dos modelos \textit{encoders,} o alinhamento entre o idioma de treinamento e o texto de entrada é fundamental para boa qualidade de resultados, mais do que muitos outros tipos de modelos. O viés linguístico e cultural é um problema relevante presente no treinamento de tais modelos \cite{lazaro}.
-
-Além da questão do suporte ao idioma por parte de modelos como o BERT, um outro problema é o limite de \textit{tokens} suportado por esses modelos, limitando os tamanhos dos textos de entrada que os mesmos podem processar (no caso do BERT original, 512 \textit{tokens}. Esse limite se dá a partir de características intrínsecas dos modelos baseados na arquitetura \textit{transformer,} na qual o mecanismo de atenção escala de forma quadrática a nível de complexidade computacional.
-
-\begin{equation}
-    \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
-\end{equation}
-
-Para uma sequência de entrada de comprimento $n$ e dimensão interna $d_k$, as matrizes de consulta ($Q$) e chave ($K$) possuem dimensões $n \times d_k$. O produto matricial $QK^T$ resulta em uma matriz de atenção de tamanho $n \times n$, comparando cada \textit{token} com todos os outros da sequência.
-
-Consequentemente, a complexidade assintótica da camada escala da seguinte forma:
-\begin{itemize}
-    \item \textbf{Complexidade de Tempo (Computação):} $\mathcal{O}(n^2 \cdot d)$
-    \item \textbf{Complexidade de Espaço (Memória):} $\mathcal{O}(n^2)$
-\end{itemize}
-
-Onde $n$ representa o número de \textit{tokens} (limitado a $n \leq 512$ no BERT original) e $d$ é a dimensão oculta do modelo. Devido ao termo $n^2$, dobrar o tamanho da sequência quadruplica o consumo de memória e o custo computacional da atenção.
-
-Dado esse fato, dentre as evoluções da arquitetura do BERT original, destaca-se o ModernBERT, por suportar processar sequências até 8192 \textit{tokens.} Tal fato se deve a estratégias tal como o emprego do \textit{Flash Attention,} algoritmo otimizado para cálculo de atenção em modelos \textit{transformer,} assim como as \textit{Rotary Positional Embeddings (RoPE)}, técnica que traz a possibilidade de tornar possível aos \textit{transformers} determinar a localização das palavras a partir da rotação dos \textit{embeddings} ao invés de atribuir números a elas, o que permite aos modelos naturalmente identificar a distância entre os \textit{tokens} e escalar para textos mais longos sem uma penalidade tão grande por conta da complexidade \cite{modernbert}. Comparado aos \textit{embeddings} posicionais do \textit{transformer} original, oferece certas vantagens para processamento de sequências em uma grande janela de contexto, ao integrar o registro da posição dos vetores diretamente no mecanismo de atenção.
-
-A janela de contexto, isto é, a capacidade de processamento de textos de entrada, expandida pelas evoluções do BERT original como o ModernBERT torna possível, por exemplo, a leitura por parte de um modelo de uma página de PDF inteira, que comumente excede o limite de 512 \textit{tokens,} aumentando a possibilidade de aplicação de tais modelos ao processamento de uma ampla gama de documentos não estruturados presentes no mundo real, sem a necessidade de emprego de técnicas de ``fatiamento'' \textit{splitting} de texto agressivas e suscetíveis a erros e perda de informação. O \textit{transformer} original oferece capacidade aumentada de qualidade de processamento na janela de contexto comparado a modelos anteriores, no entanto, esse problema continua sendo desafiador. As alucinações dos LLMs generativos é um exemplo desse problema, por exemplo. Especificamente, o ModernBERT vem para trazer avanços maiores ao cenário atual de modelos \textit{encoders.}
-
-\section{Compreensão de Leitura por Máquina}
-
-Nesse sentido, \textit{Machine Reading Comprehension} (Compreensão de leitura por máquina), é a área de inteligência artificial e processamento de linguagem natural que ensina sistemas a ler textos, interpretar sentido e responder perguntas com base em passagens. Trata-se de um subconjunto do NLU \textit{(Natural Language Understanding),} o campo da IA voltado para o estudo da compreensão de significado e contexto da linguagem natural. O MRC difere-se do RAG \textit{Retrieval Augmented Generation} e demais estratégias de busca pelos seguintes aspectos:
-
-\begin{itemize}
-  \item Não utiliza modelo generativo para resumir ou sumarizar a resposta: a resposta encontrada para uma pergunta no texto de entrada é exata e baseada em um trecho exato da passagem. No entanto, um modelo generativo pode ser utilizado para determinar a localização exata da resposta.
-  \item Não envolve busca em contexto externo \cite{le}, pré ou pós processamento dos textos de entrada: a compreensão de leitura por máquina diz respeito somente ao momento em que a resposta é extraída da passagem de texto definida.
-\end{itemize}
-
-\section{\textit{Question Answering} Extrativo}
-
-Dentre as tarefas que podem ser desempenhadas por modelos BERT, destaca-se o \textit{QA Extrativo,} que consiste no retorno do trecho de uma resposta em um dado texto a uma pergunta, não vista no treinamento do modelo \cite{devlin}. Trata se de uma tarefa de MRC de grande complexidade, dado que a necessidade de seleção de trecho pelo modelo indica que a quantitade de respostas candidatas podeser grande \cite{squad1}, notadamente em textos longos. Nesse âmbito, trabalhos existentes mostram qual o atual estado da arte, com o dataset SQuAD em evidência para treinamentos, que conta com por volta de cem mil linhas de dados rotulados de qualidade, à época superando a maioria dos demais \textit{datasets} em qualidade. A Figura 5 mostra um exemplo de funcionamento do QA Extrativo \cite{squad1}.
-
-\begin{figure}[ht]
-
-    \caption{Exemplo de perguntas e respostas construídas a partir
-    de um trecho de texto do conjunto de dados SQuAD. Cada resposta
-    corresponde a um segmento textual presente no próprio trecho.}
-    \label{fig:example}
-
-    \centering
-    \footnotesize
-
-    \rule{\linewidth}{0.5pt}
-
-    \begin{quotation}
-        Na meteorologia, precipitação é qualquer produto da
-        condensação do vapor de água atmosférico que cai sob a ação
-        da \textbf{gravidade}. As principais formas de precipitação
-        incluem garoa, chuva, chuva congelada, neve,
-        \textbf{graupel} (neve granulada) e granizo...
-        A precipitação se forma quando pequenas gotículas se
-        aglutinam por meio de colisões com outras gotas de chuva
-        ou cristais de gelo \textbf{dentro de uma nuvem}.
-        Períodos curtos e intensos de chuva em locais dispersos
-        são chamados de ``pancadas de chuva''.
-    \end{quotation}
-
-    \vspace{2mm}
-
-    \begin{tabular}{p{\linewidth}}
-        O que faz a precipitação cair? \\
-        \textbf{gravidade} \\[1mm]
-
-        Qual é outra forma de precipitação, além de garoa,
-        chuva, neve, chuva congelada e granizo? \\
-        \textbf{graupel (neve granulada)} \\[1mm]
-
-        Onde as gotículas de água colidem com cristais de gelo
-        para formar a precipitação? \\
-        \textbf{dentro de uma nuvem}
-    \end{tabular}
-
-    \vspace{2mm}
-
-    \rule{\linewidth}{0.5pt}
-
-    \caption*{\footnotesize Fonte: Adaptado de Rajpurkar et al. (2016).}
-\end{figure}
-
-Tarefas de classificação, tais como QA Extrativo, podem ser feitas com tais modelos generativos, como LLMs. No entanto, resultados podem ser inferiores: tais modelos perdem atenção de tokens mais distantes, podendo causar “esquecimento” das informações ou alucinações. Por outro lado, modelos encoder-only tais como BERT podem retornar resultados de extração melhores, por terem um mecanismo de atenção bidirecional, que evita esse efeito \cite{deshpande, wei}. De forma geral, em comparação com LLMs, modelos BERT têm vantagens de custo, latência e não estarem expostos a alucinações, sendo tão bons ou até melhores para muitas tarefas por conta desse mecanismo de atenção \cite{norberto}, dispensando até mesmo fine-tuning no domínio a ser aplicado, mostrando o potencial de inferência do modelo para essa tarefa \cite{sharma}.
-
-Especialmente por esses motivo, os modelos encoder-only em geral dominam os benchmarks de QA Extrativo. SQuAD 2.0 (Stanford Question Answering Dataset) é um dataset muito utilizado em QA Extrativo \cite{le, deshpande, savant}, no qual o texto, a passagem da resposta e os índices dos caracteres na passagem da resposta fazem parte do conjunto de dados para treinar o modelo. EM (Exact Match) e token-level F1 são métricas comumente utilizadas para avaliação nessa tarefa específica \cite{savant}. 
-
-\begin{itemize}
-  \item EM (Exact Match) corresponde a correspondência exata, medindo a porcentagem de previsões do modelo que são 100\% idênticas à resposta correta, sendo uma métrica binária.
-  \item \textit{Macro-averaged F1 Score:} mede a sobreposição de \textit{tokens} entre a resposta prevista pelo modelo e a resposta correta, sendo mais flexível que o EM por dar ``crédito parcial''. O F1 é calculado com uma média harmônica \cite{f1} a partir da precisão \textit{(precision),} que consiste na quantidade de palavras que o modelo extraiu que fazem parte da resposta correta, e revocação \textit{(recall),} quantas das palavras da resposta correta o modelo conseguiu capturar. O F1 Score é dito \textit{Macro Averaged} pois é calculado individualmente para cada pergunta do \textit{dataset,} e ao final, tira-se a média aritmética simples de todas essas pontuações. Isso garante que uma pergunta com uma resposta longa (como de 20 palavras) tenha exatamente o mesmo peso na nota final que uma pergunta com resposta curta (como de 1 palavra) \cite{f1data}.
-\end{itemize}
-
-Ainda sustentando o uso de modelos encoder-only, trabalhos existentes deixam muito claro que LLMs podem demonstrar imprecisão na detecção dos índices, resultando em desempenho pior que modelos BERT em benchmarks \cite{domain}.
-
-\section{Formulação Matemática para Resposta de QA Extrativo a Perguntas (BERT)}
-
-Na abordagem de Resposta Extrativa a Perguntas (\textit{Extractive Question Answering}) \cite{devlin}, a pergunta e o parágrafo de contexto são empacotados em uma única sequência de entrada separada pelo token especial \texttt{[SEP]} (no formato \texttt{[CLS] Pergunta [SEP] Contexto [SEP]}). 
-
-Para adaptar a arquitetura BERT a essa tarefa durante o ajuste fino (\textit{fine-tuning}), são introduzidos apenas dois novos vetores treináveis: um \textbf{vetor de início} $S \in \mathbb{R}^H$ e um \textbf{vetor de fim} $E \in \mathbb{R}^H$, em que $H$ representa a dimensão das camadas ocultas do modelo.
-
-\subsection{Probabilidades de Início e Fim}
-
-Seja $T_i \in \mathbb{R}^H$ o vetor oculto final gerado pelo BERT para o $i$-ésimo token do parágrafo de contexto. A probabilidade de o token $i$ corresponder ao início da resposta é calculada pelo produto escalar entre $T_i$ e $S$, seguido da aplicação da função \textit{softmax} sobre todos os tokens do parágrafo:
-
-\begin{equation}
-P_{\text{início}}(i) = \frac{e^{S \cdot T_i}}{\sum_j e^{S \cdot T_j}}
-\end{equation}
-
-De forma análoga, a probabilidade de o token $i$ marcar o fim da resposta é obtida utilizando o vetor $E$:
-
-\begin{equation}
-P_{\text{fim}}(i) = \frac{e^{E \cdot T_i}}{\sum_j e^{E \cdot T_j}}
-\end{equation}
-
-\subsection{Pontuação do Trecho e Função de Perda}
-
-Durante a etapa de inferência (predição), a pontuação de um trecho candidato que inicia no token $i$ e termina no token $j$ é definida pela soma de seus respectivos \textit{logits}:
-
-\begin{equation}
-\text{Score}(i, j) = S \cdot T_i + E \cdot T_j
-\end{equation}
-
-O modelo seleciona o trecho $(i, j)$ com a maior pontuação máxima, respeitando a restrição estrutural de que o token final não preceda o token inicial ($j \ge i$).
-
-No treinamento, o objetivo é maximizar a log-verossimilhança das posições corretas de início e fim. Assim, a função de perda $\mathcal{L}$ é a soma das perdas de entropia cruzada (\textit{cross-entropy}) para os índices verdadeiros $y_{\text{início}}$ e $y_{\text{fim}}$:
-
-\begin{equation}
-\mathcal{L} = -\log P_{\text{início}}(y_{\text{início}}) - \log P_{\text{fim}}(y_{\text{fim}})
-\end{equation}
-
-\subsection{Extensão para Perguntas Sem Resposta (SQuAD 2.0)}
-
-O conjunto de dados SQuAD 2.0 estende a tarefa original ao incluir perguntas que não possuem resposta no texto fornecido. Segundo Rajpurkar et al., essa variação do desafio torna o \textit{gap} de desempenho entre humano e máquina consideravelmente maior \cite{squad2}. Para lidar com esse cenário, Devlin et al. modelam as perguntas sem resposta como tendo um trecho de resposta nulo que começa e termina no token \texttt{[CLS]} (índice $0$).
-
-Para essas instâncias, a posição inicial e final coincidem no vetor oculto final $C \in \mathbb{R}^H$ referente ao token \texttt{[CLS]}, definindo a pontuação nula ($s_{\text{nulo}}$):
-
-\begin{equation}
-s_{\text{nulo}} = S \cdot C + E \cdot C
-\end{equation}
-
-Em contrapartida, a pontuação do melhor trecho válido (não nulo) presente no parágrafo é dada por:
-
-\begin{equation}
-\hat{s}_{i,j} = \max_{j \ge i} \left( S \cdot T_i + E \cdot T_j \right)
-\end{equation}
-
-Por fim, a regra de decisão durante a inferência determina que o modelo só deve prever uma resposta válida caso a pontuação do melhor trecho supere a pontuação nula somada a um limiar $\tau$:
-
-\begin{equation}
-\hat{s}_{i,j} > s_{\text{nulo}} + \tau
-\end{equation}
-
-O hiperparâmetro $\tau$ é ajustado empiricamente no conjunto de validação com o objetivo de maximizar a métrica F1.
-
-\section{Influência do Idioma em Modelos \textit{Encoders}}
-
-Modelos multilíngues conseguem, por si só, realizar inferência em idiomas pouco representados na sua base de dados, ou até mesmo não representados. Estudos \cite{yadav} trouxeram sobretudo \textit{benchmarks} a respeito dos modelos mBERT e XLM-R, evidenciando esse fato em idiomas pouco representados, como birmanês \cite{kyaw} e Oromo \cite{edeti}. Em especial, o estudo acerca do birmanês afirma de forma clara o fenômeno: modelos multilíngues são capazes de capturar relações linguísticas entre os idiomas de pré-treinamento, permitindo que esse efeito aconteça.
-
-No entanto, problemas surgem em tais modelos multilíngues, treinados com volume diverso de idiomas de famílias diferentes. Modelos multilíngues exibem limitações no que diz respeito ao desempenho em linguagem informal ou regional em idioma nativo, o que \textit{benchmarks} comuns não mostram, notadamente no idioma português \cite{villegas}. Além disso, estudos mostram de forma clara o fenômeno da ``Maldição da Multilingualidade'', no qual o desempenho do modelo diminui à medida que é treinado para cobrir mais línguas simultaneamente, sendo observado notadamente em idiomas menos representados \cite{bertomelo, savant, villegas}. 
-
-Os trabalhos medem isso de forma bem concreta. Em um deles, foi feita uma estratégia de validação na qual o modelo é treinado em vários idiomas, mas testado em um idioma deixado de fora (incluindo o português). Isso gerou métricas de queda de desempenho na transferência translígue, apesar de pequenas \cite{yadav}. Outro compara modelo nativo, multilíngue, e uma arquitetura distinta e conclui que pré-treinamento em idioma nativo é crucial para bons resultados \cite{kyaw}. Ainda outro traz uma avaliação de desempenho de modelos para a tarefa de NER, comparando modelos pré-treinados em idioma nativo, em famílias de idiomas e em diversos idiomas não relacionados: o efeito observado é que cada categoria respectivamente mencionada supera a outra em desempenho \cite{ramy}.
-
-Ademais, certos trabalhos trazem detalhes linguísticos importantes de serem levados em consideração no treinamento de modelos. Além da importância do alinhamento do idioma de pré-treinamento e \textit{fine-tuning,} idioma do \textit{dataset} também é um fator importante a se considerar, sendo \textit{datasets} nativos mais confiáveis do que traduções automáticas de \textit{datasets} em inglês \cite{ambala}.
-
-Mais especificamente, no âmbito da língua portuguesa, há resultados concretos no que diz respeito a modelos no idioma nativo. No estudo sobre o modelo BERTomelo \cite{bertomelo}, os resultados do modelo nativo frente a outros modelos de estado da arte são promissores, a partir do fato que a avaliação é feita utilizando \textit{dataset} totalmente nativo, o LeNER-Br \cite{lener}, especializado em informação jurídica. Explicitamente mostra a superioridade de modelos monolíngues em português em comparação com modelos multilíngues em métricas de precisão, acurácia e \textit{F1-score.} O estudo sobre o modelo NorBERTo \cite{norberto} levanta que é sabido que modelos nativos em português já existentes há um tempo, como o BERTtimbau, já superaram multilíngues em diversas tarefas de inferência no idioma português. O modelo NorBERTo performa bem, mesmo não sendo pré-treinado em tanto conteúdo quando o ModernBERT original, arquitetura no qual se baseia, e essa informação sustenta ainda mais a superioridade dos modelos nativos mesmo quando com menor contagem de parâmetros, segundo o trabalho.
-
-\section{BERT e Tamanho da Janela de Contexto}
-
-É evidente que a atenção dos modelos BERT fica naturalmente distribuída entre palavras semanticamente importantes independentes da sua posição, enquando modelos generativos têm atenção decaída em tokens mais distantes \cite{deshpande}. Esse fato por si só indica o seu potencial de processamento de contextos longos, explicado pelo seu mecanismo de atenção bidirecional \cite{tiwari}.
-
-No entanto, trabalhos \cite{le} sugerem que ``muitos detalhes'' no texto pode prejudicar o desempenho do modelo em QA extrativo, a partir de testes empíricos, o que indica potencial lacuna dos modelos BERT em QA de longo contexto. Por fim, um trabalho \cite{bertomelo} conclui considerando possíveis trabalhos futuros como aqueles que tratem de longo contexto ou utilizem melhor as capacidades de longo contexto do ModernBERT (8192 \textit{tokens}), visto que o BERTomelo, modelo nativo em português, possui suporte apenas a 1024.
+Modelos multilíngues sofrem com a chamada ``Maldição da Multilingualidade'', apresentando queda de desempenho em dialetos regionais e linguagem informal comparados a modelos monolíngues nativos \cite{bertomelo, savant, villegas}. No contexto da língua portuguesa, modelos nativos como o BERTomelo e o NorBERTo demonstram superioridade em relação a modelos multilíngues em tarefas especializadas e de inferência textual \cite{bertomelo, norberto}.
 
 \section{Trabalhos Relacionados}
 
-\subsection{Estado da arte no \textit{Question Answering} Extrativo}
+\subsection{Comparativo entre Modelos Encoder-Only e LLMs Generativos}
 
-O uso de LLMs para tarefas de extração de passagens no texto que respondam perguntas é comum, mas nem sempre é a opção mais performática, econômica e precisa.
+Embora grandes modelos de linguagem (LLMs) generativos sejam amplamente aplicados, estudos indicam que modelos \textit{encoder-only} como o BERT frequentemente superam LLMs em tarefas de QA extrativo e classificação \cite{deshpande, wei}. Modelos \textit{encoder-only} possuem arquitetura bidirecional que evita a perda de atenção em trechos distantes, além de oferecerem vantagens em termos de menor latência, redução de custos computacionais e imunidade a alucinações \cite{norberto, sharma}.
 
-Tarefas de classificação, tais como QA Extrativo, podem ser feitas com tais modelos generativos, como LLMs. No entanto, resultados podem ser inferiores: tais modelos perdem atenção de \textit{tokens} mais distantes, podendo causar ``esquecimento'' das informações ou alucinações. Por outro lado, modelos encoder-only tais como BERT podem retornar resultados de extração melhores, por terem um mecanismo de atenção bidirecional, que evita esse efeito \cite{deshpande, wei}. De forma geral, em comparação com LLMs, modelos BERT têm vantagens de custo, latência e não estarem expostos a alucinações, sendo tão bons ou até melhores para muitas tarefas por conta desse mecanismo de atenção \cite{norberto}, dispensando até mesmo \textit{fine-tuning} no domínio a ser aplicado, mostrando o potencial de inferência \textit{zero-shot} do modelo para essa tarefa \cite{sharma}.
+\subsection{Impacto do Idioma e Janelas de Contexto na Extração}
 
-Especialmente por esses motivo, os modelos \textit{encoder-only} em geral dominam os \textit{benchmarks} de QA Extrativo. SQuAD 2.0 \textit{(Stanford Question Answering Dataset)} é um \textit{dataset} muito utilizado em QA \cite{le, deshpande, savant}, no qual o texto, a passagem da resposta e os índices dos caracteres na passagem da resposta fazem parte do conjunto de dados para treinar o modelo. EM \textit{(Exact Match)} e \textit{token-level F1} são métricas comumente utilizadas para avaliação nessa tarefa específica \cite{savant}. Ainda sustentando o uso de modelos \textit{encoder-only,} trabalhos existentes deixam muito claro que LLMs podem demonstrar imprecisão na detecção dos índices, resultando em desempenho pior que modelos BERT em \textit{benchmarks} \cite{elvas}.
-
-\subsubsection{Alinhamento entre a língua do pré-treinamento e do \textit{fine-tuning}}
-
-Modelos multilíngues conseguem, por si só, realizar inferência em idiomas pouco representados na sua base de dados, ou até mesmo não representados. Estudos \cite{yadav} trouxeram sobretudo \textit{benchmarks} a respeito dos modelos mBERT e XLM-R, evidenciando esse fato em idiomas pouco representados, como birmanês \cite{kyaw} e Oromo \cite{edeti}. Em especial, o estudo acerca do birmanês afirma de forma clara o fenômeno: modelos multilíngues são capazes de capturar relações linguísticas entre os idiomas de pré-treinamento, permitindo que esse efeito aconteça.
-
-No entanto, problemas surgem em tais modelos multilíngues, treinados com volume diverso de idiomas de famílias diferentes. Modelos multilíngues exibem limitações no que diz respeito ao desempenho em linguagem informal ou regional em idioma nativo, o que \textit{benchmarks} comuns não mostram, notadamente no idioma português \cite{villegas}. Além disso, estudos mostram de forma clara o fenômeno da ``Maldição da Multilingualidade'', no qual o desempenho do modelo diminui à medida que é treinado para cobrir mais línguas simultaneamente, sendo observado notadamente em idiomas menos representados \cite{bertomelo, savant, villegas}. 
-
-Os trabalhos medem isso de forma bem concreta. Em um deles, foi feita uma estratégia de validação na qual o modelo é treinado em vários idiomas, mas testado em um idioma deixado de fora (incluindo o português). Isso gerou métricas de queda de desempenho na transferência translígue, apesar de pequenas \cite{yadav}. Outro compara modelo nativo, multilíngue, e uma arquitetura distinta e conclui que pré-treinamento em idioma nativo é crucial para bons resultados \cite{kyaw}. Ainda outro traz uma avaliação de desempenho de modelos para a tarefa de NER, comparando modelos pré-treinados em idioma nativo, em famílias de idiomas e em diversos idiomas não relacionados: o efeito observado é que cada categoria respectivamente mencionada supera a outra em desempenho \cite{ramy}.
-
-Ademais, certos trabalhos trazem detalhes linguísticos importantes de serem levados em consideração no treinamento de modelos. Além da importância do alinhamento do idioma de pré-treinamento e \textit{fine-tuning,} idioma do \textit{dataset} também é um fator importante a se considerar, sendo \textit{datasets} nativos mais confiáveis do que traduções automáticas de \textit{datasets} em inglês \cite{ambala}.
-
-\subsection{Desempenho de modelos encoder-only em QA extrativo em Português}
-
-No estudo sobre o modelo BERTomelo \cite{bertomelo}, os resultados do modelo nativo frente a outros modelos de estado da arte são promissores, a partir do fato que a avaliação é feita utilizando \textit{dataset} totalmente nativo, o LeNER-Br \cite{lener}, especializado em informação jurídica. Explicitamente mostra a superioridade de modelos monolíngues em português em comparação com modelos multilíngues em métricas de precisão, acurácia e \textit{F1-score.} O estudo sobre o modelo NorBERTo \cite{norberto} levanta que é sabido que modelos nativos em português já existentes há um tempo, como o BERTtimbau, já superaram multilíngues em diversas tarefas de inferência no idioma português. O modelo NorBERTo performa bem, mesmo não sendo pré-treinado em tanto conteúdo quando o ModernBERT original, arquitetura no qual se baseia, e essa informação sustenta ainda mais a superioridade dos modelos nativos mesmo quando com menor contagem de parâmetros, segundo o trabalho.
-
-\subsubsection{A influência do tamanho do texto a ser processado}
-
-É evidente que a atenção dos modelos BERT fica naturalmente distribuída entre palavras semanticamente importantes independentes da sua posição, enquando modelos generativos têm atenção decaída em tokens mais distantes \cite{deshpande}. Esse fato por si só indica o seu potencial de processamento de contextos longos, explicado pelo seu mecanismo de atenção bidirecional \cite{tiwari}.
-
-No entanto, trabalhos \cite{le} sugerem que ``muitos detalhes'' no texto pode prejudicar o desempenho do modelo em QA extrativo, a partir de testes empíricos, o que indica potencial lacuna dos modelos BERT em QA de longo contexto. Por fim, um trabalho \cite{bertomelo} conclui considerando possíveis trabalhos futuros como aqueles que tratem de longo contexto ou utilizem melhor as capacidades de longo contexto do ModernBERT (8192 \textit{tokens}), visto que o BERTomelo, modelo nativo em português, possui suporte apenas a 1024.
+Pesquisas sobre transferência interlingüística evidenciam que o alinhamento entre o idioma de pré-treinamento e os dados de teste é crucial para a precisão \cite{ambala, yadav}. Ademais, embora o ModernBERT suporte janelas estendidas de até 8192 tokens, investigações apontam que a presença de excesso de ruído ou passagens irrelevantes em contextos longos pode impactar o desempenho em QA extrativo, abrindo espaço para investigações sobre a otimização de janelas de contexto em português \cite{bertomelo, le}.
