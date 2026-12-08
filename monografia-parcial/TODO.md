@@ -42,9 +42,9 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [ ] 1.8 Hipóteses descritas brevemente no texto
 
-    - [ ] 1.9 Adicionar ao texto: *benchmarks* públicos
+    - [x] 1.9 Adicionar ao texto: *benchmarks* públicos (NA)
 
-    - [ ] 1.10 Organizacoes e individuos sobre o assunto em questao na introducao, especialmente na pesquisa científica
+    - [x] 1.10 Organizacoes e individuos sobre o assunto em questao na introducao, especialmente na pesquisa científica
 
     - [x] 1.11 Dados estatísticos sobre o tema
         * Avaliação e diretrizes para inserção:
