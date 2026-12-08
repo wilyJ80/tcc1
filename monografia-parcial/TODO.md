@@ -59,11 +59,11 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [x] 1.14 Embasar o fine-tuning de forma mais apropriada, inclusive sobre tokenizacao
 
-- [ ] 2. Relevância
+- [x] 2. Relevância
 
-    - [ ] 2.1 Referências para trazer relevância, está suficiente?
+    - [x] 2.1 Referências para trazer relevância, está suficiente?
 
-    - [ ] 2.2 A proposta consegue realmente transmitir a relevância?
+    - [x] 2.2 A proposta consegue realmente transmitir a relevância?
 
 - [ ] 3. Metodologia
 
