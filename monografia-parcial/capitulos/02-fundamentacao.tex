@@ -19,7 +19,7 @@ Uma vez segmentado, cada token é mapeado para um identificador numérico inteir
 No âmbito do PLN contemporâneo, diversas arquiteturas se destacam em termos de funcionamento e limitações:
 \begin{itemize}
   \item \textbf{RNNs (\textit{Recurrent Neural Networks}):} Lêem texto sequencialmente, passando adiante um ``estado oculto'' de um passo ao outro. Sofrem com o treinamento lento devido à dependência sequencial.
-  \item \textbf{LSTMs (\textit{Long Short-Term Memory}):} Tipo especializado de RNN que utiliza portas internas para controlar o fluxo de informação, mitigando parcialmente problemas de dependência de longo prazo, mas mantendo o gargalo sequencial.
+  \item \textbf{LSTMs (\textit{Long Short-Term Memory}):} Tipo especializado de RNN que utiliza portas internas para controlar o fluxo de informação \cite{lstm}, mitigando parcialmente problemas de dependência de longo prazo, mas mantendo o gargalo sequencial.
   \item \textbf{CNNs (\textit{Convolutional Neural Networks}):} Utilizam janelas deslizantes para capturar padrões locais em textos, apresentando limitações no processamento de dependências gramaticais distantes.
   \item \textbf{\textit{Transformers}:} Tornaram-se o padrão atual em PLN por eliminarem a recorrência sequencial em favor do mecanismo de autoatenção, viabilizando o processamento eficiente de dependências de longo alcance e treinamento paralelizado \cite{attention}.
 \end{itemize}
