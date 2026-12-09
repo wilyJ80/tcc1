@@ -14,7 +14,7 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [x] 1.2 Estruturar a fundamentação teórica e demais seções existentes em seções e subseções.
 
-    - [ ] 1.1 Referências para fundamentar, está suficiente? Que afirmações seria bom fundamentar com referências?
+    - [x] 1.1 Referências para fundamentar, está suficiente? Que afirmações seria bom fundamentar com referências?
         * Avaliação: A quantidade e a qualidade das referências cobrem bem os pilares da fundamentação.
         * Afirmações que necessitam de suporte bibliográfico direto e **sugestões de referências**:
           1. **Custos computacionais e limitações sequenciais de RNNs e LSTMs:**
@@ -61,9 +61,9 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [ ] 1.15 Avaliar mudanças propostas pelo professor da disciplina (feedback I): questões de pesquisa ao invés de hipóteses
 
-    - [ ] 1.16 Evite usar a palavra "conclui-se" na justificativa, so tirar ta bom (Hugo)
+    - [x] 1.16 Evite usar a palavra "conclui-se" na justificativa, so tirar ta bom (Hugo)
 
-    - [ ] 1.16 "no âmbito da pesquisa científica" o parágrafo foi basicamente repetido praticamente (Hugo)
+    - [x] 1.16 "no âmbito da pesquisa científica" o parágrafo foi basicamente repetido praticamente (Hugo)
 
     - [ ] 1.17 REFERENCIAR AS FIGURAS EM TEXTO É OBRIGATÓRIO (Hugo)
 
