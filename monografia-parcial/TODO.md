@@ -59,7 +59,13 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [x] 1.14 Embasar o fine-tuning de forma mais apropriada, inclusive sobre tokenizacao
 
-    - [ ] 1.15 Avaliar mudanças propostas pelo professor da disciplina (feedback I)
+    - [ ] 1.15 Avaliar mudanças propostas pelo professor da disciplina (feedback I): questões de pesquisa ao invés de hipóteses
+
+    - [ ] 1.16 Evite usar a palavra "conclui-se" na justificativa, so tirar ta bom (Hugo)
+
+    - [ ] 1.16 "no âmbito da pesquisa científica" o parágrafo foi basicamente repetido praticamente (Hugo)
+
+    - [ ] 1.17 REFERENCIAR AS FIGURAS EM TEXTO É OBRIGATÓRIO (Hugo)
 
 - [x] 2. Relevância
 
