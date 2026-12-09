@@ -36,7 +36,7 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [x] 1.5 Revisão bibliográfica trouxe referências apropriadas (N/A)
 
-    - [ ] 1.6 Revisão resultou em trabalhos correlatos (selecionar os trabalhos a serem citados como correlatos)
+    - [x] 1.6 Revisão resultou em trabalhos correlatos (selecionar os trabalhos a serem citados como correlatos)
 
     - [x] 1.7 Problema de pesquisa bem delineado
 
