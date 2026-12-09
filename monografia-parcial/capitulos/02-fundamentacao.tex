@@ -24,15 +24,15 @@ No âmbito do PLN contemporâneo, diversas arquiteturas se destacam em termos de
   \item \textbf{\textit{Transformers}:} Tornaram-se o padrão atual em PLN por eliminarem a recorrência sequencial em favor do mecanismo de autoatenção, viabilizando o processamento eficiente de dependências de longo alcance e treinamento paralelizado \cite{attention}.
 \end{itemize}
 
-O artigo seminal \textit{Attention is All You Need} \cite{attention} introduziu os modelos \textit{transformers} focando em transdução de sequência baseada em autoatenção e codificações posicionais. Dentre as variações da arquitetura original, destacam-se três grandes categorias:
+O artigo seminal \textit{Attention is All You Need} \cite{attention} introduziu os modelos \textit{transformers} focando em transdução de sequência baseada em autoatenção e codificações posicionais, cuja arquitetura geral é ilustrada na Figura~\ref{fig:transformers_blocks}. Dentre as variações da arquitetura original, destacam-se três grandes categorias:
 \begin{enumerate}
-  \item \textbf{Modelos \textit{Encoder-Decoder}:} Correspondentes ao \textit{transformer} original, utilizados para tarefas de conversão de sequência (tradução, sumarización e modelos multimodais como sistemas de ASR) \cite{attention}.
+  \item \textbf{Modelos \textit{Encoder-Decoder}:} Correspondentes ao \textit{transformer} original, utilizados para tarefas de conversão de sequência (tradução, sumarização e modelos multimodais como sistemas de ASR) \cite{attention}.
   \item \textbf{Modelos \textit{Decoder}:} Adaptados para geração autorregressiva de texto, predizendo tokens um a um (como os modelos gerativos baseados em LLMs).
   \item \textbf{Modelos \textit{Encoder}:} Focados em classificação e representação semântica, gerando rótulos ou pontuações para entradas textuais sem realizar geração de novas sequências.
 \end{enumerate}
 
 \begin{figure}[H]
-  \caption{Arquitetura do transformer original}\label{fig:rotulo5}
+  \caption{Arquitetura do transformer original}\label{fig:transformers_blocks}
   \begin{center}
     \includegraphics[width=0.8\textwidth]{figuras/transformers_blocks.png}
   \end{center}
@@ -56,30 +56,30 @@ onde $d_k$ é a dimensão dos vetores, servindo como fator de estabilização do
 
 \section{Modelos Baseados em Encoders e o Estado da Arte}
 
-Modelos do tipo \textit{Encoder} continuam fundamentais na pesquisa e em aplicações reais. Ao contrário de gerar texto, retornam classificações ou extrações para dados de entrada, sendo aplicados em análise de sentimento, reconhecimento de entidades nomeadas (NER) e classificação de tokens em áreas como saúde e direito.
+Modelos do tipo \textit{Encoder} continuam fundamentais na pesquisa e em aplicações reais. Ao contrário de gerar texto, retornam classificações ou extrações para dados de entrada, sendo aplicados em análise de sentimento, reconhecimento de entidades nomeadas (NER) e classificação de tokens em áreas como saúde e direito, conforme exemplificado na Figura~\ref{fig:dilmegani_fine}.
 
 \begin{figure}[H]
-  \caption{Tarefas a partir do ajuste fino}\label{fig:rotulo}
+  \caption{Tarefas a partir do ajuste fino}\label{fig:dilmegani_fine}
   \begin{center}
     \includegraphics[width=0.8\textwidth]{figuras/dilmeganifine.png}
   \end{center}
   \fonte{Dilmegani, 2022 \cite{dilmegani}.}
 \end{figure}
 
-Modelos como o BERT (\textit{Bidirectional Encoder Representations from Transformers}), divulgado em 2018, são pré-treinados por meio de objetivos como predição de máscara (*Masked Language Modeling*) e predição de próxima sentença (*Next Sentence Prediction*) \cite{devlin, lazaro}.
+Modelos como o BERT (\textit{Bidirectional Encoder Representations from Transformers}), divulgado em 2018, são pré-treinados por meio de objetivos como predição de máscara (\textit{Masked Language Modeling}) e predição de próxima sentença (\textit{Next Sentence Prediction}) \cite{devlin, lazaro}, cujo mecanismo de predição de máscara é ilustrado na Figura~\ref{fig:masked_modeling}.
 
 \begin{figure}[H]
-  \caption{Previsão de Máscara}\label{fig:rotulo3}
+  \caption{Previsão de Máscara}\label{fig:masked_modeling}
   \begin{center}
     \includegraphics[width=0.9\textwidth]{figuras/masked_modeling.png}
   \end{center}
   \fonte{Hugging Face, 2026 \cite{mlm}.}
 \end{figure}
 
-O avanço contínuo em \textit{encoders} gerou variações modernas de alto desempenho. Destacam-se o ModernBERT (lançado em 2024) e aplicações derivadas como o \textit{Ettin Reranker} (2025), que superam modelos tradicionais em tarefas de recuperação de informação (\textit{MTEB Retrieval}) mantendo eficiência computacional \cite{ettin}.
+O avanço contínuo em \textit{encoders} gerou variações modernas de alto desempenho. Destacam-se o ModernBERT (lançado em 2024) e aplicações derivadas como o \textit{Ettin Reranker} (2025), que superam modelos tradicionais em tarefas de recuperação de informação (\textit{MTEB Retrieval}) mantendo eficiência computacional \cite{ettin}, conforme a linha evolutiva apresentada na Figura~\ref{fig:chrono}.
 
 \begin{figure}[H]
-\caption{Pequena história de modelos \textit{transformers}}\label{fig:rotulo4}
+\caption{Pequena história de modelos \textit{transformers}}\label{fig:chrono}
   \begin{center}
     \includegraphics[width=0.9\textwidth]{figuras/chrono.png}
   \end{center}
@@ -88,10 +88,10 @@ O avanço contínuo em \textit{encoders} gerou variações modernas de alto dese
 
 \subsection{Estratégias de Treinamento e Ajuste Fino (\textit{Fine-Tuning})}
 
-O ciclo de vida desses modelos compreende um pré-treinamento em grandes volumes de dados não rotulados, seguido de \textit{fine-tuning} supervisionado para domínios específicos \cite{universal}. 
+O ciclo de vida desses modelos compreende um pré-treinamento em grandes volumes de dados não rotulados, seguido de \textit{fine-tuning} supervisionado para domínios específicos \cite{universal}, cujas etapas e fluxo metodológico são detalhados na Figura~\ref{fig:dilmegani_pre_fine}.
 
 \begin{figure}[H]
-  \caption{Etapas de Treinamento}\label{fig:rotulo2}
+  \caption{Etapas de Treinamento}\label{fig:dilmegani_pre_fine}
   \begin{center}
     \includegraphics[width=0.6\textwidth]{figuras/dilmeganipreandfine.png}
   \end{center}
@@ -119,11 +119,11 @@ Para mitigar essa limitação, arquiteturas recentes como o ModernBERT incorpora
 
 \section{Compreensão de Leitura por Máquina e QA Extrativo}
 
-A Compreensão de Leitura por Máquina (*Machine Reading Comprehension* - MRC) capacita sistemas a interpretar textos e responder perguntas. O *Question Answering* Extrativo (*QA Extrativo*) é uma subtarefa de MRC em que o modelo identifica e extrai o trecho exato de um texto que responde a uma pergunta dada \cite{devlin}.
+A Compreensão de Leitura por Máquina (\textit{Machine Reading Comprehension} - MRC) capacita sistemas a interpretar textos e responder perguntas. O \textit{Question Answering} Extrativo (\textit{QA Extrativo}) é uma subtarefa de MRC em que o modelo identifica e extrai o trecho exato de um texto que responde a uma pergunta dada \cite{devlin}, cujo formato típico de entrada e extração de resposta baseado no conjunto de dados SQuAD é ilustrado na Figura~\ref{fig:squad_example}.
 
 \begin{figure}[ht]
     \caption{Exemplo de perguntas e respostas construídas a partir de um trecho de texto do conjunto de dados SQuAD.}
-    \label{fig:example}
+    \label{fig:squad_example}
     \centering
     \footnotesize
     \rule{\linewidth}{0.5pt}
@@ -156,7 +156,7 @@ A pontuação de um trecho $(i, j)$ é dada por $\text{Score}(i, j) = S \cdot T_
 
 \section{Fatores Linguísticos e Modelos Nativos}
 
-A pesquisa em PLN é historicamente marcada pelo viés da língua inglesa (*high-resource*) em detrimento de idiomas de baixo recurso (*low-resource*), conforme a taxonomia de Joshi et al. \cite{joshi}.
+A pesquisa em PLN é historicamente marcada pelo viés da língua inglesa (\textit{high-resource}) em detrimento de idiomas de baixo recurso (\textit{low-resource}), conforme a taxonomia e a distribuição global de falantes e idiomas catalogada por Joshi et al. \cite{joshi}, apresentada na Tabela~\ref{tab:taxstats}.
 
 \begin{table*}[!t]
     \centering

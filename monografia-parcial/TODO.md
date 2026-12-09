@@ -65,7 +65,7 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [x] 1.16 "no âmbito da pesquisa científica" o parágrafo foi basicamente repetido praticamente (Hugo)
 
-    - [ ] 1.17 REFERENCIAR AS FIGURAS EM TEXTO É OBRIGATÓRIO (Hugo)
+    - [x] 1.17 REFERENCIAR AS FIGURAS EM TEXTO É OBRIGATÓRIO (Hugo)
 
 - [x] 2. Relevância
 
