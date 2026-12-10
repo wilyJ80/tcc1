@@ -1,3 +1,60 @@
 \chapter{Resultados Preliminares}
 
-O treinamento foi feito em três épocas \cite{devlin}.
+Como etapa exploratória inicial desta pesquisa, realizou-se um experimento piloto de ajuste fino (\textit{fine-tuning}) com o objetivo de validar a viabilidade técnica do pipeline de treinamento, familiarizar-se com a arquitetura do modelo \textit{mmBERT} (\texttt{jhu-clsp/mmBERT-base}) e observar seu comportamento em tarefas de \textit{Question Answering} (QA) extrativo.
+
+Nesta fase preliminar, o modelo foi treinado exclusivamente sobre a base original \textit{SQuAD v2.0} em língua inglesa, utilizando janelas de contexto estendidas de até 8.192 \textit{tokens}. A configuração experimental adotada para este ensaio inicial encontra-se sintetizada na Tabela~\ref{tab:config_preliminar}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Configuração do experimento exploratório inicial com \textit{mmBERT}.}
+    \label{tab:config_preliminar}
+    \begin{tabular}{@{}ll@{}}
+        \toprule
+        \textbf{Parâmetro} & \textbf{Especificação} \\ \midrule
+        Modelo Base & \texttt{jhu-clsp/mmBERT-base} \\
+        Conjunto de Dados & \textit{SQuAD v2.0} (Inglês -- 130.319 exemplos de treino) \\
+        Comprimento Máximo (\texttt{max\_length}) & 8.192 \textit{tokens} \\
+        Ambiente de Execução & GPU NVIDIA A100 (Google Colab) \\
+        Artefato Publicado & \texttt{jidoren/mmbert-squad-v2} (Hugging Face Hub) \\ \bottomrule
+    \end{tabular}
+\end{table}
+
+A Listagem~\ref{lst:pipeline_preliminar} ilustra o trecho central do fluxo de tokenização e carregamento do modelo utilizado no caderno experimental (\textit{notebook}) para adequar as instâncias do \textit{SQuAD v2.0} às janelas de 8k \textit{tokens} suportadas pela arquitetura.
+
+\begin{lstlisting}[style=pythonstyle, caption={Trecho do pipeline de preparação e inicialização do modelo preliminar.}, label={lst:pipeline_preliminar}]
+from datasets import load_dataset
+from transformers import AutoTokenizer, AutoModelForQuestionAnswering
+
+MODEL_ID = "jhu-clsp/mmBERT-base"
+MAX_LENGTH = 8192
+
+dataset = load_dataset("rajpurkar/squad_v2")
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+model = AutoModelForQuestionAnswering.from_pretrained(MODEL_ID)
+
+# Tokenizacao com janelas estendidas (8k tokens) para QA extrativo
+tokenized_train = dataset["train"].map(
+    lambda ex: tokenizer(
+        ex["question"],
+        ex["context"],
+        truncation="only_second",
+        max_length=MAX_LENGTH,
+        return_offsets_mapping=True
+    ),
+    batched=True
+)
+\end{lstlisting}
+
+O modelo resultante foi disponibilizado publicamente no repositório \textit{Hugging Face Hub} sob o identificador \texttt{jidoren/mmbert-squad-v2}\footnote{Disponível em: \url{https://huggingface.co/jidoren/mmbert-squad-v2}.}, permitindo a reprodutibilidade e a realização de testes qualitativos de inferência.
+
+\subsection{Diagnóstico e Limitações Observadas}
+
+Embora o procedimento tenha validado o fluxo de treinamento e a capacidade do modelo em processar sequências longas sem estouro de memória, os testes de inferência subsequentes evidenciaram limitações críticas quando o modelo foi submetido a contextos e perguntas em língua portuguesa:
+
+\begin{itemize}
+    \item \textbf{Degradação na transferência \textit{cross-lingual zero-shot}:} Mesmo utilizando um modelo pré-treinado multilíngue, o ajuste fino restrito a dados em inglês resultou em baixa precisão na delimitação dos trechos de resposta (\textit{spans}) em português, frequentemente selecionando fragmentos incompletos ou semanticamente imprecisos.
+    \item \textbf{Subutilização de modelos nativos e corpora em português:} O experimento foi conduzido antes do levantamento sistemático da literatura, momento em que não haviam sido considerados modelos pré-treinados nativamente em português (como variantes do BERTimbau) nem bases de dados adaptadas ao idioma (como o SQuAD-PT).
+    \item \textbf{Ausência de avaliação sistemática:} Por tratar-se de uma prova de conceito inicial, não foram computadas métricas formais de desempenho (\textit{Exact Match} e \textit{F1-Score}) sobre um conjunto de validação em português.
+\end{itemize}
+
+Essas constatações empíricas foram determinantes para o redirecionamento metodológico deste trabalho. A insuficiência do ajuste fino monolíngue em inglês motivou a investigação sistemática da transferência entre idiomas (\textit{cross-lingual transfer}) e da eficácia do treinamento em idioma nativo, bem como a comparação entre arquiteturas modernas de contexto longo (\textit{ModernBERT} e \textit{mmBERT}) que compõem o escopo definitivo desta pesquisa.

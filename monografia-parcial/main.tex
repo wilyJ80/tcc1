@@ -24,6 +24,28 @@
 %   - Tectonic usa o motor XeTeX: fontspec com a fonte padrão (Latin Modern).
 %   - Se alguém compilar com pdfLaTeX, cai no ramo T1 + lmodern.
 % -----------------------------------------------------------------------------
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{hyperref}
+% Configuração visual para blocos de código Python no LaTeX
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue}\bfseries,
+    stringstyle=\color{teal},
+    commentstyle=\color{gray}\itshape,
+    numberstyle=\tiny\color{gray},
+    numbers=left,
+    stepnumber=1,
+    numbersep=8pt,
+    backgroundcolor=\color{gray!5},
+    frame=single,
+    rulecolor=\color{gray!30},
+    breaklines=true,
+    captionpos=b,
+    showstringspaces=false
+}
 \usepackage{tikz}
 \usetikzlibrary{positioning, arrows.meta}
 \usetikzlibrary{arrows.meta, shapes.multipart, decorations.pathreplacing}
@@ -337,7 +359,7 @@ em Sistemas de Informação.
 \input{capitulos/02-fundamentacao}
 \input{capitulos/03-metodologia}
 \input{capitulos/04-descricao-projeto}
-\input{capitulos/05-resultados-esperados}
+% \input{capitulos/05-resultados-esperados}
 \input{capitulos/06-resultados-preliminares}
 \input{capitulos/07-conclusao}
 \input{capitulos/08-cronograma}
