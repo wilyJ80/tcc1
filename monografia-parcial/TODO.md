@@ -77,13 +77,13 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [x] 3.1 Tanto Alysson e Cafe seguem o mesmo modelo engessado: identificacao do problema, definicao dos objetivos do artefato, desenvolvimento do artefato, avaliacao do artefato, apresentacao dos resultados obtidos. Assegure que a seção da metodologia contempla todos estes.
 
-    - [ ] 3.1 Diagramas de projeto contemplados
+    - [x] 3.1 Diagramas de projeto contemplados
 
     - [x] 3.1 Descrição do projeto com metodologia: tipo de pesquisa, etc
 
     - [ ] 3.2 Avaliar se todas as bibliotecas, *frameworks* e tecnologias foram detalhadas no texto metodologicamente
 
-    - [ ] 3.1 Problema de pesquisa + contextualização do tema coerente com o objeto de pesquisa e objetivos do trabalho
+    - [x] 3.1 Problema de pesquisa + contextualização do tema coerente com o objeto de pesquisa e objetivos do trabalho
 
     - [x] 3.2 De forma clara, objetivos do trabalho, justificativas e contribuições
 
@@ -95,17 +95,19 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [ ] 3.6 Pesquisa exploratória ou prova de conceito usando um protótipo, com plano de testes e validação claro e coerente aos objetivos do trabalho.
 
-    - [ ] 3.7 Exequibilidade: metodologia apresentada e adequada, assim como cronograma factível?
+    - [x] 3.7 Exequibilidade: metodologia apresentada e adequada, assim como cronograma factível?
 
     - [x] 3.8 Checar normas ABNT
 
-    - [ ] 3.9 Todas as referencias metodologia e descricao do projeto
+    - [x] 3.9 Todas as referencias metodologia e descricao do projeto
 
     - [ ] 3.10 Resultados esperados
 
     - [ ] 3.11 Resultados preliminares
 
     - [x] 3.12 Avaliação final de transparência e honestidade intelectual (NA)
+
+    - [ ] 3.13 Avaliação 
 
 - [ ] 4. Ajustes finais
 

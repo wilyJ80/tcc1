@@ -1,10 +1,272 @@
+% =====================================================================
+% Capítulo: Descrição do Projeto
+%
+% Pré-requisitos no preâmbulo:
+%   \usepackage{amsmath, booktabs, tikz}
+%   \usetikzlibrary{arrows.meta, shapes.multipart, decorations.pathreplacing, positioning}
+%
+% Chaves de bibliografia NOVAS usadas aqui (adicionar ao .bib):
+%   mmbert, modernbert, souza2020bertimbau, rajpurkar2016squad
+%
+% Marcador \pend{...} (vermelho) = informação que só você sabe e precisa
+% preencher/confirmar. Procure por "pend" antes de entregar.
+% =====================================================================
+\providecommand{\pend}[1]{\textcolor{red}{[#1]}}
+
 \chapter{Descrição do Projeto}
+\label{cap:descricao}
 
-Esta seção detalha o artefato computacional desenvolvido para a experimentação, abrangendo a arquitetura do ambiente, as bibliotecas de Processamento de Linguagem Natural (PLN), os modelos de aprendizado profundo utilizados e as ferramentas de suporte à pesquisa.
+Este capítulo descreve o artefato computacional desenvolvido para a experimentação e o plano de validação que o acompanha. A Seção~\ref{sec:visao-geral} apresenta o propósito do artefato e as perguntas que ele busca responder. A Seção~\ref{sec:requisitos} enumera seus requisitos funcionais e não funcionais. A Seção~\ref{sec:arquitetura} detalha a arquitetura do \textit{pipeline}, do modelo de \textit{Question Answering} (QA) extrativo e dos modelos base. A Seção~\ref{sec:tecnologias} apresenta o inventário de tecnologias e justifica cada escolha. A Seção~\ref{sec:experimentos} descreve os experimentos, e a Seção~\ref{sec:validacao} define como os resultados serão medidos e validados. Por fim, a Seção~\ref{sec:limitacoes} discute as limitações e ameaças à validade.
 
-\section{Inventário de Tecnologias e Dependências}
+% ---------------------------------------------------------------------
+\section{Visão Geral e Objetivos Experimentais}
+\label{sec:visao-geral}
 
-Para viabilizar a execução dos experimentos de \textit{Question Answering} extrativo, a implementação fundamenta-se em um ecossistema de código aberto voltado para Inteligência Artificial e computação científica. A Tabela~\ref{tab:inventario-tecnologias} sintetiza as principais tecnologias, bibliotecas e ferramentas empregadas no projeto, classificadas por suas respectivas categorias e finalidades no escopo do trabalho.
+O artefato é um \textit{pipeline} experimental, parametrizável e reprodutível, para o ajuste fino (\textit{fine-tuning}) e a avaliação de modelos de linguagem pré-treinados na tarefa de QA extrativo em língua portuguesa. Nessa tarefa, dados uma pergunta e um contexto, o modelo deve localizar, no próprio contexto, o trecho que responde à pergunta. O projeto busca responder a duas perguntas:
+
+\begin{description}
+    \item[Q1 --- Transferência translingue.] Um modelo multilíngue ajustado para QA em um idioma-fonte consegue responder a perguntas em português sem ter visto dados de QA em português? Qual é a perda em relação ao ajuste direto em português e em relação a um modelo monolíngue em português?
+    \item[Q2 --- Janela de contexto.] Em contextos longos, aumentar o comprimento máximo de entrada do NorBERTo, de modo a evitar que o contexto seja fatiado em várias janelas, melhora o desempenho? E a que custo computacional?
+\end{description}
+
+Para respondê-las, o projeto compara dois modelos da família ModernBERT \cite{modernbert}: o NorBERTo \cite{norberto}, monolíngue em português, e o mmBERT \cite{mmbert}, multilíngue. Ambos compartilham a mesma arquitetura-base e o mesmo comprimento máximo de 8192 \textit{tokens}, o que torna a comparação mais controlada do que seria com arquiteturas distintas (Seção~\ref{sec:modelos-base}).
+
+% ---------------------------------------------------------------------
+\section{Requisitos}
+\label{sec:requisitos}
+
+Os requisitos a seguir foram derivados das perguntas Q1 e Q2 e orientam tanto a implementação quanto a validação descrita na Seção~\ref{sec:validacao}. Os requisitos funcionais (RF) descrevem o que o artefato faz; os não funcionais (RNF) descrevem as qualidades que ele deve apresentar e o critério para considerá-las atendidas.
+
+\subsection{Requisitos Funcionais}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Requisitos funcionais do artefato.}
+    \label{tab:requisitos-funcionais}
+    \begin{tabular}{p{1.3cm} p{13.0cm}}
+        \toprule
+        \textbf{ID} & \textbf{Requisito} \\
+        \midrule
+        RF01 & Carregar conjuntos de dados de QA extrativo e convertê-los para um esquema único (identificador, contexto, pergunta, respostas de referência e posição de início da resposta em caracteres). \\
+        \hline
+        RF02 & Particionar os dados em treino, validação e teste de forma fixa e registrada. \\
+        \hline
+        RF03 & Tokenizar pergunta e contexto como uma única sequência e dividir contextos que excedem o comprimento máximo em janelas sobrepostas (\textit{stride}), preservando o mapeamento entre \textit{tokens} e caracteres. \\
+        \hline
+        RF04 & Ajustar o NorBERTo e o mmBERT com uma cabeça de QA extrativo (\textit{logits} de início e de fim), com hiperparâmetros definidos por arquivo de configuração. \\
+        \hline
+        RF05 & Permitir variar o comprimento máximo de entrada, e com ele o grau de fatiamento do contexto, sem alterar as demais etapas do \textit{pipeline}. \\
+        \hline
+        RF06 & Executar o cenário de transferência translingue: ajustar o modelo no idioma-fonte e avaliá-lo em português sem ajuste adicional. \\
+        \hline
+        RF07 & Realizar a inferência e o pós-processamento: combinar as janelas de um mesmo exemplo, selecionar o melhor trecho e reconstruir o texto da resposta a partir do contexto original. \\
+        \hline
+        RF08 & Calcular \textit{Exact Match} (EM) e \textit{F1}, no conjunto de teste completo e por faixa de tamanho de contexto. \\
+        \hline
+        RF09 & Registrar, para cada execução, a configuração, a semente, as métricas, as predições e os custos computacionais (tempo e memória). \\
+        \hline
+        RF10 & Agregar execuções com múltiplas sementes e gerar as tabelas de resultados (média, desvio padrão e intervalos de confiança). \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Requisitos Não Funcionais}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Requisitos não funcionais do artefato e critérios de atendimento.}
+    \label{tab:requisitos-nao-funcionais}
+    \begin{tabular}{p{1.3cm} p{3.3cm} p{9.7cm}}
+        \toprule
+        \textbf{ID} & \textbf{Atributo} & \textbf{Descrição e critério de atendimento} \\
+        \midrule
+        RNF01 & Reprodutibilidade & Executar a mesma configuração com a mesma semente deve reproduzir as métricas dentro de uma tolerância pequena e documentada, dado o não determinismo de operações em GPU. Versões de bibliotecas são fixadas em arquivo de dependências e as configurações são versionadas. \\
+        \hline
+        RNF02 & Comparabilidade & Entre duas configurações comparadas, apenas o fator sob análise varia. Dados, partições, hiperparâmetros-base, tamanho efetivo de lote e métricas permanecem idênticos. \\
+        \hline
+        RNF03 & Viabilidade computacional & Todas as execuções, inclusive as de 8192 \textit{tokens}, devem caber na memória da GPU NVIDIA A100 disponível no Google Colab Pro, com acumulação de gradiente quando necessário. \textit{Checkpoints} periódicos permitem retomar a execução após a interrupção da sessão. \\
+        \hline
+        RNF04 & Modularidade e configurabilidade & As etapas do \textit{pipeline} são independentes entre si. Modelo, comprimento máximo, \textit{stride}, semente e demais parâmetros são alterados por arquivo de configuração, sem modificar o código. \\
+        \hline
+        RNF05 & Rastreabilidade & Cada número reportado no texto está associado a uma execução registrada (configuração, semente, versão do código e data), e as predições são armazenadas para auditoria. \\
+        \hline
+        RNF06 & Abertura & Apenas \textit{software} de código aberto e modelos e dados publicamente disponíveis são utilizados, de modo que terceiros possam replicar os experimentos. \\
+        \hline
+        RNF07 & Corretude do pré-processamento & O mapeamento entre \textit{tokens} e caracteres deve recuperar exatamente o texto da resposta de referência nos exemplos em que a resposta cabe em alguma janela (verificação na Seção~\ref{sec:integridade}). \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{Arquitetura do Artefato}
+\label{sec:arquitetura}
+
+\subsection{Visão Geral do \textit{Pipeline}}
+\label{sec:pipeline}
+
+A Figura~\ref{fig:pipeline} mostra o fluxo geral do artefato, composto por quatro etapas executadas em sequência.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Pipeline experimental do projeto.}
+    \label{fig:pipeline}
+    \begin{tikzpicture}[
+        node distance=0.6cm,
+        etapa/.style={draw, rounded corners, align=center,
+                      minimum height=1.3cm, text width=2.3cm, font=\small},
+        seta/.style={-{Stealth}, thick}
+    ]
+        \node[etapa] (dados) {Conjuntos de dados\\(QA extrativo)};
+        \node[etapa, right=of dados] (prep) {Pré-processamento\\(tokenização e \textit{stride})};
+        \node[etapa, right=of prep] (ft) {Ajuste fino\\(NorBERTo e mmBERT)};
+        \node[etapa, right=of ft] (aval) {Avaliação\\(EM e F1)};
+
+        \draw[seta] (dados) -- (prep);
+        \draw[seta] (prep) -- (ft);
+        \draw[seta] (ft) -- (aval);
+    \end{tikzpicture}
+    \\[0.3cm]
+    \small Fonte: Elaborado pelo autor (2026).
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Conjuntos de dados.} Cada conjunto é convertido para o esquema único do RF01 e dividido em treino, validação e teste, com partições fixas.
+    \item \textbf{Pré-processamento.} Pergunta e contexto são tokenizados como uma única sequência. Contextos que excedem o comprimento máximo são divididos em janelas sobrepostas, nas quais janelas consecutivas compartilham \texttt{doc\_stride} \textit{tokens}. Para cada janela, as posições de início e fim da resposta são convertidas de caracteres para \textit{tokens}. As janelas que não contêm a resposta recebem como alvo o \textit{token} especial de início de sequência, convenção usual em QA extrativo. O mapeamento \textit{token}--caractere é mantido para reconstruir a resposta na inferência.
+    \item \textbf{Ajuste fino.} Cada modelo recebe a cabeça de QA extrativo descrita na Seção~\ref{sec:modelo-qa} e é ajustado com a função de perda ali definida.
+    \item \textbf{Avaliação.} Esta etapa engloba a inferência sobre todas as janelas, o pós-processamento (combinação das janelas e reconstrução do texto da resposta) e o cálculo das métricas, detalhados na Seção~\ref{sec:metricas}.
+\end{enumerate}
+
+\subsection{Modelo de QA Extrativo}
+\label{sec:modelo-qa}
+
+No \textit{Question Answering} extrativo, o modelo recebe uma pergunta e um contexto e deve identificar, dentro do próprio contexto, o trecho que responde à pergunta. Para isso, pergunta e contexto são concatenados em uma única sequência, delimitada pelos \textit{tokens} especiais de início e de separação (denotados aqui por \texttt{[CLS]} e \texttt{[SEP]}, cuja nomenclatura varia conforme o tokenizador), e processados pelo codificador \textit{Transformer} (NorBERTo ou mmBERT), que produz uma representação vetorial contextualizada $\mathbf{h}_t$ para cada \textit{token} $t$. Em seguida, uma camada linear atribui a cada \textit{token} duas pontuações (\textit{logits}): $s_t = \mathbf{w}_{\mathrm{ini}}^{\top}\mathbf{h}_t$, que indica o quanto o \textit{token} parece ser o início da resposta, e $e_t = \mathbf{w}_{\mathrm{fim}}^{\top}\mathbf{h}_t$, que indica o quanto parece ser o seu fim. A resposta final corresponde ao trecho delimitado pelo par de posições $(i, j)$, com $i \leq j$, que maximiza a soma $s_i + e_j$, conforme ilustrado na Figura~\ref{fig:arquitetura-qa}.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Arquitetura do modelo de \textit{Question Answering} extrativo.}
+    \label{fig:arquitetura-qa}
+    \begin{tikzpicture}[
+        x=1.05cm, y=1cm,
+        tok/.style={draw, minimum width=0.95cm, minimum height=0.7cm,
+                    font=\scriptsize, inner sep=1pt},
+        hid/.style={draw, fill=gray!10, minimum width=0.95cm, minimum height=0.6cm,
+                    font=\scriptsize, inner sep=1pt},
+        logit/.style={draw, rectangle split, rectangle split parts=2,
+                      minimum width=0.95cm, minimum height=1cm,
+                      font=\scriptsize, inner sep=2pt},
+        nada/.style={},
+        ini/.style={rectangle split part fill={gray!40, white}},
+        fim/.style={rectangle split part fill={white, gray!40}},
+        bloco/.style={draw, rounded corners, fill=gray!10, align=center,
+                      font=\small, minimum height=1cm, minimum width=13.55cm},
+        seta/.style={-{Stealth[length=5pt]}, thick}
+    ]
+        % Sequência de entrada: [CLS] pergunta [SEP] contexto [SEP]
+        \foreach \t [count=\i] in {{[CLS]}, {$q_1$}, {$\dots$}, {$q_m$}, {[SEP]},
+                                   {$c_1$}, {$\dots$}, {$c_i$}, {$\dots$}, {$c_j$},
+                                   {$\dots$}, {$c_n$}, {[SEP]}} {
+            \node[tok] (t\i) at (\i, 0) {\t};
+        }
+
+        % Indicação de pergunta e contexto
+        \draw[decorate, decoration={brace, amplitude=4pt}]
+            (t2.north west) -- (t4.north east)
+            node[midway, above=7pt, font=\scriptsize] {Pergunta};
+        \draw[decorate, decoration={brace, amplitude=4pt}]
+            (t6.north west) -- (t12.north east)
+            node[midway, above=7pt, font=\scriptsize] {Contexto};
+
+        % Codificador
+        \node[bloco] (enc) at (7, -1.7)
+            {Codificador \textit{Transformer} pré-treinado (NorBERTo / mmBERT)};
+        \foreach \i in {1,...,13} {
+            \draw[seta] (t\i.south) -- (t\i.south |- enc.north);
+        }
+
+        % Representações contextualizadas
+        \foreach \i in {1,...,13} {
+            \node[hid] (h\i) at (\i, -3.1) {$\mathbf{h}_t$};
+            \draw[seta] (h\i.north |- enc.south) -- (h\i.north);
+        }
+
+        % Camada linear
+        \node[bloco] (lin) at (7, -4.4)
+            {Camada linear: $s_t = \mathbf{w}_{\mathrm{ini}}^{\top}\mathbf{h}_t$
+             \quad e \quad $e_t = \mathbf{w}_{\mathrm{fim}}^{\top}\mathbf{h}_t$};
+        \foreach \i in {1,...,13} {
+            \draw[seta] (h\i.south) -- (h\i.south |- lin.north);
+        }
+
+        % Logits de início (parte superior) e de fim (parte inferior)
+        \foreach \i/\sty in {1/nada, 2/nada, 3/nada, 4/nada, 5/nada, 6/nada, 7/nada,
+                             8/ini, 9/nada, 10/fim, 11/nada, 12/nada, 13/nada} {
+            \node[logit, \sty] (l\i) at (\i, -6.3) {$s_t$ \nodepart{two} $e_t$};
+            \draw[seta] (l\i.north |- lin.south) -- (l\i.north);
+        }
+
+        % Trecho extraído
+        \draw[decorate, decoration={brace, mirror, amplitude=5pt}]
+            (l8.south west) -- (l10.south east)
+            node[midway, below=11pt, align=center, font=\small]
+            {Resposta extraída: $c_i \dots c_j$\\[2pt]
+             $\displaystyle \operatorname*{arg\,max}_{i \leq j}\,(s_i + e_j)$};
+    \end{tikzpicture}
+    \\[0.3cm]
+    \footnotesize Em cada posição $t$, $s_t$ (parte superior) e $e_t$ (parte inferior)
+    são os \textit{logits} de início e de fim da resposta.\\
+    \small Fonte: Elaborado pelo autor (2026).
+\end{figure}
+
+\paragraph{Função de perda.} Em cada janela, os \textit{logits} de início e de fim são normalizados por \textit{softmax} ao longo das posições da sequência, resultando nas distribuições $p^{\mathrm{ini}}$ e $p^{\mathrm{fim}}$. Sendo $y_{\mathrm{ini}}$ e $y_{\mathrm{fim}}$ as posições corretas de início e de fim, a perda é a média das entropias cruzadas:
+\begin{equation}
+    \mathcal{L} = -\frac{1}{2}\left( \log p^{\mathrm{ini}}_{y_{\mathrm{ini}}} + \log p^{\mathrm{fim}}_{y_{\mathrm{fim}}} \right).
+    \label{eq:perda}
+\end{equation}
+
+\paragraph{Inferência.} Na inferência, o modelo é aplicado a cada janela do exemplo. Consideram-se os \textit{tokens} de maior pontuação de início e de fim (\texttt{n\_best\_size}) e descartam-se os pares inválidos: fim antes do início, trecho fora do contexto ou trecho maior que \texttt{max\_answer\_length}. Entre os pares restantes de todas as janelas, escolhe-se o de maior soma $s_i + e_j$, e o texto da resposta é extraído do contexto original por meio do mapeamento \textit{token}--caractere.
+
+\subsection{Modelos Base}
+\label{sec:modelos-base}
+
+O NorBERTo e o mmBERT pertencem à família ModernBERT \cite{modernbert}. Essa arquitetura utiliza codificação posicional rotativa (RoPE) e alterna camadas de atenção global e local, o que reduz o custo de processar sequências longas \cite{norberto}. A Tabela~\ref{tab:modelos-base} resume as características das variantes \textit{base} utilizadas.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Características das variantes base dos modelos avaliados.}
+    \label{tab:modelos-base}
+    \begin{tabular}{p{4.6cm} p{4.8cm} p{4.8cm}}
+        \toprule
+        \textbf{Característica} & \textbf{NorBERTo-base} & \textbf{mmBERT-base} \\
+        \midrule
+        Arquitetura & ModernBERT & ModernBERT \\
+        \hline
+        Camadas / dimensão oculta / cabeças & 22 / 768 / 12 & 22 / 768 / 12 \\
+        \hline
+        Parâmetros totais & $\approx$ 150 milhões & 307 milhões \\
+        \hline
+        Parâmetros sem \textit{embeddings} & $\approx$ 111 milhões\textsuperscript{*} & 110 milhões \\
+        \hline
+        Vocabulário & 50.368 \textit{tokens} & 256.000 \textit{tokens} (tokenizador Gemma~2) \\
+        \hline
+        Comprimento máximo de entrada & 8192 \textit{tokens} & 8192 \textit{tokens} \\
+        \hline
+        Cobertura linguística & Português do Brasil & Mais de 1800 idiomas \\
+        \bottomrule
+    \end{tabular}
+    \\[0.3cm]
+    \footnotesize \textsuperscript{*}Estimativa: 150 milhões menos a matriz de \textit{embeddings} ($50.368 \times 768 \approx 38{,}7$ milhões).\\
+    \small Fonte: Adaptado de \cite{norberto, mmbert}.
+\end{table}
+
+Como mostra a Tabela~\ref{tab:modelos-base}, os dois modelos têm a mesma estrutura interna. A diferença nos parâmetros totais decorre quase inteiramente do vocabulário, cerca de cinco vezes maior no mmBERT. Por isso, a comparação é controlada em arquitetura, profundidade e comprimento de contexto, e as diferenças observadas devem refletir sobretudo o \textit{corpus} de pré-treinamento, a cobertura de idiomas e o tokenizador. A comparação não é perfeita, e suas limitações são discutidas na Seção~\ref{sec:limitacoes}.
+
+% ---------------------------------------------------------------------
+\section{Tecnologias e Justificativas}
+\label{sec:tecnologias}
+
+\subsection{Inventário de Tecnologias e Dependências}
+
+Para viabilizar a execução dos experimentos de QA extrativo, a implementação fundamenta-se em um ecossistema de código aberto voltado para Inteligência Artificial e computação científica. A Tabela~\ref{tab:inventario-tecnologias} sintetiza as tecnologias, bibliotecas e ferramentas empregadas, classificadas por categoria e finalidade. As versões exatas de cada dependência são fixadas no arquivo de dependências do repositório (RNF01).
 
 \begin{table}[htbp]
     \centering
@@ -24,17 +286,260 @@ Para viabilizar a execução dos experimentos de \textit{Question Answering} ext
         \hline
         Métricas de Avaliação & Hugging Face \textit{Evaluate} \cite{deshpande} & Computação padronizada das métricas de desempenho \textit{Exact Match} (EM) e \textit{Token-level F1}. \\
         \hline
-        Modelos Base & NorBERTo \cite{norberto} e mDeBERTa & Arquiteturas avaliadas para a transferência translingue e para a análise do impacto de diferentes janelas de contexto (utilizando o NorBERTo). \\
+        Modelos Base & NorBERTo \cite{norberto} e mmBERT \cite{mmbert} & Arquiteturas avaliadas para a transferência translingue e para a análise do impacto de diferentes janelas de contexto (utilizando o NorBERTo). \\
         \hline
         Ambiente de Execução & Google Colab Pro / GPUs NVIDIA A100 & Ambiente de desenvolvimento interativo e infraestrutura de hardware de alto desempenho para o treinamento dos modelos. \\
+        \hline
+        Controle de versão e registro & Git, ferramenta de registro de execuções & Versionamento do código e das configurações, e registro de métricas, predições e custos de cada execução (RF09). \\
         \hline
         Editoração e Escrita & LaTeX (TeX Live / Tectonic) & Produção do documento textual da monografia seguindo as normas da UNEB e da ABNT. \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-A escolha das tecnologias apresentadas na Tabela~\ref{tab:inventario-tecnologias} fundamenta-se nos requisitos de reprodutibilidade, eficiência computacional e adequação ao estado da arte em Processamento de Linguagem Natural (PLN). 
+\subsection{Justificativa das Escolhas}
+\label{sec:justificativas}
 
-No que tange aos modelos base, a seleção concentra-se no \textbf{NorBERTo} \cite{norberto} e no \textbf{mDeBERTa}. O mDeBERTa atua como o eixo central para a análise de transferência translingue devido à sua robustez multilíngue. Para a avaliação do impacto da janela de contexto, utiliza-se o próprio \textbf{NorBERTo}, variando-se o comprimento máximo de entrada suportado pela arquitetura a fim de mensurar o ganho ou a perda de desempenho em tarefas de \textit{Question Answering} com contextos longos.
+As escolhas foram guiadas por quatro critérios: (i) aderência às perguntas Q1 e Q2; (ii) comparabilidade entre as configurações avaliadas; (iii) reprodutibilidade; e (iv) viabilidade de custo e de infraestrutura. Para cada decisão, indicam-se também as alternativas consideradas.
 
-A infraestrutura de execução baseia-se no ambiente interativo do Google Colab respaldado por aceleradores gráficos \textbf{NVIDIA A100}, escolha justificada pela alta demanda computacional inerente ao ajuste fino (\textit{fine-tuning}) de modelos baseados em transformadores de grande porte, assegurando estabilidade e tempo de processamento viável para os experimentos. Por fim, o ecossistema Python em conjunto com as bibliotecas da Hugging Face (\textit{Transformers}, \textit{Datasets} e \textit{Evaluate}) consolida unicamente o padrão amplamente validado na comunidade científica para experimentação em PLN.
+\paragraph{Modelos base.} O NorBERTo \cite{norberto} é um codificador em português da família ModernBERT com contexto de 8192 \textit{tokens}. Modelos BERT tradicionais para o português, como o BERTimbau \cite{souza2020bertimbau}, são limitados a 512 \textit{tokens}, o que obrigaria o fatiamento de qualquer contexto maior e impediria a análise de janelas maiores exigida por Q2. O mmBERT \cite{mmbert} foi escolhido como modelo multilíngue por compartilhar com o NorBERTo a arquitetura e o comprimento máximo de entrada. Encoders multilíngues de gerações anteriores, como o XLM-R, são limitados a 512 \textit{tokens}, de modo que sua comparação com o NorBERTo misturaria o efeito do idioma com o da arquitetura e do tamanho de contexto. Adotam-se as variantes \textit{base} por serem equivalentes em camadas e dimensão oculta (Tabela~\ref{tab:modelos-base}) e por permitirem o ajuste fino em uma única GPU, inclusive com 8192 \textit{tokens}.
+
+\paragraph{Framework e bibliotecas.} O PyTorch \cite{paszke2019pytorch} e o ecossistema Hugging Face \cite{wolf2019huggingface} fornecem uma interface unificada para carregar e ajustar ambos os modelos. Com isso, o mesmo código de treinamento, inferência e avaliação atende a todas as configurações, o que reduz diferenças de implementação entre as condições comparadas (RNF02). Essa combinação é também o padrão predominante na experimentação em PLN.
+
+\paragraph{Métricas.} \textit{Exact Match} e \textit{F1} são as métricas-padrão de QA extrativo \cite{squad1}. A primeira é estrita e a segunda concede crédito parcial por sobreposição de \textit{tokens}, de modo que se complementam. O uso da biblioteca \textit{Evaluate} \cite{deshpande} evita implementações próprias, sujeitas a erro, e mantém os resultados comparáveis aos da literatura.
+
+\paragraph{Ambiente de execução.} O Google Colab Pro com GPU NVIDIA A100 oferece memória e capacidade de processamento suficientes para o ajuste fino com sequências longas a um custo acessível, e esse \textit{hardware} é recorrente nos trabalhos estudados \cite{domain, deshpande, villegas, ramy}. Em contrapartida, as sessões podem ser interrompidas, o que motiva o uso de \textit{checkpoints} periódicos (RNF03). Quanto ao não determinismo de operações em GPU, ele é tratado com múltiplas sementes e relato de variabilidade (Seção~\ref{sec:estatistica}).
+
+\paragraph{Código aberto.} A adoção exclusiva de \textit{software} aberto e de modelos publicamente disponíveis (RNF06) permite que o experimento seja replicado por terceiros sem custo de licenciamento.
+
+% ---------------------------------------------------------------------
+\section{Desenho Experimental}
+\label{sec:experimentos}
+
+\subsection{Conjuntos de Dados}
+
+Os experimentos utilizam conjuntos de dados de QA extrativo em português e, para a transferência translingue, conjunto no idioma-fonte. A Tabela~\ref{tab:conjuntos} deve ser preenchida com as estatísticas de cada conjunto. A distribuição do tamanho dos contextos, em \textit{tokens}, é determinante para Q2: se poucos contextos excedem 512 \textit{tokens}, nenhuma configuração de janela terá o que diferenciar.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Estatísticas dos conjuntos de dados utilizados.}
+    \label{tab:conjuntos}
+    \begin{tabular}{p{2.4cm} p{1.8cm} p{2.1cm} p{2.5cm} p{2.4cm} p{2.1cm}}
+        \toprule
+        \textbf{Conjunto} & \textbf{Idioma} & \textbf{Origem} & \textbf{Treino / Val. / Teste} & \textbf{Contexto médio (\textit{tokens})} & \textbf{Contextos $>$ 512 (\%)} \\
+        \midrule
+        \pend{nome} & Português & \pend{nativo ou traduzido} & \pend{n / n / n} & \pend{valor} & \pend{valor} \\
+        \hline
+        \pend{nome} & \pend{idioma-fonte} & \pend{nativo ou traduzido} & \pend{n / n / n} & \pend{valor} & \pend{valor} \\
+        \bottomrule
+    \end{tabular}
+    \\[0.3cm]
+    \small Fonte: Elaborado pelo autor (2026).
+\end{table}
+
+\subsection{Experimento de Transferência Translingue (Q1)}
+
+A Tabela~\ref{tab:cenarios-transferencia} define os cenários. O cenário T3 é a condição central: o mmBERT é ajustado apenas no idioma-fonte e avaliado em português, sem ter visto QA em português. Os cenários T1 e T2 são referências no idioma-alvo. T2 funciona como teto da transferência para o mmBERT, pois mede o que o modelo alcança quando treinado diretamente em português. T1 permite comparar o mmBERT com um modelo monolíngue em português.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Cenários do experimento de transferência translingue.}
+    \label{tab:cenarios-transferencia}
+    \begin{tabular}{p{1.1cm} p{2.4cm} p{2.9cm} p{2.4cm} p{4.6cm}}
+        \toprule
+        \textbf{ID} & \textbf{Modelo} & \textbf{Ajuste fino em} & \textbf{Avaliação em} & \textbf{Papel na análise} \\
+        \midrule
+        T1 & NorBERTo & Português & Português & Referência monolíngue \\
+        \hline
+        T2 & mmBERT & Português & Português & Referência multilíngue (teto da transferência) \\
+        \hline
+        T3 & mmBERT & \pend{idioma-fonte} & Português & Transferência \textit{zero-shot} (condição central) \\
+        \bottomrule
+    \end{tabular}
+    \\[0.3cm]
+    \small Fonte: Elaborado pelo autor (2026).
+\end{table}
+
+Sempre que possível, o conjunto do idioma-fonte e o de português devem ter domínio e formato equivalentes (por exemplo, versões do mesmo conjunto em idiomas distintos). Assim, a diferença entre T3 e T2 pode ser atribuída ao idioma, e não a uma mudança de domínio.
+
+\subsection{Experimento de Janela de Contexto (Q2)}
+\label{sec:exp-contexto}
+
+Este experimento utiliza somente o NorBERTo (variante \textit{base}). Para cada configuração da Tabela~\ref{tab:config-contexto}, o modelo é ajustado e avaliado com um comprimento máximo de entrada diferente. Todo o restante é mantido idêntico: dados, partições, hiperparâmetros, número de épocas, \texttt{doc\_stride} e tamanho efetivo de lote, este último preservado por acumulação de gradiente quando o lote físico precisa diminuir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Configurações do experimento de janela de contexto com o NorBERTo.}
+    \label{tab:config-contexto}
+    \begin{tabular}{p{1.8cm} p{3.1cm} p{4.5cm} p{4.4cm}}
+        \toprule
+        \textbf{ID} & \textbf{Comprimento máximo (\textit{tokens})} & \textbf{Tratamento de contextos longos} & \textbf{Papel na análise} \\
+        \midrule
+        J-512 & 512 & Fatiamento em muitas janelas com \textit{stride} & Referência (limite de modelos BERT tradicionais) \\
+        \hline
+        J-1024 & 1024 & Fatiamento em menos janelas & Efeito do primeiro aumento de janela \\
+        \hline
+        J-2048 & 2048 & Fatiamento apenas nos contextos mais longos & Ponto intermediário \\
+        \hline
+        J-4096 & 4096 & Fatiamento raro & Ponto intermediário \\
+        \hline
+        J-8192 & 8192 & Praticamente sem fatiamento (uma janela por exemplo) & Limite da arquitetura \\
+        \bottomrule
+    \end{tabular}
+    \\[0.3cm]
+    \small Fonte: Elaborado pelo autor (2026).
+\end{table}
+
+Na configuração J-512, um contexto longo é dividido em $K$ janelas, cada uma gera candidatos a resposta e prevalece o candidato de maior pontuação. À medida que o comprimento máximo cresce, $K$ diminui, até que, em J-8192, a maioria dos contextos seja processada de uma só vez. A pergunta que o experimento responde é, portanto, se ver o contexto inteiro de uma vez é melhor do que fatiá-lo.
+
+\paragraph{Análise por faixa de tamanho do contexto.} Para evitar que a média geral esconda o efeito, o conjunto de teste é dividido em faixas pelo número de \textit{tokens} do contexto: até 512, de 513 a 1024, de 1025 a 2048 e acima de 2048 (\pend{ajustar as faixas conforme a distribuição real dos dados}). O tamanho é medido sempre com o tokenizador do NorBERTo, e as métricas são calculadas separadamente em cada faixa. Nas faixas curtas, espera-se desempenho equivalente entre as configurações, já que o contexto cabe em todas. Eventuais diferenças devem aparecer nas faixas longas.
+
+\paragraph{Experimento complementar com contextos ampliados (opcional).} Caso o conjunto de dados tenha poucos contextos longos, a mesma pergunta e o mesmo parágrafo com a resposta podem ser inseridos entre parágrafos distratores de outros documentos, atingindo comprimentos-alvo de 512, 1024, 2048 e 4096 \textit{tokens}, com a posição da resposta variando entre início, meio e fim. Dessa forma, pergunta e resposta permanecem idênticas e somente o comprimento muda. Por usar contextos construídos artificialmente, esse experimento é tratado como complementar.
+
+% ---------------------------------------------------------------------
+\section{Plano de Validação}
+\label{sec:validacao}
+
+A Tabela~\ref{tab:plano-validacao} relaciona cada pergunta do projeto às evidências que serão produzidas e ao critério usado para decidir. As subseções seguintes detalham como cada medida é obtida.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Plano de validação: perguntas, evidências e critérios de decisão.}
+    \label{tab:plano-validacao}
+    \begin{tabular}{p{1.9cm} p{3.4cm} p{4.0cm} p{4.7cm}}
+        \toprule
+        \textbf{Pergunta} & \textbf{Evidência} & \textbf{Comparações} & \textbf{Critério de decisão} \\
+        \midrule
+        Q1 & Cenários T1, T2 e T3 (Tabela~\ref{tab:cenarios-transferencia}) & T3 \textit{vs.} T2 (perda por transferir); T3 \textit{vs.} T1; T2 \textit{vs.} T1 (efeito do modelo) & Intervalo de confiança de 95\% da diferença de F1 não contém zero; magnitude reportada por $\Delta_T$ e $R_T$ (Seção~\ref{sec:metricas}) \\
+        \hline
+        Q2 & Configurações J-512 a J-8192 (Tabela~\ref{tab:config-contexto}), geral e por faixa & Cada J-$k$ \textit{vs.} J-512; ganho por faixa; custo computacional & Intervalo de confiança de 95\% da diferença de F1 não contém zero, com mesmo sinal na maioria das sementes; ganho avaliado frente ao custo \\
+        \bottomrule
+    \end{tabular}
+    \\[0.3cm]
+    \small Fonte: Elaborado pelo autor (2026).
+\end{table}
+
+\subsection{Protocolo de Execução}
+\label{sec:protocolo}
+
+Os dados são divididos em treino, validação e teste. O conjunto de treino é usado para o ajuste dos pesos. O de validação serve para escolher hiperparâmetros e a época (ou \textit{checkpoint}) a ser avaliada. O de teste é usado apenas na avaliação final de cada configuração, para que as decisões de projeto não sejam influenciadas por ele. Os hiperparâmetros são definidos uma única vez na validação e aplicados a todas as configurações comparadas, preservando a comparabilidade (RNF02). A Tabela~\ref{tab:hiperparametros} reúne os parâmetros fixos.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Hiperparâmetros e parâmetros de inferência comuns a todas as configurações.}
+    \label{tab:hiperparametros}
+    \begin{tabular}{p{4.6cm} p{3.2cm} p{6.0cm}}
+        \toprule
+        \textbf{Parâmetro} & \textbf{Valor} & \textbf{Observação} \\
+        \midrule
+        Taxa de aprendizado & \pend{valor} & Definida na validação \\
+        \hline
+        Número de épocas & \pend{valor} & Definido na validação \\
+        \hline
+        Tamanho efetivo de lote & \pend{valor} & Constante entre configurações, via acumulação de gradiente \\
+        \hline
+        Precisão numérica & \pend{ex.: bf16} & Mesma para todas as execuções \\
+        \hline
+        Otimizador, aquecimento e \textit{weight decay} & \pend{valores} & Mesmos para todas as execuções \\
+        \hline
+        \texttt{doc\_stride} & 128 & Sobreposição entre janelas consecutivas (\textit{tokens}) \\
+        \hline
+        \texttt{n\_best\_size} & 20 & Candidatos de início e fim por janela \\
+        \hline
+        \texttt{max\_answer\_length} & 30 & Tamanho máximo da resposta em \textit{tokens}; ajustar se as respostas do conjunto forem mais longas \\
+        \hline
+        Sementes & \pend{conjunto fixo, $\geq$ 3} & Registradas no repositório \\
+        \bottomrule
+    \end{tabular}
+    \\[0.3cm]
+    \small Fonte: Elaborado pelo autor (2026).
+\end{table}
+
+\subsection{Verificação de Integridade do Pré-processamento}
+\label{sec:integridade}
+
+Antes de qualquer experimento, três verificações garantem que erros de implementação não contaminem os resultados:
+
+\begin{enumerate}
+    \item \textbf{Recuperação da resposta de referência.} Para os exemplos de treino em que a resposta cabe em alguma janela, converter as posições de início e fim de \textit{tokens} de volta para caracteres deve reproduzir exatamente o texto da resposta de referência (RNF07). A taxa de recuperação é reportada.
+    \item \textbf{Cobertura das janelas.} Para cada configuração de comprimento, reporta-se a fração de exemplos cuja resposta está contida em pelo menos uma janela e o número médio de janelas por exemplo.
+    \item \textbf{Teste da métrica.} Calcular EM e F1 comparando as respostas de referência com elas mesmas deve resultar em 100\% nas duas métricas.
+\end{enumerate}
+
+\subsection{Métricas e Procedimento de Cálculo}
+\label{sec:metricas}
+
+\paragraph{Obtenção da resposta prevista.} Para cada exemplo $k$ do conjunto de teste, a resposta prevista $\hat{a}_k$ é obtida pelo procedimento descrito na Seção~\ref{sec:modelo-qa}: aplicação do modelo a todas as janelas, filtragem dos pares inválidos de posições, escolha do par com maior $s_i + e_j$ entre todas as janelas e extração do texto do contexto original.
+
+\paragraph{Normalização.} Antes de qualquer comparação, previsão e referências passam pela mesma normalização da avaliação-padrão de QA extrativo: conversão para minúsculas, remoção de pontuação, remoção de artigos e uniformização de espaços. O procedimento-padrão foi concebido para o inglês e remove os artigos \textit{a}, \textit{an} e \textit{the}. Em português, o \textit{a} também é um artigo e uma preposição, de modo que a normalização o remove da previsão e da referência. Como o tratamento é idêntico dos dois lados, o efeito sobre a comparação entre modelos é pequeno, mas o procedimento adotado é registrado explicitamente (\pend{manter a normalização-padrão para comparabilidade com a literatura, ou adaptá-la ao português}).
+
+\paragraph{\textit{Exact Match}.} Sendo $N$ o número de exemplos e $a_k^{(r)}$ a $r$-ésima resposta de referência do exemplo $k$ (quando houver mais de uma), o EM é a proporção de exemplos em que a previsão normalizada coincide com alguma referência normalizada:
+\begin{equation}
+    \mathrm{EM} = \frac{1}{N}\sum_{k=1}^{N} \max_{r}\ \mathbf{1}\!\left[\mathrm{norm}(\hat{a}_k) = \mathrm{norm}\!\left(a_k^{(r)}\right)\right].
+    \label{eq:em}
+\end{equation}
+
+\paragraph{\textit{F1} em nível de \textit{token}.} Para um par previsão--referência, sejam $n_{\cap}$ o número de \textit{tokens} em comum (contados com multiplicidade), $n_{\hat{a}}$ o número de \textit{tokens} da previsão e $n_{a}$ o da referência. Então:
+\begin{equation}
+    P = \frac{n_{\cap}}{n_{\hat{a}}}, \qquad
+    R = \frac{n_{\cap}}{n_{a}}, \qquad
+    \mathrm{F1}(\hat{a}, a) = \frac{2PR}{P + R},
+    \label{eq:f1-par}
+\end{equation}
+com $\mathrm{F1} = 0$ quando $n_{\cap} = 0$. O F1 do conjunto é a média, sobre os exemplos, do melhor F1 entre as referências disponíveis:
+\begin{equation}
+    \mathrm{F1} = \frac{1}{N}\sum_{k=1}^{N} \max_{r}\ \mathrm{F1}\!\left(\hat{a}_k, a_k^{(r)}\right).
+    \label{eq:f1}
+\end{equation}
+
+Ambas as métricas são calculadas com a biblioteca \textit{Evaluate} \cite{deshpande}. Se o conjunto de dados contiver perguntas sem resposta, utiliza-se a variante da métrica que as contempla e reportam-se separadamente os resultados para perguntas com e sem resposta (\pend{aplicável ou não, conforme o conjunto}). Para o experimento por faixas (Seção~\ref{sec:exp-contexto}), as mesmas fórmulas são aplicadas ao subconjunto de exemplos de cada faixa.
+
+\paragraph{Medidas derivadas e de custo.} A Tabela~\ref{tab:metricas} reúne todas as medidas do projeto. Para Q1, a lacuna de transferência é $\Delta_T = \mathrm{F1}_{\mathrm{T2}} - \mathrm{F1}_{\mathrm{T3}}$, que mede quantos pontos de F1 se perdem por não ajustar o modelo em português, e a retenção é $R_T = \mathrm{F1}_{\mathrm{T3}} / \mathrm{F1}_{\mathrm{T2}}$, que mede a fração do desempenho preservada. Para Q2, o custo é medido por execução: tempo de treinamento por época, pico de memória da GPU e vazão de inferência. Como diagnóstico da limitação de tokenização apontada por \cite{petrov}, mede-se ainda a fertilidade de cada tokenizador, isto é, o número médio de \textit{tokens} por palavra nos contextos em português.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Medidas utilizadas no plano de validação.}
+    \label{tab:metricas}
+    \begin{tabular}{p{3.3cm} p{5.6cm} p{2.6cm} p{2.0cm}}
+        \toprule
+        \textbf{Medida} & \textbf{Definição resumida} & \textbf{Unidade de cálculo} & \textbf{Pergunta} \\
+        \midrule
+        EM & Proporção de previsões idênticas, após normalização, a alguma referência (Eq.~\ref{eq:em}) & Exemplo & Q1, Q2 \\
+        \hline
+        F1 & Sobreposição média de \textit{tokens} entre previsão e melhor referência (Eq.~\ref{eq:f1}) & Exemplo & Q1, Q2 \\
+        \hline
+        EM e F1 por faixa & Mesmas métricas, restritas aos exemplos de cada faixa de tamanho do contexto & Exemplo, por faixa & Q2 \\
+        \hline
+        $\Delta_T$ e $R_T$ & Perda absoluta e fração retida de F1 ao transferir (T3 em relação a T2) & Semente e média & Q1 \\
+        \hline
+        Custo computacional & Tempo por época, pico de memória da GPU e exemplos por segundo na inferência & Execução & Q2 \\
+        \hline
+        Janelas por exemplo & Número médio de janelas geradas pelo fatiamento & Conjunto de teste & Q2 \\
+        \hline
+        Fertilidade do tokenizador & \textit{Tokens} por palavra nos contextos em português, por tokenizador & Conjunto de dados & Q1 \\
+        \bottomrule
+    \end{tabular}
+    \\[0.3cm]
+    \small Fonte: Elaborado pelo autor (2026).
+\end{table}
+
+\subsection{Análise Estatística}
+\label{sec:estatistica}
+
+Cada configuração é executada com pelo menos três sementes distintas, e os resultados são reportados como média e desvio padrão entre sementes. Diferenças pequenas entre configurações podem ser apenas variabilidade de inicialização, e o desvio entre sementes dimensiona esse ruído.
+
+Para decidir se uma diferença entre duas configurações é relevante, utiliza-se o \textit{bootstrap} pareado sobre os exemplos de teste. A pontuação de cada exemplo é a média entre as sementes. Reamostram-se os exemplos com reposição (pelo menos 1000 vezes), calcula-se a diferença média de F1 entre as configurações em cada reamostragem e reporta-se o intervalo de confiança de 95\%. Considera-se que há evidência de efeito quando o intervalo não contém zero e o sinal da diferença se repete na maioria das sementes. As comparações por faixa de tamanho têm caráter exploratório, pois cada faixa contém menos exemplos e o número de comparações é maior. Em Q2, a magnitude do ganho é sempre discutida junto ao custo computacional associado.
+
+% ---------------------------------------------------------------------
+\section{Limitações e Ameaças à Validade}
+\label{sec:limitacoes}
+
+\begin{itemize}
+    \item \textbf{Modelos não idênticos.} Embora NorBERTo e mmBERT compartilhem arquitetura e comprimento de contexto (Tabela~\ref{tab:modelos-base}), diferem no \textit{corpus} de pré-treinamento, no vocabulário e no tokenizador. A comparação entre eles não isola o efeito de ser multilíngue, e as diferenças observadas refletem o conjunto desses fatores.
+    \item \textbf{Tokenização segmentada.} Modelos multilíngues tendem a fragmentar mais as palavras de idiomas menos representados \cite{petrov}, o que pode prejudicar o desempenho em português. Além disso, um mesmo contexto ocupa mais \textit{tokens} no mmBERT do que no NorBERTo, o que altera o número de janelas entre os modelos. A fertilidade dos tokenizadores é medida para dimensionar esse efeito (Tabela~\ref{tab:metricas}).
+    \item \textbf{Domínio e origem dos dados.} Se o conjunto do idioma-fonte for de domínio ou formato diferente do conjunto em português, a lacuna de transferência mistura efeito do idioma e efeito do domínio. Conjuntos traduzidos automaticamente podem ainda conter ruído de tradução.
+    \item \textbf{Distribuição de tamanho dos contextos.} A sensibilidade de Q2 depende de haver exemplos longos suficientes. O experimento com contextos ampliados artificialmente é uma alternativa, mas não reproduz documentos longos reais.
+    \item \textbf{Janelas sem resposta no treinamento.} Quanto menor o comprimento máximo, maior a proporção de janelas de treino que não contêm a resposta. Esse efeito faz parte do que se mede em Q2 e não pode ser separado do efeito de ver o contexto inteiro.
+    \item \textbf{Hiperparâmetros e número de sementes.} Usar os mesmos hiperparâmetros em todas as configurações garante comparabilidade, mas pode favorecer uma delas. O número reduzido de sementes, imposto pelos recursos computacionais, limita a precisão das estimativas de variabilidade.
+    \item \textbf{Generalização.} Os resultados valem para os conjuntos de dados, idiomas e variantes de modelo avaliados, e não devem ser extrapolados sem ressalvas.
+\end{itemize}
