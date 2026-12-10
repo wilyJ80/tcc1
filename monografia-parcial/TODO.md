@@ -85,7 +85,7 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [ ] 3.1 Problema de pesquisa + contextualização do tema coerente com o objeto de pesquisa e objetivos do trabalho
 
-    - [ ] 3.2 De forma clara, objetivos do trabalho, justificativas e contribuições
+    - [x] 3.2 De forma clara, objetivos do trabalho, justificativas e contribuições
 
     - [ ] 3.3 Requisitos, arquitetura e componentes claros e consistentes
 
@@ -97,13 +97,13 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [ ] 3.7 Exequibilidade: metodologia apresentada e adequada, assim como cronograma factível?
 
-    - [ ] 3.8 Checar normas ABNT
+    - [x] 3.8 Checar normas ABNT
 
     - [ ] 3.9 Resultados esperados
 
     - [ ] 3.10 Resultados preliminares
 
-    - [ ] 3.11 Avaliação final de transparência e honestidade intelectual
+    - [x] 3.11 Avaliação final de transparência e honestidade intelectual (NA)
 
 - [ ] 4. Ajustes finais
 
