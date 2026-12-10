@@ -1,4 +1,30 @@
 \chapter{Conclusão}
 
-Retome o problema e o objetivo, resuma os resultados obtidos e indique os
-próximos passos do trabalho.
+Este trabalho apresentou a etapa inicial de desenvolvimento da monografia de conclusão de curso, focada na investigação da transferência translíngue e do impacto de janelas estendidas de contexto em modelos baseados na arquitetura ModernBERT para a tarefa de \textit{Question Answering} (QA) extrativo em língua portuguesa. Diante do crescimento exponencial dos custos computacionais associados a grandes modelos gerativos e da carência de avaliações aprofundadas para idiomas com disponibilidade moderada de recursos (Classe 4 de Joshi et al.), a presente pesquisa propõe resgatar a eficiência e a precisão de codificadores bidirecionais (\textit{encoder-only}), analisando seu comportamento sob diferentes configurações de alinhamento linguístico e extensão textual.
+
+\section{Síntese das Atividades Desenvolvidas}
+
+Durante o período correspondente ao Trabalho de Conclusão de Curso I (TCC I), as seguintes metas foram plenamente alcançadas:
+
+\begin{itemize}
+    \item \textbf{Fundamentação teórica consolidada:} Mapearam-se os fundamentos matemáticos e operacionais das arquiteturas \textit{Transformer}, detalhando o mecanismo de autoatenção, os objetivos de pré-treinamento e ajuste fino (\textit{fine-tuning}), além das especificidades de tokenização e representação para a tarefa de QA extrativo.
+    \item \textbf{Revisão Sistemática da Literatura (RSL):} Conduziu-se uma revisão rigorosa orientada pela metodologia PICOC nas bases \textit{Springer Link} e \textit{ACL Anthology}. De um montante de 394 estudos identificados, selecionaram-se 16 artigos relevantes após sucessivas etapas de triagem e leitura integral, permitindo delinear com exatidão o estado da arte e confirmar a relevância da investigação de modelos compactos de longo contexto frente a modelos gerativos.
+    \item \textbf{Delineamento metodológico:} Estruturou-se a pesquisa sob o paradigma de \textit{Design Science Research} (DSR), definindo as etapas de preparação de dados, formulação de hipóteses, métricas quantitativas de avaliação (\textit{Exact Match} e \textit{token-level} F1) e o protocolo de experimentação comparativa.
+    \item \textbf{Execução de experimento exploratório inicial:} Desenvolveu-se um pipeline inicial com o modelo \textit{mmBERT-base} ajustado sobre o conjunto \textit{SQuAD v2.0} com janelas de até 8.192 \textit{tokens}, publicado abertamente na plataforma Hugging Face Hub. O ensaio validou a estabilidade computacional da arquitetura e demonstrou empiricamente a degradação na transferência \textit{cross-lingual zero-shot} para o português, ratificando a premissa de que o alinhamento nativo é crucial para a delimitação precisa de respostas no idioma.
+\end{itemize}
+
+\section{Limitações e Considerações da Etapa Parcial}
+
+Como característico de uma monografia parcial, este trabalho concentrou-se na delimitação conceitual, arquitetural e na verificação de viabilidade técnica. Os testes preliminares restringiram-se a um escopo exploratório em língua inglesa, sem a mensuração formal e comparativa de métricas sobre conjuntos de validação em português. Além disso, a especificação detalhada da engenharia de dados e do pipeline final permanece em constante refinamento para acomodar as particularidades dos conjuntos de teste selecionados.
+
+\section{Trabalhos Futuros e Próximos Passos (TCC II)}
+
+Com a consolidação teórica e metodológica obtida no TCC I, o cronograma estabelecido para o Trabalho de Conclusão de Curso II (TCC II) contempla a execução experimental integral do projeto. As atividades programadas incluem:
+
+\begin{enumerate}
+    \item \textbf{Estruturação e particionamento dos dados:} Padronizar os conjuntos de QA extrativo em língua portuguesa, assegurando a correta validação dos limites de caracteres (\textit{spans}) e a divisão estratificada dos dados por documentos a fim de evitar qualquer contaminação semântica entre treino e avaliação.
+    \item \textbf{Implementação do ambiente comparativo:} Configurar os modelos da família ModernBERT, englobando representantes monolíngues nativos em português (como o NorBERTo) e variantes multilíngues (como o mmBERT), sob condições estritamente controladas de treinamento e hiperparâmetros.
+    \item \textbf{Execução de experimentos sistemáticos:} Avaliar quantitativamente as predições geradas variando o comprimento máximo das sequências de entrada (de janelas restritas a janelas estendidas de 8.192 \textit{tokens}) e alternando cenários de ajuste monolíngue e transferência translíngue.
+    \item \textbf{Análise de desempenho e eficiência:} Mensurar os índices de \textit{Exact Match} (EM) e \textit{F1-score}, correlacionando a acurácia obtida ao consumo de memória e à latência computacional, bem como investigar eventuais padrões de degradação atencional ao longo do texto.
+    \item \textbf{Redação da monografia final e defesa pública:} Consolidar as análises estatísticas, discutir criticamente as implicações dos resultados frente às hipóteses formuladas e elaborar o texto definitivo da monografia para submissão à banca examinadora.
+\end{enumerate}
