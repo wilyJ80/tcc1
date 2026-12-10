@@ -75,11 +75,11 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
 - [ ] 3. Metodologia
 
-    - [ ] 3.1 Tanto Alysson e Cafe seguem o mesmo modelo engessado: identificacao do problema, definicao dos objetivos do artefato, desenvolvimento do artefato, avaliacao do artefato, apresentacao dos resultados obtidos. Assegure que a seção da metodologia contempla todos estes.
+    - [x] 3.1 Tanto Alysson e Cafe seguem o mesmo modelo engessado: identificacao do problema, definicao dos objetivos do artefato, desenvolvimento do artefato, avaliacao do artefato, apresentacao dos resultados obtidos. Assegure que a seção da metodologia contempla todos estes.
 
     - [ ] 3.1 Diagramas de projeto contemplados
 
-    - [ ] 3.1 Descrição do projeto com metodologia: tipo de pesquisa, etc
+    - [x] 3.1 Descrição do projeto com metodologia: tipo de pesquisa, etc
 
     - [ ] 3.2 Avaliar se todas as bibliotecas, *frameworks* e tecnologias foram detalhadas no texto metodologicamente
 
