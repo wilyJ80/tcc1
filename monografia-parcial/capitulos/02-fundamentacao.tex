@@ -122,6 +122,8 @@ Para mitigar essa limitação, arquiteturas recentes como o ModernBERT incorpora
 A pesquisa em PLN é historicamente marcada pelo viés da língua inglesa (\textit{high-resource}) em detrimento de idiomas de baixo recurso (\textit{low-resource}), conforme a taxonomia e a distribuição global de falantes e idiomas catalogada por Joshi et al. \cite{joshi}, apresentada na Tabela~\ref{tab:taxstats}.
 
 \begin{table*}[!t]
+    \caption{Número de idiomas, número de falantes e percentual do total de idiomas em cada classe linguística.}
+    \label{tab:taxstats}
     \centering
     \small
     \renewcommand{\arraystretch}{1.3}
@@ -142,9 +144,7 @@ A pesquisa em PLN é historicamente marcada pelo viés da língua inglesa (\text
         5 & English, Spanish, German, Japanese, French & 7 & 2,5 bi & 0,28\% \\
         \hline
     \end{tabularx}
-    \caption{Número de idiomas, número de falantes e percentual do total de idiomas em cada classe linguística.}
-    \label{tab:taxstats}
-    \caption*{\footnotesize Fonte: Adaptado de Joshi et al. (2020).}
+    \fonte{Adaptado de Joshi et al. (2020).}
 \end{table*}
 
 Modelos multilíngues sofrem com a chamada ``Maldição da Multilingualidade'', apresentando queda de desempenho em dialetos regionais e linguagem informal comparados a modelos monolíngues nativos \cite{bertomelo, savant, villegas}. No contexto da língua portuguesa, modelos nativos como o BERTomelo e o NorBERTo demonstram superioridade em relação a modelos multilíngues em tarefas especializadas e de inferência textual \cite{bertomelo, norberto}.
