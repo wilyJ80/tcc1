@@ -30,7 +30,7 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [x] 1.2 Que imagens seria bom coletar para o trabalho para até o referencial teórico? Falta alguma?
 
-    - [ ] 1.3 Seção de Revisão Bibliográfica, *ampla e profunda,* para o TCC1, foi realizada.
+    - [x] 1.3 Seção de Revisão Bibliográfica, *ampla e profunda,* para o TCC1, foi realizada.
 
     - [x] 1.4 Revisão bibiográfica estabeleceu o Estado da Arte e contextualizou o projeto. (N/A)
 
