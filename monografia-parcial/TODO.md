@@ -119,8 +119,8 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
 - [ ] 4. Dependências
 
-    - [ ] 4.1 Feedback de IAs embasado com contexto
+    - [ ] 4.1 Feedback de IAs embasado com contexto (Claude Hugo)
 
-    - [ ] 4.2 Feedback orientador
+    - [ ] 4.2 Feedback orientador final
 
-    - [ ] 4.3 Feedback professor da disciplina
+    - [x] 4.3 Feedback professor da disciplina
