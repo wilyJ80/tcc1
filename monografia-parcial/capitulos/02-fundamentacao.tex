@@ -119,10 +119,10 @@ Para mitigar essa limitação, arquiteturas recentes como o ModernBERT incorpora
 
 \section{Fatores Linguísticos e Modelos Nativos}
 
-A pesquisa em PLN é historicamente marcada pelo viés da língua inglesa (\textit{high-resource}) em detrimento de idiomas de baixo recurso (\textit{low-resource}), conforme a taxonomia e a distribuição global de falantes e idiomas catalogada por Joshi et al. \cite{joshi}, apresentada na Tabela~\ref{tab:taxstats}.
+A pesquisa em PLN é historicamente marcada pelo viés da língua inglesa (\textit{high-resource}) em detrimento de idiomas de baixo recurso (\textit{low-resource}), conforme a taxonomia e a distribuição global de falantes e idiomas catalogada por Joshi et al. \cite{joshi}, na qual a língua portuguesa ocupa a Classe 4 (idiomas com recursos moderados), conforme detalhado na Tabela~\ref{tab:taxstats}.
 
 \begin{table*}[!t]
-    \caption{Número de idiomas, número de falantes e percentual do total de idiomas em cada classe linguística.}
+    \caption{Número de idiomas, número de falantes e percentual do total de idiomas em cada classe linguística de Joshi et al. (2020), com destaque para o enquadramento do português na Classe 4.}
     \label{tab:taxstats}
     \centering
     \small
@@ -139,7 +139,7 @@ A pesquisa em PLN é historicamente marcada pelo viés da língua inglesa (\text
         \hline
         3 & Indonesian, Ukrainian, Cebuano, Afrikaans, Hebrew & 28 & 1,1 bi & 1,13\% \\
         \hline
-        4 & Russian, Hungarian, Vietnamese, Dutch, Korean & 18 & 1,6 bi & 0,72\% \\
+        \textbf{4} & \textbf{Portuguese, Russian, Hungarian, Vietnamese, Dutch} & \textbf{18} & \textbf{1,6 bi} & \textbf{0,72\%} \\
         \hline
         5 & English, Spanish, German, Japanese, French & 7 & 2,5 bi & 0,28\% \\
         \hline
@@ -147,7 +147,7 @@ A pesquisa em PLN é historicamente marcada pelo viés da língua inglesa (\text
     \fonte{Adaptado de Joshi et al. (2020).}
 \end{table*}
 
-Modelos multilíngues sofrem com a chamada ``Maldição da Multilingualidade'', apresentando queda de desempenho em dialetos regionais e linguagem informal comparados a modelos monolíngues nativos \cite{bertomelo, savant, villegas}. No contexto da língua portuguesa, modelos nativos como o BERTomelo e o NorBERTo demonstram superioridade em relação a modelos multilíngues em tarefas especializadas e de inferência textual \cite{bertomelo, norberto}.
+Modelos multilíngues sofrem com a chamada ``Maldição da Multilingualidade'', onde a necessidade de acomodar múltiplos idiomas em uma capacidade de parâmetros compartilhada pode limitar o desempenho em tarefas específicas. Em contrapartida, modelos monolíngues ou desenvolvidos nativamente para o português direcionam toda a capacidade de seus parâmetros e vocabulário à língua-alvo, contornando a competição de representações interlinguais \cite{bertomelo, savant, villegas}. No contexto da língua portuguesa, modelos como o BERTomelo e o NorBERTo demonstram vantagens em tarefas especializadas e de inferência textual comparados a abordagens puramente multilíngues \cite{bertomelo, norberto}.
 
 \section{Compreensão de Leitura por Máquina e QA Extrativo}
 
