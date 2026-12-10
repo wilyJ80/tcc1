@@ -117,6 +117,38 @@ O BERT original possui limite de $512$ tokens devido à complexidade quadrática
 
 Para mitigar essa limitação, arquiteturas recentes como o ModernBERT incorporam estratégias como o \textit{Flash Attention} e \textit{Rotary Positional Embeddings (RoPE)}, expandindo a janela de contexto para até $8192$ tokens e viabilizando o processamento direto de documentos longos sem particionamento agressivo \cite{modernbert}.
 
+\section{Fatores Linguísticos e Modelos Nativos}
+
+A pesquisa em PLN é historicamente marcada pelo viés da língua inglesa (\textit{high-resource}) em detrimento de idiomas de baixo recurso (\textit{low-resource}), conforme a taxonomia e a distribuição global de falantes e idiomas catalogada por Joshi et al. \cite{joshi}, apresentada na Tabela~\ref{tab:taxstats}.
+
+\begin{table*}[!t]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|c|X|c|c|c|}
+        \hline
+        \textbf{Classe} & \textbf{5 idiomas de exemplo} & \textbf{Nº de idiomas} & \textbf{Nº de falantes} & \textbf{\% do total} \\
+        \hline
+        0 & Dahalo, Warlpiri, Popoloca, Wallisian, Bora & 2191 & 1,0 bi & 88,17\% \\
+        \hline
+        1 & Cherokee, Fijian, Greenlandic, Bhojpuri, Navajo & 222 & 1,0 bi & 8,93\% \\
+        \hline
+        2 & Zulu, Konkani, Lao, Maltese, Irish & 19 & 300 mi & 0,76\% \\
+        \hline
+        3 & Indonesian, Ukrainian, Cebuano, Afrikaans, Hebrew & 28 & 1,1 bi & 1,13\% \\
+        \hline
+        4 & Russian, Hungarian, Vietnamese, Dutch, Korean & 18 & 1,6 bi & 0,72\% \\
+        \hline
+        5 & English, Spanish, German, Japanese, French & 7 & 2,5 bi & 0,28\% \\
+        \hline
+    \end{tabularx}
+    \caption{Número de idiomas, número de falantes e percentual do total de idiomas em cada classe linguística.}
+    \label{tab:taxstats}
+    \caption*{\footnotesize Fonte: Adaptado de Joshi et al. (2020).}
+\end{table*}
+
+Modelos multilíngues sofrem com a chamada ``Maldição da Multilingualidade'', apresentando queda de desempenho em dialetos regionais e linguagem informal comparados a modelos monolíngues nativos \cite{bertomelo, savant, villegas}. No contexto da língua portuguesa, modelos nativos como o BERTomelo e o NorBERTo demonstram superioridade em relação a modelos multilíngues em tarefas especializadas e de inferência textual \cite{bertomelo, norberto}.
+
 \section{Compreensão de Leitura por Máquina e QA Extrativo}
 
 A Compreensão de Leitura por Máquina (\textit{Machine Reading Comprehension} - MRC) capacita sistemas a interpretar textos e responder perguntas. O \textit{Question Answering} Extrativo (\textit{QA Extrativo}) é uma subtarefa de MRC em que o modelo identifica e extrai o trecho exato de um texto que responde a uma pergunta dada \cite{devlin}, cujo formato típico de entrada e extração de resposta baseado no conjunto de dados SQuAD é ilustrado na Figura~\ref{fig:squad_example}.
@@ -153,38 +185,6 @@ P_{\text{início}}(i) = \frac{e^{S \cdot T_i}}{\sum_j e^{S \cdot T_j}}, \quad P_
 \end{equation}
 
 A pontuação de um trecho $(i, j)$ é dada por $\text{Score}(i, j) = S \cdot T_i + E \cdot T_j$, e a função de perda maximiza a log-verossimilhança das posições corretas. No SQuAD 2.0, perguntas sem resposta são modeladas utilizando a pontuação nula do token \texttt{[CLS]} ($s_{\text{nulo}}$), comparada ao melhor trecho válido por meio de um limiar $\tau$ \cite{squad2}.
-
-\section{Fatores Linguísticos e Modelos Nativos}
-
-A pesquisa em PLN é historicamente marcada pelo viés da língua inglesa (\textit{high-resource}) em detrimento de idiomas de baixo recurso (\textit{low-resource}), conforme a taxonomia e a distribuição global de falantes e idiomas catalogada por Joshi et al. \cite{joshi}, apresentada na Tabela~\ref{tab:taxstats}.
-
-\begin{table*}[!t]
-    \centering
-    \small
-    \renewcommand{\arraystretch}{1.3}
-    \begin{tabularx}{\textwidth}{|c|X|c|c|c|}
-        \hline
-        \textbf{Classe} & \textbf{5 idiomas de exemplo} & \textbf{Nº de idiomas} & \textbf{Nº de falantes} & \textbf{\% do total} \\
-        \hline
-        0 & Dahalo, Warlpiri, Popoloca, Wallisian, Bora & 2191 & 1,0 bi & 88,17\% \\
-        \hline
-        1 & Cherokee, Fijian, Greenlandic, Bhojpuri, Navajo & 222 & 1,0 bi & 8,93\% \\
-        \hline
-        2 & Zulu, Konkani, Lao, Maltese, Irish & 19 & 300 mi & 0,76\% \\
-        \hline
-        3 & Indonesian, Ukrainian, Cebuano, Afrikaans, Hebrew & 28 & 1,1 bi & 1,13\% \\
-        \hline
-        4 & Russian, Hungarian, Vietnamese, Dutch, Korean & 18 & 1,6 bi & 0,72\% \\
-        \hline
-        5 & English, Spanish, German, Japanese, French & 7 & 2,5 bi & 0,28\% \\
-        \hline
-    \end{tabularx}
-    \caption{Número de idiomas, número de falantes e percentual do total de idiomas em cada classe linguística.}
-    \label{tab:taxstats}
-    \caption*{\footnotesize Fonte: Adaptado de Joshi et al. (2020).}
-\end{table*}
-
-Modelos multilíngues sofrem com a chamada ``Maldição da Multilingualidade'', apresentando queda de desempenho em dialetos regionais e linguagem informal comparados a modelos monolíngues nativos \cite{bertomelo, savant, villegas}. No contexto da língua portuguesa, modelos nativos como o BERTomelo e o NorBERTo demonstram superioridade em relação a modelos multilíngues em tarefas especializadas e de inferência textual \cite{bertomelo, norberto}.
 
 \section{Revisão Sistemática da Literatura e Trabalhos Relacionados}
 
