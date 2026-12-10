@@ -1,4 +1,40 @@
 \chapter{Descrição do Projeto}
 
-Descreva o artefato: requisitos, arquitetura, tecnologias e decisões de
-projeto.
+Esta seção detalha o artefato computacional desenvolvido para a experimentação, abrangendo a arquitetura do ambiente, as bibliotecas de Processamento de Linguagem Natural (PLN), os modelos de aprendizado profundo utilizados e as ferramentas de suporte à pesquisa.
+
+\section{Inventário de Tecnologias e Dependências}
+
+Para viabilizar a execução dos experimentos de \textit{Question Answering} extrativo, a implementação fundamenta-se em um ecossistema de código aberto voltado para Inteligência Artificial e computação científica. A Tabela~\ref{tab:inventario-tecnologias} sintetiza as principais tecnologias, bibliotecas e ferramentas empregadas no projeto, classificadas por suas respectivas categorias e finalidades no escopo do trabalho.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Inventário de tecnologias e dependências utilizadas no projeto.}
+    \label{tab:inventario-tecnologias}
+    \begin{tabular}{p{3.0cm} p{3.5cm} p{7.5cm}}
+        \toprule
+        \textbf{Categoria} & \textbf{Tecnologia / Ferramenta} & \textbf{Finalidade / Descrição no Projeto} \\
+        \midrule
+        Linguagem de Programação & Python (versão $\ge$ 3.10) & Linguagem principal para o desenvolvimento dos scripts de preparação de dados, treinamento/ajuste fino e avaliação. \\
+        \hline
+        Framework de Deep Learning & PyTorch \cite{paszke2019pytorch} & Framework base de aprendizado profundo utilizado para manipulação de tensores, cálculo de gradientes e execução em GPU. \\
+        \hline
+        Ecossistema de PLN & Hugging Face \textit{Transformers} \cite{wolf2019huggingface} & Biblioteca central para o carregamento, customização e ajuste fino das arquiteturas avaliadas. \\
+        \hline
+        Manipulação de Dados & Hugging Face \textit{Datasets} & Carregamento, filtragem e particionamento eficiente dos conjuntos de dados de QA extrativo. \\
+        \hline
+        Métricas de Avaliação & Hugging Face \textit{Evaluate} \cite{deshpande} & Computação padronizada das métricas de desempenho \textit{Exact Match} (EM) e \textit{Token-level F1}. \\
+        \hline
+        Modelos Base & NorBERTo \cite{norberto} e mDeBERTa & Arquiteturas avaliadas para a transferência translingue e para a análise do impacto de diferentes janelas de contexto (utilizando o NorBERTo). \\
+        \hline
+        Ambiente de Execução & Google Colab Pro / GPUs NVIDIA A100 & Ambiente de desenvolvimento interativo e infraestrutura de hardware de alto desempenho para o treinamento dos modelos. \\
+        \hline
+        Editoração e Escrita & LaTeX (TeX Live / Tectonic) & Produção do documento textual da monografia seguindo as normas da UNEB e da ABNT. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+A escolha das tecnologias apresentadas na Tabela~\ref{tab:inventario-tecnologias} fundamenta-se nos requisitos de reprodutibilidade, eficiência computacional e adequação ao estado da arte em Processamento de Linguagem Natural (PLN). 
+
+No que tange aos modelos base, a seleção concentra-se no \textbf{NorBERTo} \cite{norberto} e no \textbf{mDeBERTa}. O mDeBERTa atua como o eixo central para a análise de transferência translingue devido à sua robustez multilíngue. Para a avaliação do impacto da janela de contexto, utiliza-se o próprio \textbf{NorBERTo}, variando-se o comprimento máximo de entrada suportado pela arquitetura a fim de mensurar o ganho ou a perda de desempenho em tarefas de \textit{Question Answering} com contextos longos.
+
+A infraestrutura de execução baseia-se no ambiente interativo do Google Colab respaldado por aceleradores gráficos \textbf{NVIDIA A100}, escolha justificada pela alta demanda computacional inerente ao ajuste fino (\textit{fine-tuning}) de modelos baseados em transformadores de grande porte, assegurando estabilidade e tempo de processamento viável para os experimentos. Por fim, o ecossistema Python em conjunto com as bibliotecas da Hugging Face (\textit{Transformers}, \textit{Datasets} e \textit{Evaluate}) consolida unicamente o padrão amplamente validado na comunidade científica para experimentação em PLN.

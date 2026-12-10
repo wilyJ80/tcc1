@@ -99,11 +99,13 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [x] 3.8 Checar normas ABNT
 
-    - [ ] 3.9 Resultados esperados
+    - [ ] 3.9 Todas as referencias metodologia e descricao do projeto
 
-    - [ ] 3.10 Resultados preliminares
+    - [ ] 3.10 Resultados esperados
 
-    - [x] 3.11 Avaliação final de transparência e honestidade intelectual (NA)
+    - [ ] 3.11 Resultados preliminares
+
+    - [x] 3.12 Avaliação final de transparência e honestidade intelectual (NA)
 
 - [ ] 4. Ajustes finais
 
@@ -113,9 +115,7 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [ ] 4.3 Lista de siglas
 
-    - [ ] 4.4 Opiniões finais da IA
-
-    - [ ] 4.5 Avaliar se houve informação perdida, como referências, no processo de limpeza dos textos com IA
+    - [ ] 4.4 Restaurar referencias perdidas
 
 - [ ] 4. Dependências
 
