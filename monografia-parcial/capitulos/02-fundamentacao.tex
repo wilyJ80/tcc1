@@ -186,103 +186,93 @@ A pesquisa em PLN é historicamente marcada pelo viés da língua inglesa (\text
 
 Modelos multilíngues sofrem com a chamada ``Maldição da Multilingualidade'', apresentando queda de desempenho em dialetos regionais e linguagem informal comparados a modelos monolíngues nativos \cite{bertomelo, savant, villegas}. No contexto da língua portuguesa, modelos nativos como o BERTomelo e o NorBERTo demonstram superioridade em relação a modelos multilíngues em tarefas especializadas e de inferência textual \cite{bertomelo, norberto}.
 
-\section{Trabalhos Relacionados}
+\section{Revisão Sistemática da Literatura e Trabalhos Relacionados}
 
-Foi realizada uma revisão de literatura com a intenção de mapear o estado da arte e responder as questões de pesquisa iniciais.
+Esta seção apresenta a Revisão Sistemática da Literatura (RSL) conduzida para mapear o estado da arte e fundamentar as decisões metodológicas e arquiteturais deste trabalho, seguida da análise crítica dos trabalhos correlatos encontrados na literatura.
 
 \subsection{Questões de Pesquisa}
+Para orientar a busca e a seleção de evidências científicas, foram formuladas as seguintes questões de pesquisa:
 \begin{itemize}
-    \item Qual o estado da arte no \textit{Question Answering} Extrativo?
-    \item Como o alinhamento entre a língua do pré-treinamento e do fine-tuning influencia o desempenho de modelos baseados em BERT em \textit{Question Answering} extrativo, entre outras tarefas \textit{downstream?}
-    \item Como a literatura caracteriza o desempenho qualitativo de modelos encoder-only monolíngues e multilíngues em tarefas de \textit{Question Answering} extrativo em português, dentre outras tarefas \textit{downstream?}
-    \item Qual é a influência do tamanho do texto a ser processado no desempenho qualitativo de modelos baseados em BERT para tarefas \textit{downstream,} em particular o QA Extrativo?
+    \item \textbf{QP1:} Qual o estado da arte no \textit{Question Answering} Extrativo?
+    \item \textbf{QP2:} Como o alinhamento entre a língua do pré-treinamento e do fine-tuning influencia o desempenho de modelos baseados em BERT em \textit{Question Answering} extrativo, entre outras tarefas \textit{downstream?}
+    \item \textbf{QP3:} Como a literatura caracteriza o desempenho qualitativo de modelos encoder-only monolíngues e multilíngues em tarefas de \textit{Question Answering} extrativo em português, dentre outras tarefas \textit{downstream?}
+    \item \textbf{QP4:} Qual é a influência do tamanho do texto a ser processado no desempenho qualitativo de modelos baseados em BERT para tarefas \textit{downstream,} em particular o QA Extrativo?
 \end{itemize}
 
-\subsection{Definição do PICOC}
-Foi utilizado o \textit{framework} PICOC para auxiliar na elaboração de \textit{strings} de busca e busca do entendimento do tema. Cada elemento do PICOC fica explicitado a seguir.
+\subsection{Metodologia da Revisão}
 
+Para garantir rigor metodológico, a revisão seguiu o \textit{framework} PICOC e critérios sistemáticos de inclusão e exclusão.
+
+\subsubsection{Definição do PICOC}
 \begin{itemize}
-    \item Population (População): Modelos baseados em BERT/Transformers encoder-only aplicados a \textit{Question Answering} extrativo.
-    \item Intervention (Intervenção): Uso de janelas de contexto maiores e/ou modelos pré-treinados em língua específica, com fine-tuning e avaliação alinhados ao idioma.
-    \item Comparison (Comparação): Modelos multilíngues, modelos com menor janela de contexto e/ou modelos cujo pré-treinamento não é especializado na língua da tarefa.
-    \item Outcome (Resultado): Desempenho em QA extrativo, especialmente métricas relacionadas ao desempenho sob diferentes tamanhos de contexto.
-    \item Context (Contexto): \textit{Question Answering} extrativo, com ênfase em textos longos e idiomas diferentes, particularmente português.
+    \item \textbf{Population (População):} Modelos baseados em BERT/Transformers \textit{encoder-only} aplicados a \textit{Question Answering} extrativo.
+    \item \textbf{Intervention (Intervenção):} Uso de janelas de contexto maiores e/ou modelos pré-treinados em língua específica, com \textit{fine-tuning} e avaliação alinhados ao idioma.
+    \item \textbf{Comparison (Comparação):} Modelos multilíngues, modelos com menor janela de contexto e/ou modelos cujo pré-treinamento não é especializado na língua da tarefa.
+    \item \textbf{Outcome (Resultado):} Desempenho em QA extrativo, especialmente métricas relacionadas ao desempenho sob diferentes tamanhos de contexto.
+    \item \textbf{Context (Contexto):} \textit{Question Answering} extrativo, com ênfase em textos longos e idiomas diferentes, particularmente o português.
 \end{itemize}
 
-\subsection{Critérios de Inclusão e Exclusão}
-Foram definidos critérios a fim de filtrar temas que estivessem mais alinhados ao assunto que se busca na pesquisa. Os critérios compõem juntos uma nota a ser utilizada posteriormente. No total, consistem em 5 critérios de inclusão e 4 critérios de exclusão.
-
+\subsubsection{Critérios de Inclusão e Exclusão}
+Foram definidos critérios de elegibilidade para filtrar os estudos mais alinhados ao escopo investigado:
 \begin{itemize}
-    \item Critérios de Inclusão:
-    \begin{itemize}
-        \item Foco no campo de estudo de NLP.
+    \item \textbf{Critérios de Inclusão (CI):}
+    \begin{enumerate}
+        \item Foco no campo de estudo de PLN.
         \item Trabalhos que tratam de forma concreta o assunto de inferência translíngue.
         \item Foco em modelos BERT ou \textit{encoder-only.}
         \item Trabalhos que tocam no tema de processamento de longos contextos.
-        \item Trata diretamente de QA Extrativo.
-    \end{itemize}
-    \item Critérios de Exclusão:
-    \begin{itemize}
-        \item Desvio de domínio: assunto ou área de estudo do artigo se desvia consideravelmente do foco da pesquisa.
-        \item Foco em modelos não-BERT ou \textit{encoder-only:} LLMs, CNNs, LSTMs, etc.
-        \item Não trata de \textit{fine-tuning} nem de forma transversal, se limitando a pré-treinamento ou nenhum dos dois.
-        \item Sem avaliação quantitativa ou métricas de validação.
-    \end{itemize}
+        \item Abordagem direta de QA Extrativo.
+    \end{enumerate}
+    \item \textbf{Critérios de Exclusão (CE):}
+    \begin{enumerate}
+        \item Desvio de domínio (assunto ou área de estudo distinta do foco da pesquisa).
+        \item Foco em modelos não-BERT ou \textit{encoder-only} (LLMs generativos, CNNs, LSTMs, etc.).
+        \item Ausência de tratamento de \textit{fine-tuning} (limitando-se exclusivamente ao pré-treinamento ou sem ambos).
+        \item Ausência de avaliação quantitativa ou métricas de validação.
+    \end{enumerate}
 \end{itemize}
 
-\subsection{Bases de Dados}
-As buscas foram feitas nos repositórios de artigos \textit{Springer Link} e \textit{ACL Anthology}. A primeira busca foi realizada no \textit{Springer Link}, base que se mostrou promissora em volume de conteúdo para os temas estudados, com recorte temporal de 6 meses. A busca no \textit{ACL Anthology} foi motivada pela busca de uma base mais alinhada com o campo de pesquisa em NLP, e os resultados foram acessados via \textit{Google Scholar}. A terceira busca foi feita no \textit{Springer Link}, sem recorte temporal, utilizando uma \textit{string} de busca mais bem delimitada ao que se deseja pesquisar nesta revisão.
+\subsubsection{Bases de Dados e Estratégias de Busca}
+As buscas bibliográficas foram conduzidas nos repositórios \textit{Springer Link} e \textit{ACL Anthology}. As \textit{strings} de busca utilizadas refletem os descritores do escopo:
 
-\subsection{Strings de Busca}
-\textit{String} de busca geral, utilizada no \textit{Springer Link,} com escopo geral:
+\begin{quote}
+\small
+\textbf{String 1 (Springer Link):} \\
+\texttt{("BERT" OR "encoder-only transformer") AND ("extractive question answering" OR "question answering" OR "machine reading comprehension") AND ("long context" OR "long-context" OR "long document" OR "context window" OR "sequence length") AND (Portuguese OR multilingual OR monolingual OR "language-specific")}
 
-\begin{verbatim}
-("BERT" OR "encoder-only transformer")
-AND
-("extractive question answering" OR "question answering" OR 
-"machine reading comprehension")
-AND
-("long context" OR "long-context" OR "long document" OR "context window" 
-OR "sequence length")
-AND
-(Portuguese OR multilingual OR monolingual OR "language-specific")
-\end{verbatim}
+\vspace{2mm}
+\textbf{String 2 (Google Scholar / ACL Anthology):} \\
+\texttt{"BERT" question answering "multilingual" "context size" cross-lingual transfer site:aclanthology.org}
 
-\textit{String} utilizada no \textit{Google Scholar} filtrando resultados do \textit{ACL Anthology:}
+\vspace{2mm}
+\textbf{String 3 (Springer Link - Foco em Transferência):} \\
+\texttt{"cross-lingual transfer" AND "BERT" AND "fine-tuning" AND NOT "LLM"}
+\end{quote}
 
-\begin{verbatim}
-"BERT" question answering "multilingual" "context size" 
-cross-lingual transfer site:aclanthology.org
-\end{verbatim}
-
-\textit{String} utilizada por fim, no \textit{Springer Link:}
-
-\begin{verbatim}
-"cross-lingual transfer" AND "BERT" AND "fine-tuning" AND NOT "LLM"
-\end{verbatim}
-
-\subsection{Perguntas de Avaliação de Qualidade}
-As Perguntas de Avaliação de Qualidade foram utilizadas para direcionar a leitura dos textos completos a fim de priorizar uma extração de dados efetiva e atenta. As perguntas a serem respondidas durante a leitura do texto completo foram definidas como:
-
-\begin{itemize}
+\subsubsection{Perguntas de Avaliação de Qualidade e Condução}
+As perguntas de qualidade orientaram a leitura integral dos artigos para priorizar a extração de dados:
+\begin{enumerate}
     \item Como o trabalho apresenta o impacto de contextos longos em inferência?
     \item Que modelos, técnicas e métricas de avaliação o trabalho traz?
     \item Como o trabalho apresenta a tarefa de QA Extrativo?
-    \item Como o trabalho discute a questão da inferência translíngue, e que idiomas são trazidos no pré-treinamento e no \textit{fine-tuning?}
-    \item Que limitações, diferenciais e lacunas de pesquisa o trabalho porventura sugere?
+    \item Como o trabalho discute a inferência translíngue e os idiomas envolvidos?
+    \item Que limitações, diferenciais e lacunas de pesquisa o trabalho sugere?
+\end{enumerate}
+
+A condução consistiu na coleta, remoção de duplicatas, triagem por título/resumo e leitura integral dos artigos, aplicando as notas baseadas nos critérios de inclusão e exclusão.
+
+\subsection{Resultados das Triagens e Seleção}
+
+Foram removidos 5 artigos duplicados. As buscas retornaram um total de 394 resultados brutos. Após a triagem por título e resumo, restaram 39 artigos. A leitura em texto completo resultou na aceitação de 16 artigos relevantes. 
+
+A distribuição por base compreendeu:
+\begin{itemize}
+    \item \textbf{1ª Busca (Springer Link):} 98 trabalhos encontrados, 25 lidos integralmente, 10 aceitos.
+    \item \textbf{2ª Busca (ACL Anthology via Google Scholar):} 46 trabalhos encontrados, 4 lidos integralmente, 2 aceitos.
+    \item \textbf{3ª Busca (Springer Link):} 250 trabalhos encontrados (com 5 duplicatas), 10 lidos integralmente, 4 aceitos.
 \end{itemize}
 
-\subsection{Condução}
-A condução desta revisão sistemática dá-se a partir da coleta de artigos da base correspondente, realizada a partir de uma \textit{string} de busca formulada a partir das questões de pesquisa e o PICOC. Os artigos duplicados são removidos, e a triagem inicial é realizada, que consiste numa leitura de título e resumo, aplicando os critérios de inclusão e exclusão.
-
-O segundo passo se dá a partir da leitura completa dos artigos retornados, também seguindo os critérios de inclusão e exclusão e registrando-os. No mesmo momento é feito o registro da nota dada ao artigo com base nos critérios de inclusão (ponto positivo) e exclusão (ponto negativo), assim como a anotação de informações que dialogam com tanto com os critérios quanto com as perguntas de pesquisa. Foi definido que, ao final de toda a revisão, seriam considerados aceitos os artigos com nota maior que zero.
-
-Por fim, para a base na qual foi feita a busca, foi feita uma avaliação rápida se o conteúdo apreendido traz progresso evidente na resposta das perguntas de pesquisa. Se não, o processo é repetido reformulando as perguntas de pesquisa e PICOC a fim de construir uma nova \textit{string} de busca, potencialmente em outra base, seguida da pesquisa. Foi dessa forma que esse trabalho se valeu de mais de um método de busca e repositório de artigos, adotando uma postura investigativa e crítica sobre o tema em questão, e sobretudo a metodologia adotada para buscar o conhecimento.
-
-\section{Resultados das Triagens}
-Foram removidos 5 artigos duplicados. As 3 buscas, correspondentes a 2 bases, retornaram no total 394 resultados de pesquisa (soma de 389 artigos encontrados no total e 5 resultados duplicados). Após triagem por título e resumo, sobraram 39 artigos. Após leitura por texto completo, restaram 16 artigos, que logo em seguida tiveram seus dados extraídos após a análise individual dos critérios de inclusão e exclusão. 
-
-Por base, a primeira busca no \textit{Springer Link} retornou 98 trabalhos, sendo 25 passados para leitura completa, e 10 aceitos. A segunda busca, no \textit{ACL Anthology} retornou 46 resultados, tendo 4 sido lidos inteiramente e 2 aceitos. A terceira busca, também no \textit{Springer Link}, trouxe 250 artigos, com 5 duplicados, 10 lidos na totalidade e 4 aceitos. Os resultados da triagem são mostrados na Figura~\ref{fig:prisma_por_base}, assim como o fluxograma da busca consolidada entre as bases na Figura~\ref{fig:fluxograma_selecao}.
+Os resultados da triagem por base são ilustrados na Figura~\ref{fig:prisma_por_base}, e o fluxograma consolidado da seleção é apresentado na Figura~\ref{fig:fluxograma_selecao}.
 
 \begin{figure}[H]
     \centering
@@ -292,7 +282,6 @@ Por base, a primeira busca no \textit{Springer Link} retornou 98 trabalhos, send
     \par\footnotesize Fonte: O autor (2026).
 \end{figure}
 
-
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{figuras/diagram.dot.png}
@@ -301,12 +290,12 @@ Por base, a primeira busca no \textit{Springer Link} retornou 98 trabalhos, send
     \par\footnotesize Fonte: O autor (2026).
 \end{figure}
 
-Após a realização da análise dos artigos, mapeou-se o estado da arte direcionado para as perguntas de pesquisa.
+\subsection{Análise Crítica dos Trabalhos Relacionados}
 
-\subsection{Comparativo entre Modelos Encoder-Only e LLMs Generativos}
+A partir dos 16 artigos selecionados na RSL, sintetiza-se o estado da arte com foco nos eixos centrais deste trabalho:
 
-Embora grandes modelos de linguagem (LLMs) generativos sejam amplamente aplicados, estudos indicam que modelos \textit{encoder-only} como o BERT frequentemente superam LLMs em tarefas de QA extrativo e classificação \cite{deshpande, wei}. Modelos \textit{encoder-only} possuem arquitetura bidirecional que evita a perda de atenção em trechos distantes, além de oferecerem vantagens em termos de menor latência, redução de custos computacionais e imunidade a alucinações \cite{norberto, sharma}.
+\subsubsection{Comparativo entre Modelos Encoder-Only e LLMs Generativos}
+Embora grandes modelos de linguagem (LLMs) generativos dominem boa parte das discussões contemporâneas, a literatura demonstra que modelos \textit{encoder-only} como o BERT mantêm superioridade expressiva em tarefas específicas de QA extrativo e classificação \cite{deshpande, wei}. A arquitetura estritamente bidirecional dos \textit{encoders} evita a perda de foco em trechos distantes, oferecendo menor latência, redução expressiva de custos computacionais e maior robustez contra alucinações \cite{norberto, sharma}.
 
-\subsection{Impacto do Idioma e Janelas de Contexto na Extração}
-
-Pesquisas sobre transferência interlingüística evidenciam que o alinhamento entre o idioma de pré-treinamento e os dados de teste é crucial para a precisão \cite{ambala, yadav}. Ademais, embora o ModernBERT suporte janelas estendidas de até 8192 tokens, investigações conduzidas sobre modelos das demais arquiteturas \textit{decoder} e \textit{encoder-decoder} apontam o fenômeno conhecido como \textit{Lost in the Middle}, onde o desempenho na retenção e recuperação de informações degrada consideravelmente quando a evidência relevante está posicionada no centro de contextos extensos \cite{lostinmiddle}. Em contraste, a arquitetura estritamente bidirecional de modelos \textit{encoder-only} tende a mitigar esse tipo de vulnerabilidade posicional, abrindo espaço para investigações sobre a otimização e o comportamento de janelas de contexto em português \cite{bertomelo, le}.
+\subsubsection{Impacto do Idioma e Janelas de Contexto na Extração}
+Pesquisas sobre transferência interlingüística evidenciam que o alinhamento entre o idioma de pré-treinamento e os dados de teste é determinante para a precisão \cite{ambala, yadav}. Além disso, embora arquiteturas recentes como o ModernBERT expandam a janela para até 8192 tokens, investigações em modelos de linguagem apontam o fenômeno do \textit{Lost in the Middle}, onde a retenção de informações degrada quando a evidência relevante situa-se no centro de contextos longos \cite{lostinmiddle}. Em contraste, a bidirecionalidade dos \textit{encoder-only} mitiga vulnerabilidades posicionais, motivando a investigação de seu comportamento em documentos extensos na língua portuguesa \cite{bertomelo, le}.

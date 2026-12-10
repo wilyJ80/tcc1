@@ -59,7 +59,7 @@ A escrita de textos por agentes deve seguir diretrizes muito claras. Deve-se ser
 
     - [x] 1.14 Embasar o fine-tuning de forma mais apropriada, inclusive sobre tokenizacao
 
-    - [ ] 1.15 Avaliar mudanças propostas pelo professor da disciplina (feedback I): questões de pesquisa ao invés de hipóteses
+    - [x] 1.15 Avaliar mudanças propostas pelo professor da disciplina (feedback I): questões de pesquisa ao invés de hipóteses
 
     - [x] 1.16 Evite usar a palavra "conclui-se" na justificativa, so tirar ta bom (Hugo)
 
