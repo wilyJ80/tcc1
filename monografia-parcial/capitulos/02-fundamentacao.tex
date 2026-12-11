@@ -76,7 +76,7 @@ Modelos como o BERT (\textit{Bidirectional Encoder Representations from Transfor
   \fonte{Hugging Face, 2026 \cite{mlm}.}
 \end{figure}
 
-O avanço contínuo em \textit{encoders} gerou variações modernas de alto desempenho. Destacam-se o ModernBERT (lançado em 2024) e aplicações derivadas como o \textit{Ettin Reranker} (2025), que superam modelos tradicionais em tarefas de recuperação de informação (\textit{MTEB Retrieval}) mantendo eficiência computacional \cite{ettin}, conforme a linha evolutiva apresentada na Figura~\ref{fig:chrono}.
+O avanço contínuo em \textit{encoders} gerou variações modernas de alto desempenho. Destacam-se o ModernBERT (lançado em 2024) e aplicações derivadas como o \textit{Ettin Reranker} (2025), que superam modelos tradicionais em tarefas de recuperação de informação (\textit{MTEB Retrieval}) mantendo eficiência computacional \cite{ettin}. Os \textit{encoders} são os mais diversos, conforme a linha evolutiva dos \textit{transformers} em geral apresentada na Figura~\ref{fig:chrono}.
 
 \begin{figure}[H]
 \caption{Pequena história de modelos \textit{transformers}}\label{fig:chrono}
@@ -121,7 +121,7 @@ Para mitigar essa limitação, arquiteturas recentes como o ModernBERT incorpora
 
 A pesquisa em PLN é historicamente marcada pelo viés da língua inglesa (\textit{high-resource}) em detrimento de idiomas de baixo recurso (\textit{low-resource}), conforme a taxonomia e a distribuição global de falantes e idiomas catalogada por Joshi et al. \cite{joshi}, na qual a língua portuguesa ocupa a Classe 4 (idiomas com recursos moderados), conforme detalhado na Tabela~\ref{tab:taxstats}.
 
-\begin{table*}[!t]
+\begin{table}[H]
     \caption{Número de idiomas, número de falantes e percentual do total de idiomas em cada classe linguística de Joshi et al. (2020), com destaque para o enquadramento do português na Classe 4.}
     \label{tab:taxstats}
     \centering
@@ -145,9 +145,9 @@ A pesquisa em PLN é historicamente marcada pelo viés da língua inglesa (\text
         \hline
     \end{tabularx}
     \fonte{Adaptado de Joshi et al. (2020).}
-\end{table*}
+\end{table}
 
-Modelos multilíngues sofrem com a chamada ``Maldição da Multilingualidade'', onde a necessidade de acomodar múltiplos idiomas em uma capacidade de parâmetros compartilhada pode limitar o desempenho em tarefas específicas. Em contrapartida, modelos monolíngues ou desenvolvidos nativamente para o português direcionam toda a capacidade de seus parâmetros e vocabulário à língua-alvo, contornando a competição de representações interlinguais \cite{bertomelo, savant, villegas}. No contexto da língua portuguesa, modelos como o BERTomelo e o NorBERTo demonstram vantagens em tarefas especializadas e de inferência textual comparados a abordagens puramente multilíngues \cite{bertomelo, norberto}.
+Modelos multilíngues sofrem com a chamada ``Maldição da Multilingualidade'', onde a necessidade de acomodar múltiplos idiomas em uma capacidade de parâmetros compartilhada pode limitar o desempenho em tarefas específicas. Em contrapartida, modelos monolíngues ou desenvolvidos nativamente para o idioma alvo desejado direcionam toda a capacidade de seus parâmetros e vocabulário à língua-alvo, contornando a competição de representações interlinguais \cite{bertomelo, savant, villegas}. No contexto da língua portuguesa, modelos como o BERTomelo e o NorBERTo demonstram vantagens em tarefas especializadas e de inferência textual comparados a abordagens puramente multilíngues \cite{bertomelo, norberto}.
 
 \section{Compreensão de Leitura por Máquina e QA Extrativo}
 
