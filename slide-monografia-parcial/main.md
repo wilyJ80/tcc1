@@ -83,10 +83,6 @@ Investigar experimentalmente a influência do alinhamento linguístico e do tama
 
 ### Transformers e modelos encoder
 
-![Fonte: Hugging Face](./images/transformers_blocks.svg)
-
-### Transformers e modelos encoder
-
 ![Fonte: Dilmegani, 2022](./images/dilmeganifine.png){width=80%}
 
 <!-- IMAGEM (opcional): Figura 5 (pré-treinamento e ajuste fino) ou Figura 1 (arquitetura do transformer).
@@ -222,27 +218,6 @@ Dados $\rightarrow$ Pré-processamento $\rightarrow$ Ajuste fino $\rightarrow$ A
 
 **Tecnologias:** Python, PyTorch, Hugging Face (Transformers, Datasets, Evaluate) e GPU NVIDIA A100 (Google Colab Pro).
 
-<!-- IMAGEM (opcional): Figura 9 (pipeline experimental) no lugar do esquema em texto.
-![Pipeline experimental](figuras/fig9_pipeline.png){ width=90% }
--->
-
-### Modelos avaliados
-
-\small
-
-| Característica | NorBERTo-base | mmBERT-base |
-|:----------------------|:---------------|:---------------|
-| Arquitetura | ModernBERT | ModernBERT |
-| Camadas / dim. / cabeças | 22 / 768 / 12 | 22 / 768 / 12 |
-| Parâmetros s/ embeddings | +/- 111 mi | +/- 307 mi |
-| Vocabulário | 50.368 tokens | 256.000 tokens |
-| Contexto máximo | 8192 tokens | 8192 tokens |
-| Cobertura linguística | Português (BR) | Mais de 1800 idiomas |
-
-\normalsize
-
-A estrutura interna é idêntica; a diferença de parâmetros decorre quase integralmente do vocabulário.
-
 ### Dados e métricas
 
 **Dados:** versão em português do SQuAD v2 (com perguntas sem resposta).
@@ -268,7 +243,7 @@ A estrutura interna é idêntica; a diferença de parâmetros decorre quase inte
 
 \normalsize
 
-**Hiperparâmetros:** taxa de aprendizado $2\times10^{-5}$, 3 épocas, lote efetivo de 128, *bfloat16*, sobreposição de janelas de 128 tokens.
+**Hiperparâmetros:** taxa de aprendizado $2\times10^{-5}$, 3 épocas, lote efetivo de 128, *bfloat16*, **sobreposição de janelas de 128 tokens**
 
 # Resultados
 
@@ -288,11 +263,11 @@ A estrutura interna é idêntica; a diferença de parâmetros decorre quase inte
 
 \normalsize
 
-**Objetivo:** validar a viabilidade técnica do pipeline com sequências longas.
+**Objetivo:** validar a viabilidade técnica do pipeline com sequências longas
 
 ### Experimento piloto
 
-![Fonte: o autor](./images/mmbert.png)
+![Fonte: o autor (2026)](./images/mmbert.png)
 
 # Conclusão
 
@@ -312,17 +287,38 @@ A estrutura interna é idêntica; a diferença de parâmetros decorre quase inte
 - Piloto ter somente utilizado modelo mmBERT
 - Piloto sem métricas formais
 
-### Próximos passos (TCC II)
+### Cronograma (TCC II)
 
-1. Preparação e particionamento dos dados em português
-2. Ajuste fino de NorBERTo e mmBERT
-3. Execução dos experimentos Q1 e Q2
-4. Análise de EM, F1, memória e latência
-5. Redação e defesa da monografia final (janeiro a junho de 2027)
 
-<!-- IMAGEM (opcional): Tabela 11 (cronograma de setembro/2026 a junho/2027).
-![Cronograma](figuras/tab11_cronograma.png){ width=85% }
--->
+\begin{center}
+\scriptsize
+\def\bu{$\bullet$}
+\setlength{\tabcolsep}{2pt}
+\setbox0=\hbox{%
+\begin{tabular}{l*{10}{c}}
+\hline
+\textbf{Atividade} & \textbf{Set} & \textbf{Out} & \textbf{Nov} & \textbf{Dez} & \textbf{Jan} & \textbf{Fev} & \textbf{Mar} & \textbf{Abr} & \textbf{Mai} & \textbf{Jun} \\
+ & \textbf{26} & \textbf{26} & \textbf{26} & \textbf{26} & \textbf{27} & \textbf{27} & \textbf{27} & \textbf{27} & \textbf{27} & \textbf{27} \\
+\hline
+Revisão bibliográfica & \bu & \bu & \bu &  &  &  &  &  &  &  \\[0.5ex]
+\vtop{\hbox{Definição de modelos,}\hbox{\textit{datasets} e tecnologias}} &  & \bu & \bu &  &  &  &  &  &  &  \\[0.5ex]
+\vtop{\hbox{Escrita e defesa da}\hbox{monografia parcial}} &  &  & \bu & \bu &  &  &  &  &  &  \\[0.5ex]
+\vtop{\hbox{Preparação dos dados em}\hbox{português e \textit{pipeline}}\hbox{definitivo}} &  &  &  & \bu & \bu &  &  &  &  &  \\[0.5ex]
+\vtop{\hbox{Avaliação da transferência}\hbox{translingue: NorBERTo}\hbox{vs. mmBERT (Q1)}} &  &  &  &  & \bu & \bu & \bu &  &  &  \\[0.5ex]
+\vtop{\hbox{Avaliação do impacto da}\hbox{janela de contexto (Q2)}} &  &  &  &  &  & \bu & \bu & \bu &  &  \\[0.5ex]
+\vtop{\hbox{Análise dos resultados e}\hbox{consolidação}} &  &  &  &  &  &  & \bu & \bu &  &  \\[0.5ex]
+Escrita da monografia final &  &  &  &  &  &  & \bu & \bu & \bu &  \\[0.5ex]
+\vtop{\hbox{Apresentação e defesa da}\hbox{monografia final}} &  &  &  &  &  &  &  &  & \bu & \bu \\[0.5ex]
+\hline
+\end{tabular}}
+\ifdim\wd0>\textwidth
+  \resizebox{\textwidth}{!}{\box0}%
+\else
+  \box0%
+\fi
+\par\vspace{0.8ex}
+\tiny Fonte: o autor (2026).
+\end{center}
 
 ### Considerações finais
 
