@@ -5,7 +5,7 @@ author:
   - "Victor Hugo Bitencourt"
 institute: "Universidade do Estado da Bahia - UNEB"
 date: "21 de Novembro de 2026"
-theme: "PaloAlto"
+theme: "Berkeley"
 fonttheme: "structuresmallcapsserif"
 navigation: "empty"
 slide-level: 3
@@ -13,7 +13,7 @@ section-titles: false
 classoption:
   - xcolor=dvipsnames
 header-includes:
-  - \usecolortheme[named=Black]{structure}
+  - \usecolortheme[named=NavyBlue]{structure}
   - \uselanguage{brazil}
   - \languagepath{brazil}
   - \deftranslation[to=brazil]{Section}{Seção}
