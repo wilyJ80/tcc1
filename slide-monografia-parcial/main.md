@@ -189,17 +189,7 @@ Investigar experimentalmente a influência do alinhamento linguístico e do tama
 
 Pesquisa **aplicada, exploratória e descritiva**, conduzida segundo a *Design Science Research* (Dresch et al., 2015):
 
-\small
-
-| Etapa | Atividade neste trabalho |
-|:---------------------|:--------------------------------------|
-| 1. Identificação do problema | Revisão da literatura e identificação da lacuna |
-| 2. Objetivos do artefato | Ambiente experimental controlado |
-| 3. Desenvolvimento | Dados, infraestrutura, treinamento e inferência |
-| 4. Avaliação | EM e F1 em subconjunto de validação isolado |
-| 5. Apresentação | Tabelas, gráficos e discussão crítica |
-
-\normalsize
+![Fonte: Lawrence et al.](./images/dsr.png)
 
 # Projeto
 
