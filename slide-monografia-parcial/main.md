@@ -251,22 +251,6 @@ Dados $\rightarrow$ Pré-processamento $\rightarrow$ Ajuste fino $\rightarrow$ A
 
 ### Experimento piloto
 
-\small
-
-| Parâmetro | Especificação |
-|:--------------------|:---------------------------------|
-| Modelo base | jhu-clsp/mmBERT-base |
-| Dados de ajuste fino | SQuAD v2.0 em inglês (130.319 exemplos) |
-| Comprimento máximo | 8.192 tokens |
-| Ambiente | GPU NVIDIA A100 (Google Colab) |
-| Publicação | jidoren/mmbert-squad-v2 (Hugging Face Hub) |
-
-\normalsize
-
-**Objetivo:** validar a viabilidade técnica do pipeline com sequências longas
-
-### Experimento piloto
-
 ![Fonte: o autor (2026)](./images/mmbert.png)
 
 # Conclusão
